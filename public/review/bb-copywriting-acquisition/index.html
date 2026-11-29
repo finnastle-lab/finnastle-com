@@ -435,6 +435,25 @@ html:not(.bb-ready) #c3 .s2-fallback{display:block}
 #copy-appendix{width:min(900px,calc(100% - 32px));max-height:90dvh;border:0;border-radius:14px;color:#24133c;background:#fff;padding:0;overflow:auto;font:inherit;box-shadow:0 12px 56px #21113655}#copy-appendix::backdrop{background:#24133caa}.appendix-bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #ded4e8;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3}.appendix-bar button{color:#8121d1;background:white;border:1px solid #c5b3d8;border-radius:999px;padding:8px 12px;font:inherit;cursor:pointer}.appendix-body{padding:24px}.appendix-body>.v82-copydeck>summary{display:none}.appendix-body .v82-copybody{max-width:80ch;margin:0 auto;line-height:1.6;color:#24133c}.appendix-body .v82-copybody h2,.appendix-body .v82-copybody h3,.appendix-body .v82-copybody h4{margin:1.2em 0 .5em}.appendix-body .v82-copybody p{margin:0 0 1em}.appendix-body a{color:#8121d1}.appendix-body table{width:100%;border-collapse:collapse;table-layout:fixed}.appendix-body th,.appendix-body td{padding:8px;border-bottom:1px solid #ded4e8;text-align:left;overflow-wrap:anywhere;vertical-align:top}.appendix-body details{padding:12px 0;border-top:1px solid #ded4e8}.appendix-body details summary{cursor:pointer;font-weight:800}.appendix-body .restored-fee{font-weight:800}.appendix-body .v82-copybody .member-tag{position:static;display:block}.appendix-body .v82-copybody .member-tag span{display:inline}
 @media(max-width:760px){.appendix-bar,.appendix-body{padding:14px}.appendix-body table{font-size:12px}}
 </style><style>@media(min-width:761px){#c3 .s2-state:not([hidden]){grid-template-rows:auto min-content min-content 1fr!important}#c3 .s2-art-rail{grid-row:2/5!important}#c3 .p-native-post{align-self:start!important;height:auto!important;min-height:0!important}#c3 .s2-rail{align-self:start!important;height:auto!important}#c2 .cards .creative img.v714-cinema{object-position:center 12%!important}} </style><style id="v87-challenger">#c3 .s2-challenger-copy h2{font-size:10.2cqw!important;line-height:1.08!important}#c3 .s2-challenger-copy{gap:3.4cqw}</style>
+<style id="bb-mobile-nav">
+@media (max-width:900px){
+  /* the nav sits in the same place whichever chapter you are on */
+  .toolbar{
+    position:fixed!important;
+    left:0;right:0;bottom:0;
+    width:100%!important;max-width:none!important;margin:0!important;
+    box-sizing:border-box;
+    padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));
+    height:calc(55px + env(safe-area-inset-bottom,0px));
+  }
+  /* clear the pinned bar, and keep the home-indicator area usable on iOS */
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  /* anchor jumps should not land under the bar */
+  .chapter{scroll-margin-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+}
+@media print{#bb-mobile-nav{display:none}}
+</style>
+
 <style id="bb-gate-style">
 html.bb-locked body > *:not(#bb-gate){visibility:hidden!important}
 html.bb-locked{overflow:hidden}
@@ -506,7 +525,7 @@ html.bb-locked{overflow:hidden}
   // Already cleared: either the edge said yes on this origin, or this tab has
   // been through the gate once already.
   function alreadyCleared() {
-    if (/(^|;\s*)bb_review=1/.test(document.cookie)) return true;
+    if (/(^|;\s*)bb_review=[^;]+/.test(document.cookie)) return true;
     try { return sessionStorage.getItem('bb_review') === '1'; } catch (e) { return false; }
   }
 
