@@ -43,8 +43,12 @@ function gatePage(error) {
 <link rel="icon" href="${LOGO}">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{background:#8121d1;color:#fff;display:grid;place-items:center;
+html,body{margin:0}
+/* 100% resolves against an auto-height html and leaves the card stuck at the
+   top, so size the body against the viewport itself. dvh tracks the mobile
+   URL bar; vh is the fallback. */
+body{min-height:100vh;min-height:100dvh;
+  background:#8121d1;color:#fff;display:grid;place-items:center;
   padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));
   font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .card{width:min(420px,100%)}
