@@ -1,0 +1,5 @@
+# Cloudflare Pages response headers.
+# Review builds are unlisted, not public work: keep them out of search even if
+# the URL leaks into a referrer or a crawler finds it some other way.
+/review/*
+  X-Robots-Tag: noindex, nofollow, noarchive
