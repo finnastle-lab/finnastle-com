@@ -3,7 +3,7 @@ title: Downpour
 year: 2015
 youtubeId: ywT9gDH1TC8
 runtimeSeconds: 442
-synopsis: An antique water fountain carried by hand from Melbourne to the geographic centre of Australia, along the route Burke and Wills got lost on.
+synopsis: An antique water fountain carried by hand from Melbourne to the geographic centre of Australia, in a journey inspired by Burke and Wills.
 credits:
   - label: Written, directed and edited by
     value: Finn Astle and Trent Crawford
@@ -15,6 +15,12 @@ credits:
     value: Short film and sculpture
   - label: Route
     value: Melbourne, Adelaide, Coober Pedy, Woomera, Uluru, Alice Springs, Lambert Centre
+exhibitions:
+  - year: '2016'
+    venue: Open Borders, Asylum Seeker Resource Centre (ASRC) fundraising event
+  - year: Undated
+    venue: George Paton Gallery, University of Melbourne
+country: Australia. We acknowledge the Traditional Custodians of the lands crossed in making Downpour and pay our respects to Elders past and present.
 essaySlug: 2015-11-02-downpour
 poster: ../../assets/film/downpour/poster.webp
 posterAlt: A man in pale clothes stands on red desert gravel under a blue sky, carrying an ornate stone water fountain basin on his head.
