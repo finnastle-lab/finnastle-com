@@ -20,7 +20,13 @@ exhibitions:
     venue: Open Borders, Asylum Seeker Resource Centre (ASRC) fundraising event
   - year: Undated
     venue: George Paton Gallery, University of Melbourne
-country: Australia. We acknowledge the Traditional Custodians of the lands crossed in making Downpour and pay our respects to Elders past and present.
+country: >-
+  A drive crosses more Countries than it stops on. Downpour was made across the
+  Countries of the Wurundjeri Woi Wurrung and Bunurong peoples of the Kulin Nation,
+  the Kaurna people, the Antakirinja Matu-Yankunytjatjara people, the Kokatha
+  people, Aṉangu Pitjantjatjara and Yankunytjatjara, the Arrernte people of
+  Mparntwe, and the Pertame people, whose Country holds the Lambert Centre. We pay
+  our respects to Elders past and present.
 essaySlug: 2015-11-02-downpour
 poster: ../../assets/film/downpour/poster.webp
 posterAlt: A man in pale clothes stands on red desert gravel under a blue sky, carrying an ornate stone water fountain basin on his head.
