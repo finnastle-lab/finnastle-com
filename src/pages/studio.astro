@@ -97,7 +97,7 @@ const cases = await Promise.all(
     new tools in, tests them on real work and reports back on what they actually
     saved.</p>
 
-  <ul class="cases">
+  <ul class="cases page-section">
     {cases.map(({ slug, data, logos, hero, gallery, Content }) => (
       <li class="case">
         <details id={slug} name="studio-case">
@@ -156,9 +156,11 @@ const cases = await Promise.all(
     ]}
   />
 
-  <hr />
+  <section class="page-section page-section--close">
   <p><a href="/studio/fearless-answers">Fearless Answers</a> · <a href="/tools">Lab</a></p>
   <p>Briefs and enquiries: <a href="mailto:finnastle@gmail.com">finnastle@gmail.com</a>.</p>
+
+  </section>
 
   <!-- GO-LIVE SCOPE (2026-10-06):
        - Facts, platform lines and the verbatim copy behind every write-up come
@@ -228,13 +230,14 @@ const cases = await Promise.all(
 </script>
 
 <style>
+  .cases + :global(.featured) { margin-block-start: var(--page-section-gap); }
   .studio-lede {
     font-family: var(--serif);
     font-style: italic;
     font-size: 1.25rem;
     max-width: 34rem;
   }
-  .cases { list-style: none; margin: 2.5rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .cases { list-style: none; margin: var(--space-l) 0 0; padding: 0; border-top: 1px solid var(--line); }
   .case { border-bottom: 1px solid var(--line); }
 
   details { scroll-margin-top: 5rem; }      /* clear the sticky masthead */
@@ -244,8 +247,8 @@ const cases = await Promise.all(
     display: grid;
     grid-template-columns: 7.5rem 1fr auto;
     align-items: center;
-    gap: 1.25rem;
-    padding: 1.1rem 0;
+    gap: var(--space-s);
+    padding: var(--space-s) 0;
     list-style: none;
     cursor: pointer;
   }
@@ -350,12 +353,12 @@ const cases = await Promise.all(
   }
   summary.case-row:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
-  .case-body { padding: 0.25rem 0 2.25rem calc(7.5rem + 1.25rem); }
+  .case-body { padding: var(--space-xs) 0 var(--space-l) calc(7.5rem + var(--space-s)); }
   .case-body .case-hero {
     width: 100%; height: auto; display: block;
     max-height: 34rem; object-fit: cover;
     border: 1px solid var(--line);
-    margin: 0 0 1.25rem;
+    margin: 0 0 var(--space-s);
   }
   .case-body .meta {
     font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;
@@ -364,7 +367,7 @@ const cases = await Promise.all(
   .case-body :global(h2) {
     font-family: var(--sans); font-size: 0.82rem; font-weight: 600; font-style: normal;
     text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.4;
-    color: var(--graphite); margin: 1.75rem 0 0.4rem;
+    color: var(--graphite); margin: var(--space-m) 0 var(--space-2xs);
   }
   .case-body :global(h2:first-of-type) { margin-top: 0.5rem; }
   /* Supporting shots: one per row at the hero's width. These carry detail —
@@ -372,7 +375,7 @@ const cases = await Promise.all(
      and keep their own aspect ratio instead of being cropped to a band. */
   .case-gallery {
     display: grid; grid-template-columns: 1fr;
-    gap: 1.25rem; margin: 1.75rem 0 0.25rem;
+    gap: var(--space-m); margin: var(--space-m) 0 var(--space-2xs);
   }
   .case-gallery figure { margin: 0; }
   .case-gallery img {
@@ -381,7 +384,7 @@ const cases = await Promise.all(
   }
   .case-gallery figcaption {
     font-family: var(--sans); font-size: 0.72rem; color: var(--graphite);
-    margin-top: 0.4rem;
+    margin-top: var(--space-2xs);
   }
   .case-link {
     display: inline-block; margin-top: 0.5rem;
@@ -390,7 +393,7 @@ const cases = await Promise.all(
 
   @media (max-width: 40rem) {
     .case-row { grid-template-columns: 4.5rem 1fr auto; gap: 0.9rem; }
-    .case-stamp { gap: 2rem; padding: 2.5rem 1.5rem; margin-top: 2.25rem; }
+    .case-stamp { gap: var(--space-m); padding: 2.5rem 1.5rem; margin-top: 2.25rem; }
     /* Height is inline now, so clamp with max-height; the aspect ratio pulls
        the width in with it. A plain `height` here would lose to the inline. */
     .case-logo, span.case-logo { max-height: 2.2rem; max-width: 100%; }
