@@ -13,16 +13,19 @@ credits:
     value: Self-produced
   - label: Medium
     value: Short film and sculpture. Neon flex LED strip, about 10 m of it, forming a number spanning about 5 m
+  - label: Location
+    value: Melbourne, Australia
   - label: The sculpture
     value: 0457 088 071, dated 26 November 2015
 exhibitions:
   - year: '2016'
     venue: Entrance Gallery, George Paton Gallery, Union House, University of Melbourne, 4 to 13 May
   - year: '2016'
-    venue: Watt Space Gallery, Newcastle
+    venue: National Campus Art Prize, Watt Space Gallery, Newcastle
 awards:
   - year: '2016'
-    name: 3D artwork prize, National Campus Art Prize
+    name: First prize, 3D artwork, National Campus Art Prize (TAG)
+    href: https://studentexperiencenetwork.com.au/about-us/
 essaySlug: 2016-07-25-after-the-tone
 poster: ../../assets/film/after-the-tone/poster.webp
 posterAlt: A dark suburban road at night, streetlights receding into the distance, with a mobile phone number glowing in blue above it.
