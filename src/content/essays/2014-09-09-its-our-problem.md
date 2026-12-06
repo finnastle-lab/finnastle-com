@@ -27,3 +27,11 @@ The lead singer of Cordrazine saw this one and commissioned
 [the animation he proposed with](/writing/2015-10-05-cordrazine).
 
 Animation and sketches by Finn Astle. Music: Dead Flag Blues, Godspeed You! Black Emperor.
+
+<div class="essay-sheet">
+
+![Twelve frames from It's our problem, all white line drawings on black: a staring face, a hand holding a gavel, hands reaching up towards a hanging figure, a tight spiral, and a traffic light against a field of ruled lines.](../../assets/film/its-our-problem/contact-sheet.webp)
+
+Twelve frames. It's our problem, 2014, 6:40.
+
+</div>

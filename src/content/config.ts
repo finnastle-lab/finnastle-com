@@ -78,4 +78,41 @@ const studio = defineCollection({
   }),
 });
 
-export const collections = { essays, poems, studio };
+// Film — the moving-image works. Separate from `essays` on purpose: the essay is
+// the account of making it, written in 2026; the film page is the record of the
+// work, assembled from documents of the time. Both exist, each links to the other.
+// Singular name, so the collection, the route and the asset folder all read the
+// same: `film`, `/film`, `src/assets/film/`.
+const film = defineCollection({
+  type: 'content',
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      // The year of the WORK, not of the upload. Two of the four were uploaded
+      // years after they were made, so these never derive from YouTube.
+      year: z.number(),
+      youtubeId: z.string(),
+      runtimeSeconds: z.number(),
+      synopsis: z.string(),
+      // Credits as ordered rows, not a sentence, so the page can set them as a
+      // record. Omit a row rather than guess at it.
+      credits: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+      exhibitions: z.array(z.object({ year: z.string(), venue: z.string() })).default([]),
+      awards: z.array(z.object({ year: z.string(), name: z.string() })).default([]),
+      // Acknowledgement of the lands a work crossed. Rendered only when written,
+      // because a placeholder here is worse than an absence.
+      country: z.string().optional(),
+      // The /writing entry that pairs with this film.
+      essaySlug: z.string(),
+      poster: image(),
+      posterAlt: z.string(),
+      contactSheet: image().optional(),
+      contactSheetAlt: z.string().optional(),
+      // Lower sits higher on /film. Hand-ordered, not by date, so the strongest
+      // work can lead.
+      order: z.number(),
+      draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { essays, poems, studio, film };

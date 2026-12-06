@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { fmtRuntime } from '../../lib/runtime';
+
+const films = (await getCollection('film', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+// The animations are not a lesser tier of the same collection, so they are not
+// in it. They are earlier, rougher, mostly solo, and they live as essays. This
+// is an index of them, not a set of cards.
+const animations = [
+  { title: "It's our problem", year: 2014, runtime: '6:40', slug: '2014-09-09-its-our-problem' },
+  { title: 'In order to propose', year: 2015, runtime: '1:45 and 4:03', slug: '2015-10-05-cordrazine' },
+  { title: 'To be kept in Mind', year: 2013, runtime: '1:51', slug: '2013-03-11-mind' },
+];
+---
+<BaseLayout title="Film" description="Moving-image works made between 2013 and 2018, from animation to film and sculpture." register="art">
+  <h1>Film</h1>
+  <p>Moving-image works made between 2013 and 2018, from animation to film and sculpture.</p>
+
+  <section aria-label="Films">
+    {films.map((f, i) => (
+      <article class="film-entry">
+        <a class="film-poster" href={`/film/${f.slug}`} tabindex="-1" aria-hidden="true">
+          {/* 3fr of a 59rem column, so ~34rem at the widest. The first is above
+              the fold on most screens; the rest load lazily. */}
+          <Image src={f.data.poster} alt="" widths={[400, 800, 1200]}
+            sizes="(max-width: 40rem) 100vw, 34rem"
+            loading={i === 0 ? 'eager' : 'lazy'} />
+        </a>
+        <div>
+          <h2><a href={`/film/${f.slug}`}>{f.data.title}</a></h2>
+          <p class="meta">
+            {f.data.year} · {fmtRuntime(f.data.runtimeSeconds)}<br />
+            Trent Crawford and Finn Astle
+          </p>
+          <p>{f.data.synopsis}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="animations">
+    <h2>Animations</h2>
+    <p>Earlier, and mostly made alone. Drawn frame by frame rather than shot.</p>
+    <ul class="catalogue">
+      {animations.map((a) => (
+        <li>
+          <a href={`/writing/${a.slug}`}>{a.title}</a>
+          <span class="meta">{a.year}</span>
+          <span class="meta catalogue-runtime">{a.runtime}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
