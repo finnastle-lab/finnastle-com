@@ -30,3 +30,14 @@ Shown at Aotu Studio in Beijing in 2018, and in the Black_Box space at
 Melbourne, 29 June to 20 July 2019.
 
 A film by Trent Crawford and Finn Astle.
+
+Watch it, with the credits, exhibition record and stills, on the
+[Phosphene film page](/film/phosphene).
+
+<div class="essay-sheet">
+
+![Twelve frames from Phosphene: a lit screen on a tripod standing in a salt flat, a sand dune and a field of construction dirt; an advertising screen in a shopping mall; close-ups of the screen's own pixels; Beijing at night; and the empty red-brick towers of Ordos.](../../assets/film/phosphene/contact-sheet.webp)
+
+Twelve frames. Phosphene, 2018, 9:32.
+
+</div>

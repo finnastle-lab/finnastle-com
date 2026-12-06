@@ -606,6 +606,22 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .essay img { width: 100%; height: auto; display: block; margin: var(--space-m) 0; }
 .essay-clip { width: 100%; height: auto; display: block; margin: 1.5rem 0; }
 
+/* --- Film contact sheet -----------------------------------------------------
+   Twelve frames at the foot of a film essay. The sheet is rendered on --ink,
+   the same ground .essay-film puts behind the player, so the two dark blocks
+   bracket the piece instead of reading as two different decisions. Held at the
+   prose width for the same reason: wider than the player it would outrank the
+   film it came from. */
+.essay-sheet { margin: 2.5rem 0 0; }
+.essay-sheet p { margin: 0; max-width: none; }
+.essay-sheet img { margin: 0; }
+.essay-sheet p + p {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--graphite);
+  margin-top: 0.55rem;
+}
+
 /* A film that lives on YouTube rather than in the repo. nocookie host, so a
    reader who only scrolls past is not handed a tracking cookie. */
 .essay-film {
@@ -622,6 +638,118 @@ code { font-family: var(--mono); font-size: 0.9em; }
   height: 100%;
   border: 0;
   display: block;
+}
+
+/* --- Film ------------------------------------------------------------------
+   Two layouts, /film and /film/<slug>. Design study by GPT (film-layouts-v3),
+   ported onto the canonical tokens: the study shipped its own preview palette
+   and its own dark mapping, neither of which is used here.
+
+   Three widths are in play and the difference between them is the structure:
+   the player runs the full content column, the contact sheet sits at 50rem,
+   and prose caps at 40rem as everywhere else. */
+
+.film-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2rem;
+  align-items: start;
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid var(--line);
+}
+.film-entry h2 { margin: 0 0 0.6rem; }
+.film-entry h2 a { text-decoration: none; }
+.film-entry h2 a:hover { text-decoration: underline; }
+.film-entry p { margin: 0.8rem 0 0; }
+.film-poster { display: block; background: var(--ink); }
+.film-poster img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* The animations are a change of medium, not a demotion, so the heading is the
+   same size as everything else and the rule above it is the strong one. */
+.animations { margin-top: 3.5rem; border-top: 1px solid var(--line-strong); padding-top: 0.5rem; }
+.catalogue { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.catalogue li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4rem 8rem;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.catalogue a {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1.1;
+  text-decoration: none;
+}
+.catalogue a:hover { text-decoration: underline; }
+.catalogue-runtime { text-align: right; }
+
+/* --- A film page --- */
+.film-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.film-player img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.film-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.film-player button {
+  position: absolute;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.film-player button:hover { background: var(--ink); color: var(--paper); }
+
+.film-title { margin-top: 2rem; }
+.film-meta { margin: 0 0 1.4rem; }
+.film-synopsis, .film-body p { max-width: 40rem; }
+.film-record { max-width: 40rem; }
+.film-record h3 { margin: 2rem 0 0.5rem; }
+
+/* Same register as the certificate receipt below: technical detail set in
+   Cousine between two hairlines, no box. */
+.receipt {
+  margin: 0;
+  border-block: 1px solid var(--line);
+  padding: 0.7rem 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: var(--graphite);
+}
+.receipt div { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 1rem; padding: 0.22rem 0; }
+.receipt--dated div { grid-template-columns: 5rem minmax(0, 1fr); }
+.receipt dt, .receipt dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Country is not fine print. It gets the synopsis's size, not the receipt's. */
+.film-country { max-width: 40rem; margin: 2.5rem 0; }
+.film-country h3 { margin: 0 0 0.5rem; }
+
+.film-sheet { max-width: 50rem; margin: 3rem 0 0; }
+.film-sheet h3 { margin: 0 0 0.75rem; }
+.film-sheet img { display: block; width: 100%; height: auto; }
+
+.film-essay { max-width: 40rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .film-entry { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .catalogue li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 1rem; }
+  .catalogue a { grid-column: 1 / -1; }
+  .catalogue-runtime { text-align: left; }
+  .receipt div, .receipt--dated div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .receipt dt { font-weight: 700; }
+  .film-sheet { margin-top: 2.5rem; }
 }
 
 /* --- Certificate receipt (the certificates essay) --------------------------- */

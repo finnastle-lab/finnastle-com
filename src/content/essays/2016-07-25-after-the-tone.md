@@ -25,3 +25,14 @@ It won the 3D artwork prize at the National Campus Art Prize, Watt Space Gallery
 2016. It showed at George Paton Gallery in Melbourne the same year.
 
 A short film and sculpture by Trent Crawford and Finn Astle.
+
+Watch it, with the credits, exhibition record and stills, on the
+[After the Tone film page](/film/after-the-tone).
+
+<div class="essay-sheet">
+
+![Twelve frames from After the Tone: office plants behind glass, a man at a monitor, a tangle of network cables, a fish in a tank, an empty train carriage, a white underpass, hands on a steering wheel at night, and the phone number glowing in blue above a freeway.](../../assets/film/after-the-tone/contact-sheet.webp)
+
+Twelve frames. After the Tone, 2016, 8:16.
+
+</div>
