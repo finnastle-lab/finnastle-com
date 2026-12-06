@@ -56,6 +56,11 @@ const editorialNote = notes[entry.slug as keyof typeof notes];
 
     <p class="essay-meta">
       <time datetime={entry.data.pubDate.toISOString()}>{fmt(entry.data.pubDate)}</time>
+      {entry.data.updatedDate && (
+        <>
+          {' · '}Revised <time datetime={entry.data.updatedDate.toISOString()}>{fmt(entry.data.updatedDate)}</time>
+        </>
+      )}
       {platform && entry.data.canonicalUrl && (
         <>
           {' · '}First published on <a href={entry.data.canonicalUrl} rel="external">{platform}</a>,
