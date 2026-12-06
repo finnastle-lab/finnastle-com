@@ -1,4 +1,5 @@
 ---
+import EditorialNote from '../../components/EditorialNote.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import dashboard from '../../assets/tools/almanac-dashboard.png';
@@ -47,6 +48,7 @@ const reads = [
   </figure>
 
   <section class="page-section">
+  <div class="editorial-note-anchor">
   <h2>I hate the Instagram dashboard</h2>
 
   <p>Checking how a post did means opening the app, which means the Reels feed,
@@ -56,6 +58,8 @@ const reads = [
 
   <p>Almanac pulls the numbers instead and lands them in one place every
     Sunday. No unlocking required.</p>
+  <EditorialNote image="intermission-lettering" tag="TIME + ATTENTION" alt="INTERMISSION in condensed serif capitals." ink />
+  </div>
 
   <h3>What it reads</h3>
   <dl class="alm-reads">
