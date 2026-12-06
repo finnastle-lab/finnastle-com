@@ -31,7 +31,7 @@ const signposts: Record<number, string> = {
     <p class="stub">No published essays yet.</p>
   ) : (
     eras.map(([year, items], i) => (
-      <section class="essay-era">
+      <section class="essay-era page-section">
         {i > 0 && (
           <img class="flourish" src={sunFlourishImg.src} alt="" aria-hidden="true" />
         )}

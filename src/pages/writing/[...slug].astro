@@ -1,4 +1,5 @@
 ---
+import EditorialNote from '../../components/EditorialNote.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
@@ -24,6 +25,19 @@ const platform = entry.data.syndicatedFrom ? PLATFORM[entry.data.syndicatedFrom]
 
 // Per-essay closing line. No house fallback: an essay without one just gets the button.
 const cta = entry.data.instagramCta;
+
+// Authored per essay; never a random or generic flourish.
+const notes = {
+  'inconvenient-truth-for-copywriters-reply': {
+    image: 'vegas-print-ad', tag: 'WORDS + FORM',
+    alt: 'A vintage Free Las Vegas Vacation print advertisement.',
+  },
+  'pitch-ends-head-doesnt': {
+    image: 'intermission-lettering', tag: 'AFTER THE PITCH',
+    alt: 'INTERMISSION in condensed serif capitals.', ink: true,
+  },
+} as const;
+const editorialNote = notes[entry.slug as keyof typeof notes];
 ---
 <BaseLayout
   title={entry.data.title}
@@ -35,6 +49,7 @@ const cta = entry.data.instagramCta;
   publishedTime={entry.data.pubDate}
 >
   <article class="essay">
+    <header class="editorial-note-anchor">
     <h1>{entry.data.title}</h1>
 
     {entry.data.description && <p class="essay-standfirst">{entry.data.description}</p>}
@@ -48,6 +63,8 @@ const cta = entry.data.instagramCta;
         </>
       )}
     </p>
+    {editorialNote && <EditorialNote {...editorialNote} />}
+    </header>
 
     {entry.data.heroImage && (
       <Image

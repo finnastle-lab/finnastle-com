@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { fmtRuntime } from '../../lib/runtime';
+
+export async function getStaticPaths() {
+  const films = await getCollection('film', ({ data }) => !data.draft);
+  return films.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+type Props = { entry: CollectionEntry<'film'> };
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await entry.render();
+
+// The medium row doubles as the meta line's third part where there is one, so
+// the line stays short rather than carrying every credit twice.
+const mediumRow = d.credits.find((c) => c.label === 'Medium');
+const medium = mediumRow?.value.split('.')[0];
+---
+<BaseLayout
+  title={d.title}
+  description={d.synopsis}
+  register="art"
+  image={d.poster}
+  imageAlt={d.posterAlt}
+  ogType="article"
+>
+  <p><a href="/film">← Film</a></p>
+
+  <article class="film">
+    {/* Poster first. Nothing reaches YouTube until the button is pressed. */}
+    <div class="film-player" data-player data-video={d.youtubeId} data-title={d.title}>
+      <Image src={d.poster} alt={d.posterAlt} widths={[640, 1280, 1920]}
+        sizes="(max-width: 40rem) 100vw, 59rem" loading="eager" />
+      <button type="button" aria-label={`Play ${d.title}`}>Play</button>
+    </div>
+
+    <h1 class="film-title">{d.title}</h1>
+    <p class="meta film-meta">
+      {d.year} · {fmtRuntime(d.runtimeSeconds)}{medium && <> · {medium}</>}
+    </p>
+    <p class="film-synopsis">{d.synopsis}</p>
+
+    <div class="film-body"><Content /></div>
+
+    {d.credits.length > 0 && (
+      <section class="film-record">
+        <h3>Credits</h3>
+        <dl class="receipt">
+          {d.credits.map((c) => (
+            <div><dt>{c.label}</dt><dd>{c.value}</dd></div>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    {d.exhibitions.length > 0 && (
+      <section class="film-record">
+        <h3>Exhibitions</h3>
+        <dl class="receipt receipt--dated">
+          {d.exhibitions.map((e) => (
+            <div><dt>{e.year}</dt><dd>{e.venue}</dd></div>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    {d.awards.length > 0 && (
+      <section class="film-record">
+        <h3>Awards</h3>
+        <dl class="receipt receipt--dated">
+          {d.awards.map((a) => (
+            <div><dt>{a.year}</dt><dd>{a.name}</dd></div>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    {/* Rendered only when written. A placeholder acknowledgement is worse than
+        none, particularly on a work about whose Country it crossed. */}
+    {d.country && (
+      <section class="film-country">
+        <h3>Country</h3>
+        <p>{d.country}</p>
+      </section>
+    )}
+
+    {d.contactSheet && (
+      <figure class="film-sheet">
+        <h3>Contact sheet</h3>
+        <Image src={d.contactSheet} alt={d.contactSheetAlt ?? ''}
+          widths={[800, 1600, 2010]} sizes="(max-width: 40rem) 100vw, 50rem" loading="lazy" />
+      </figure>
+    )}
+
+    <p class="film-essay">
+      <a href={`/writing/${d.essaySlug}`}>Read the essay on making {d.title} →</a>
+    </p>
+  </article>
+</BaseLayout>
+
+<script>
+  // One handler, delegated. The iframe is built on click and never before, so
+  // the page makes no request to YouTube for a visitor who does not press play.
+  document.addEventListener('click', (event) => {
+    const btn = (event.target as HTMLElement)?.closest('[data-player] button');
+    if (!btn) return;
+    const player = btn.closest<HTMLElement>('[data-player]');
+    if (!player?.dataset.video) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(player.dataset.video)}?autoplay=1`;
+    iframe.title = player.dataset.title ?? '';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    player.replaceChildren(iframe);
+    iframe.focus();
+  });
+</script>

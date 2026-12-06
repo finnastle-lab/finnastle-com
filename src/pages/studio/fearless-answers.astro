@@ -1,4 +1,5 @@
 ---
+import EditorialNote from '../../components/EditorialNote.astro';
 import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import cloud from '../../assets/elements/comic-cloud-hatched-outline.png';
@@ -39,16 +40,25 @@ const clients = [
       style="top:-1rem; right:-1rem; width:96px; opacity:.6;" />
   </section>
 
+  <section class="page-section fa-intro editorial-note-anchor">
   <h2>Searching fearlessly for answers.</h2>
   <p>You don't know the answer yet. You still have to make a start.</p>
   <p>I've worked across campaigns, content design and production. Often that means learning something the brief didn't say I'd need, making a version, finding where it falls short and changing how I work.</p>
   <p>Fearless Answers is a name for that process. Enough direction to start. Enough freedom to reconsider.</p>
+  <EditorialNote image="falcon-drawing" tag="ART + IDEAS" alt="Ink drawing of a falcon in flight beneath a sun and cloud." ink />
 
+  </section>
+
+  <section class="page-section editorial-note-anchor">
   <h2>Freedom needs a frame.</h2>
   <p>An idea can arrive as a strange phrase, a joke or something you've noticed that nobody else seems bothered by. Research helps establish whether anyone else cares. Strategy gives it a job.</p>
   <p>Then it needs making. I break the larger task into smaller ones: what needs writing, what needs building, what can be automated and where I need to make the call.</p>
   <p>Sometimes the work is a headline. Sometimes it's the system that lets a team produce hundreds of pieces without losing the idea.</p>
+  <EditorialNote image="super-starliner" tag="WORDS + FORM" alt="Chromed Super Starliner script lettering from a car badge." />
 
+  </section>
+
+  <section class="page-section">
   <h2>How the work gets delivered</h2>
   <div class="fa-prongs">
     {prongs.map((p) => (
@@ -70,6 +80,9 @@ const clients = [
     <li>D&amp;AD Young Bloods and Snapchat Lions finalist</li>
   </ul>
 
+  </section>
+
+  <section class="page-section">
   <h2>Skills and counting</h2>
   {prongs.map((p) => (
     <div class="fa-group">
@@ -85,6 +98,9 @@ const clients = [
     </div>
   ))}
 
+  </section>
+
+  <section class="page-section">
   <h2>Working for clients with purpose</h2>
   <p>Communications for all kinds of business: copywriting and creative
     direction or content strategy, for E-Commerce, Health, Lifestyle, and B2B.</p>
@@ -92,40 +108,42 @@ const clients = [
     {clients.map((c) => <li>{c}</li>)}
   </ul>
 
-  <hr />
+  </section>
+
+  <section class="page-section page-section--close">
   <p><a href="/studio">See the work and case studies</a></p>
   <p>Briefs and enquiries: <a href="mailto:finnastle@gmail.com">finnastle@gmail.com</a>.</p>
 
+  </section>
 </BaseLayout>
 
 <style>
   .fa-duality {
     position: relative;
-    margin: 1.5rem 0 2rem;
+    margin: var(--space-m) 0 0;
   }
+  .fa-intro { margin-block-start: var(--space-m); }
   .fa-head {
     font-family: var(--serif);
     font-style: italic;
     font-size: clamp(2.2rem, 8vw, 4rem);
-    margin: 0 0 0.75rem;
+    margin: 0 0 var(--space-xs);
   }
   .fa-head .amp { color: var(--accent); font-style: normal; }
   .fa-prongs {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 1.5rem;
-    margin: 1.5rem 0 2.5rem;
-    border-top: 1px solid var(--line);
-    padding-top: 1.5rem;
+    gap: var(--space-m);
+    margin: var(--space-m) 0 var(--space-l);
   }
   .fa-prong h3 {
     font-family: var(--serif);
     font-style: italic;
     font-size: 1.3rem;
-    margin: 0 0 0.4rem;
+    margin: 0 0 var(--space-2xs);
   }
   .fa-prong p { margin: 0; color: var(--graphite); }
-  .fa-group { margin-top: 1.75rem; }
+  .fa-group { margin-top: var(--space-m); }
   .fa-group-label {
     font-family: var(--sans);
     font-size: 0.72rem;
@@ -134,17 +152,17 @@ const clients = [
     color: var(--graphite);
     margin: 0;
   }
-  .fa-skills { border-top: 1px solid var(--line); margin-top: 1.5rem; }
-  .fa-skills details { border-bottom: 1px solid var(--line); padding: 0.9rem 0; }
+  .fa-skills { border-top: 1px solid var(--line); margin-top: var(--space-xs); }
+  .fa-skills details { border-bottom: 1px solid var(--line); padding: var(--space-s) 0; }
   .fa-skills summary {
     font-family: var(--serif); font-style: italic; font-size: 1.2rem;
     cursor: pointer; list-style: none;
   }
   .fa-skills summary::-webkit-details-marker { display: none; }
-  .fa-skills p { margin: 0.75rem 0 0; color: var(--graphite); }
+  .fa-skills p { margin: var(--space-xs) 0 0; color: var(--graphite); }
   .fa-clients {
-    list-style: none; margin: 1.5rem 0; padding: 0;
-    display: flex; flex-wrap: wrap; gap: 0.6rem 1rem;
+    list-style: none; margin: var(--space-m) 0 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: var(--space-xs);
     font-family: var(--sans); font-size: 0.82rem; color: var(--graphite);
   }
   .fa-clients li { border: 1px solid var(--line); padding: 0.25rem 0.7rem; border-radius: 999px; }

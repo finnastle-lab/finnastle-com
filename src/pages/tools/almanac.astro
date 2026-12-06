@@ -1,4 +1,5 @@
 ---
+import EditorialNote from '../../components/EditorialNote.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import dashboard from '../../assets/tools/almanac-dashboard.png';
@@ -46,6 +47,8 @@ const reads = [
       thumbnails of a chart.</figcaption>
   </figure>
 
+  <section class="page-section">
+  <div class="editorial-note-anchor">
   <h2>I hate the Instagram dashboard</h2>
 
   <p>Checking how a post did means opening the app, which means the Reels feed,
@@ -55,6 +58,8 @@ const reads = [
 
   <p>Almanac pulls the numbers instead and lands them in one place every
     Sunday. No unlocking required.</p>
+  <EditorialNote image="intermission-lettering" tag="TIME + ATTENTION" alt="INTERMISSION in condensed serif capitals." ink />
+  </div>
 
   <h3>What it reads</h3>
   <dl class="alm-reads">
@@ -72,6 +77,9 @@ const reads = [
       row copies out as TSV or JSON.</figcaption>
   </figure>
 
+  </section>
+
+  <section class="page-section">
   <h2>How it gets there</h2>
 
   <p>A Cloudflare Worker wakes on a Sunday cron, asks the Instagram Graph API
@@ -85,15 +93,18 @@ const reads = [
     <figcaption>The door. One password, no account, no email.</figcaption>
   </figure>
 
+  </section>
+
+  <section class="page-section">
   <h2>It works, annoyingly</h2>
 
   <p>It's honestly a little annoying how well it works: I built a tool to stop
     myself opening an app, and now I open the tool instead. Same behaviour,
     different app, nobody trying to sell me something in between.</p>
 
-  <hr />
+  </section>
 
-  <section class="alm-close">
+  <section class="alm-close page-section">
     <p class="alm-close-copy">Almanac just needs your own Meta Graph API key,
       pointed at a different account.</p>
     <a class="alm-close-btn" href="mailto:finnastle@gmail.com?subject=Almanac">Say g'day</a>
@@ -109,17 +120,17 @@ const reads = [
     font-size: clamp(1.25rem, 3vw, 1.6rem);
     line-height: 1.25;
     max-width: 32rem;
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-m);
   }
 
   /* Accent chip — vermilion's single appearance on this page. */
   .alm-actions {
     display: flex;
     align-items: center;
-    gap: 1rem 1.25rem;
+    gap: 1rem var(--space-s);
     flex-wrap: wrap;
     max-width: none;
-    margin-bottom: 2.5rem;
+    margin-bottom: var(--space-m);
   }
   .alm-cta {
     display: inline-block;
@@ -137,7 +148,7 @@ const reads = [
   .alm-cta:hover { background: var(--accent-press); border-color: var(--accent-press); }
   .alm-note { font-size: 0.82rem; color: var(--graphite); }
 
-  .alm-shot { margin: 2.5rem 0; }
+  .alm-shot { margin: var(--space-m) 0 0; }
   .alm-shot img {
     display: block;
     width: 100%;
@@ -159,7 +170,7 @@ const reads = [
   .alm-read {
     display: grid;
     grid-template-columns: 11rem 1fr;
-    gap: 0 1.25rem;
+    gap: 0 var(--space-s);
     padding: 0.7rem 0;
     border-top: 1px solid var(--line);
   }
@@ -175,7 +186,7 @@ const reads = [
   .alm-close {
     background: var(--ink);
     color: var(--paper);
-    padding: 2rem 1.75rem;
+    padding: var(--space-m);
     display: flex;
     align-items: center;
     justify-content: space-between;
