@@ -74,7 +74,7 @@ const retired = [
     <img class="flourish" src={flourish.src} alt="" aria-hidden="true" width="76" />
 
     <!-- ============================================ for agents -->
-    <section id="rules" class="ds-sec">
+    <section id="rules" class="ds-sec page-section">
       <h2>Before you change anything</h2>
       <p>
         The short version, for anyone (or anything) implementing against this
@@ -115,7 +115,7 @@ const retired = [
     </section>
 
     <!-- ============================================ I -->
-    <section id="foundations" class="ds-sec">
+    <section id="foundations" class="ds-sec page-section">
       <p class="ds-num">I</p>
       <h2>Identity foundations</h2>
 
@@ -249,7 +249,7 @@ const retired = [
     <img class="flourish" src={flourish.src} alt="" aria-hidden="true" width="76" />
 
     <!-- ============================================ II -->
-    <section id="marks" class="ds-sec">
+    <section id="marks" class="ds-sec page-section">
       <p class="ds-num">II</p>
       <h2>Marks</h2>
 
@@ -366,7 +366,7 @@ const retired = [
     <img class="flourish" src={flourish.src} alt="" aria-hidden="true" width="76" />
 
     <!-- ============================================ III -->
-    <section id="images" class="ds-sec">
+    <section id="images" class="ds-sec page-section">
       <p class="ds-num">III</p>
       <h2>Image language</h2>
 
@@ -461,7 +461,7 @@ const retired = [
     <img class="flourish" src={flourish.src} alt="" aria-hidden="true" width="76" />
 
     <!-- ============================================ IV -->
-    <section id="digital" class="ds-sec">
+    <section id="digital" class="ds-sec page-section">
       <p class="ds-num">IV</p>
       <h2>Digital design language</h2>
 
@@ -514,7 +514,7 @@ const retired = [
     <img class="flourish" src={flourish.src} alt="" aria-hidden="true" width="76" />
 
     <!-- ============================================ V -->
-    <section id="motion" class="ds-sec">
+    <section id="motion" class="ds-sec page-section">
       <p class="ds-num">V</p>
       <h2>Motion and atmosphere</h2>
 
@@ -564,7 +564,7 @@ const retired = [
     <img class="flourish" src={flourish.src} alt="" aria-hidden="true" width="76" />
 
     <!-- ============================================ retired -->
-    <section id="retired" class="ds-sec">
+    <section id="retired" class="ds-sec page-section">
       <p class="ds-num">VI</p>
       <h2>Retired</h2>
       <p>
@@ -608,7 +608,7 @@ const retired = [
 </BaseLayout>
 
 <style>
-  .ds { padding-bottom: 2rem; }
+  .ds { padding-bottom: var(--space-m); }
 
   .ds-open { padding: 1rem 0 0; }
   .ds-eyebrow {
@@ -623,12 +623,15 @@ const retired = [
     max-width: 38rem; margin-top: 1.5rem;
   }
 
-  .ds-sec { padding-top: 1.5rem; scroll-margin-top: 4.5rem; }
+  .ds-sec { scroll-margin-top: 5rem; }
+  .ds > :global(.flourish) { margin: var(--space-l) auto var(--space-m); }
+  .ds > :global(.flourish) + .ds-sec { margin-block-start: 0; }
   .ds-num {
     font-family: var(--sans); font-size: 0.72rem; font-weight: 600;
     letter-spacing: 0.14em; color: var(--graphite); margin: 0 0 0.2rem;
   }
   .ds-sec > h2 { margin-top: 0; }
+  .ds-sec > h3 { margin-block-start: var(--space-l); }
   .ds-lead {
     font-family: var(--serif); font-style: italic;
     font-size: clamp(1.4rem, 3.4vw, 1.9rem); line-height: 1.15;
@@ -637,7 +640,7 @@ const retired = [
   .ds-sub {
     font-family: var(--sans); font-size: 0.76rem; font-weight: 600;
     letter-spacing: 0.09em; text-transform: uppercase; color: var(--graphite);
-    margin: 2rem 0 0.75rem;
+    margin: var(--space-m) 0 var(--space-xs);
   }
   .ds-caption {
     font-family: var(--sans); font-size: 0.8rem; color: var(--graphite);
@@ -660,7 +663,7 @@ const retired = [
   /* --- registers --- */
   .ds-registers {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 1rem; margin: 1.25rem 0 2rem;
+    gap: 1rem; margin: var(--space-s) 0 var(--space-m);
   }
   .ds-register { border: 1px solid var(--line); background: var(--card); padding: 1rem; }
   /* The real rule is :root[data-register="studio"], which only ever matches the
@@ -675,18 +678,18 @@ const retired = [
     font-family: var(--sans); font-size: 0.68rem; font-weight: 600;
     letter-spacing: 0.09em; text-transform: uppercase; color: var(--graphite);
   }
-  .ds-reg-demo { margin: 0.5rem 0 0.75rem; max-width: none; }
+  .ds-reg-demo { margin: 0.5rem 0 var(--space-xs); max-width: none; }
   .ds-reg-demo a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
   .ds-chip {
     font-family: var(--sans); font-size: 0.66rem; letter-spacing: 0.06em;
     border: 1px solid var(--accent); color: var(--accent);
-    padding: 0.14rem 0.4rem; border-radius: 2px; display: inline-block;
+    padding: 0.14rem var(--space-2xs); border-radius: 2px; display: inline-block;
   }
 
   /* --- code --- */
   .ds-code {
     border: 1px solid var(--line); background: var(--card);
-    padding: 0.75rem 1rem; overflow-x: auto; margin: 1rem 0;
+    padding: var(--space-xs) 1rem; overflow-x: auto; margin: 1rem 0;
   }
   .ds-code pre { margin: 0; font-size: 0.8rem; }
   .ds-code code { white-space: pre; }
@@ -694,7 +697,7 @@ const retired = [
   /* --- swatches --- */
   .ds-swatches {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-    gap: 0.75rem; margin: 1.25rem 0 0.75rem;
+    gap: var(--space-xs); margin: var(--space-s) 0 var(--space-xs);
   }
   .ds-swatch { border: 1px solid var(--line); background: var(--card); }
   .ds-chip-fill { height: 3.2rem; border-bottom: 1px solid var(--line); }
@@ -707,7 +710,7 @@ const retired = [
 
   /* --- voices --- */
   .ds-voice { border-top: 1px solid var(--line); padding: 1.1rem 0; }
-  .ds-voice-meta { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+  .ds-voice-meta { display: flex; align-items: baseline; gap: var(--space-xs); flex-wrap: wrap; }
   .ds-voice-role {
     font-family: var(--sans); font-size: 0.64rem; font-weight: 600;
     letter-spacing: 0.1em; text-transform: uppercase; color: var(--graphite);
@@ -716,7 +719,7 @@ const retired = [
   .ds-voice-token { font-size: 0.72rem; color: var(--graphite); }
   .ds-voice-demo {
     font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.12;
-    margin: 0.5rem 0 0.4rem; max-width: none;
+    margin: 0.5rem 0 var(--space-2xs); max-width: none;
   }
   .ds-stack { margin: 0.3rem 0 0; }
   .ds-stack code { font-size: 0.7rem; color: var(--graphite); word-break: break-word; }
@@ -726,7 +729,7 @@ const retired = [
   .ds-table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
   .ds-table--wide { min-width: 44rem; margin: 0; }
   .ds-table th, .ds-table td {
-    text-align: left; vertical-align: top; padding: 0.55rem 0.75rem;
+    text-align: left; vertical-align: top; padding: 0.55rem var(--space-xs);
     border-bottom: 1px solid var(--line); font-size: 0.84rem;
   }
   .ds-table thead th {
@@ -743,11 +746,11 @@ const retired = [
   .ds-hash { font-size: 0.68rem; word-break: break-all; }
   .ds-when { font-family: var(--sans); font-size: 0.74rem; color: var(--graphite); white-space: nowrap; }
 
-  .ds-inline-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.86rem; }
+  .ds-inline-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem var(--space-s); font-size: 0.86rem; }
 
   .ds-check {
     font-family: var(--sans); font-size: 0.78rem;
-    border: 1px solid var(--line-strong); padding: 0.5rem 0.75rem;
+    border: 1px solid var(--line-strong); padding: 0.5rem var(--space-xs);
     display: inline-block; max-width: none;
   }
   .ds-check--bad { border-color: var(--accent); color: var(--accent); }
@@ -756,13 +759,13 @@ const retired = [
   .ds-mark-hero {
     border: 1px solid var(--line); background: var(--card);
     padding: 2.5rem 1rem; display: flex; justify-content: center;
-    margin: 1.25rem 0;
+    margin: var(--space-s) 0;
   }
   .ds-mark-hero img { max-width: 100%; height: auto; }
   .ds-sizes {
-    display: flex; align-items: flex-end; gap: 2rem; flex-wrap: wrap;
+    display: flex; align-items: flex-end; gap: var(--space-m); flex-wrap: wrap;
     border: 1px solid var(--line); background: var(--card);
-    padding: 1.25rem; margin: 1rem 0;
+    padding: var(--space-s); margin: 1rem 0;
   }
   .ds-sizes > div { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
   .ds-sizes span {
@@ -770,11 +773,11 @@ const retired = [
   }
   .ds-marks {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-    gap: 1rem; margin: 1.25rem 0;
+    gap: 1rem; margin: var(--space-s) 0;
   }
   .ds-markcard {
     margin: 0; border: 1px solid var(--line); background: var(--card);
-    padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;
+    padding: 1rem; display: flex; flex-direction: column; gap: var(--space-xs);
   }
   .ds-markcard img { align-self: flex-start; height: auto; }
   .ds-markcard figcaption { font-size: 0.82rem; }
@@ -783,7 +786,7 @@ const retired = [
   .ds-tax { list-style: none; padding: 0; margin: 1rem 0; }
   .ds-tax li {
     display: grid; grid-template-columns: 7rem 2.5rem 1fr;
-    gap: 0.75rem; align-items: baseline;
+    gap: var(--space-xs); align-items: baseline;
     border-bottom: 1px solid var(--line); padding: 0.45rem 0;
     font-size: 0.86rem;
   }
@@ -792,13 +795,13 @@ const retired = [
 
   .ds-gallery {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-    gap: 1.25rem; margin: 1.25rem 0;
+    gap: var(--space-s); margin: var(--space-s) 0;
   }
   .ds-shot { margin: 0; }
   .ds-shot-frame {
     border: 1px solid var(--line); background: var(--card);
     aspect-ratio: 4 / 3; display: flex; align-items: center;
-    justify-content: center; overflow: hidden; padding: 0.75rem;
+    justify-content: center; overflow: hidden; padding: var(--space-xs);
   }
   .ds-shot-frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
   .ds-shot figcaption {
@@ -819,7 +822,7 @@ const retired = [
   /* --- archetypes --- */
   .ds-arch {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: 0.75rem; margin: 1rem 0;
+    gap: var(--space-xs); margin: 1rem 0;
   }
   .ds-arch > div {
     border-left: 2px solid var(--line-strong); padding-left: 0.85rem;
@@ -838,14 +841,14 @@ const retired = [
   .ds-btn {
     font-family: var(--sans); font-size: 0.78rem; color: var(--ink);
     background: var(--card); border: 1px solid var(--line-strong);
-    padding: 0.4rem 0.8rem; border-radius: 3px; cursor: pointer;
+    padding: var(--space-2xs) 0.8rem; border-radius: 3px; cursor: pointer;
     text-decoration: none; display: inline-block;
   }
   .ds-btn:hover { border-color: var(--ink); }
   .ds-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
   /* --- motion status --- */
-  .ds-status { margin: 1.25rem 0; }
+  .ds-status { margin: var(--space-s) 0; }
   .ds-status-row {
     display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem;
     border-top: 1px solid var(--line); padding: 0.7rem 0; align-items: start;
@@ -863,7 +866,7 @@ const retired = [
   .ds-gate li { margin-bottom: 0.3rem; font-size: 0.9rem; }
 
   .ds-foot {
-    margin-top: 3rem; padding-top: 1.25rem;
+    margin-top: var(--page-section-gap); padding-top: var(--space-m);
     border-top: 1px solid var(--line-strong);
     font-family: var(--sans); font-size: 0.76rem; color: var(--graphite);
   }
@@ -872,6 +875,6 @@ const retired = [
   @media (max-width: 620px) {
     .ds-tax li { grid-template-columns: 6rem 2.2rem 1fr; gap: 0.5rem; }
     .ds-prov-row, .ds-status-row { grid-template-columns: 1fr; gap: 0.3rem; }
-    .ds-sizes { gap: 1.25rem; }
+    .ds-sizes { gap: var(--space-s); }
   }
 </style>
