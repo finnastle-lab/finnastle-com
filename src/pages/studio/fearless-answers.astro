@@ -1,4 +1,5 @@
 ---
+import EditorialNote from '../../components/EditorialNote.astro';
 import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import cloud from '../../assets/elements/comic-cloud-hatched-outline.png';
@@ -39,19 +40,21 @@ const clients = [
       style="top:-1rem; right:-1rem; width:96px; opacity:.6;" />
   </section>
 
-  <section class="page-section fa-intro">
+  <section class="page-section fa-intro editorial-note-anchor">
   <h2>Searching fearlessly for answers.</h2>
   <p>You don't know the answer yet. You still have to make a start.</p>
   <p>I've worked across campaigns, content design and production. Often that means learning something the brief didn't say I'd need, making a version, finding where it falls short and changing how I work.</p>
   <p>Fearless Answers is a name for that process. Enough direction to start. Enough freedom to reconsider.</p>
+  <EditorialNote image="falcon-drawing" tag="ART + IDEAS" alt="Ink drawing of a falcon in flight beneath a sun and cloud." ink />
 
   </section>
 
-  <section class="page-section">
+  <section class="page-section editorial-note-anchor">
   <h2>Freedom needs a frame.</h2>
   <p>An idea can arrive as a strange phrase, a joke or something you've noticed that nobody else seems bothered by. Research helps establish whether anyone else cares. Strategy gives it a job.</p>
   <p>Then it needs making. I break the larger task into smaller ones: what needs writing, what needs building, what can be automated and where I need to make the call.</p>
   <p>Sometimes the work is a headline. Sometimes it's the system that lets a team produce hundreds of pieces without losing the idea.</p>
+  <EditorialNote image="super-starliner" tag="WORDS + FORM" alt="Chromed Super Starliner script lettering from a car badge." />
 
   </section>
 
