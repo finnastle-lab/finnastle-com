@@ -11,6 +11,10 @@ credits:
     value: Trent Crawford
   - label: Production
     value: Self-produced
+  - label: Medium
+    value: Short film and screen installation
+  - label: Screen
+    value: Custom LED screen using a Raspberry Pi and a Changhong television
   - label: Locations
     value: Kangbashi, Ordos, Inner Mongolia, and Beijing
 exhibitions:
