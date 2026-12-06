@@ -337,3 +337,10 @@ for Finn.
 Acknowledgement wording follows the same rule. The 2016 George Paton media release
 carries a model Finn has already put his name to, naming the Wurundjeri people of the
 Kulin Nation as Traditional Owners of the land the work was developed and presented on.
+
+
+## 12. Content resolution, 6 December 2026
+
+- After the Tone: 2016 National Campus Art Prize, Watt Space Gallery, Newcastle; first prize for 3D artwork (category confirmed by Finn, exact official category wording not independently recovered). Trent Crawford’s CV and KINGS archive corroborate year, venue and first place: https://trentcrawford.net/curriculumvitae and https://www.kingsartistrun.org.au/program/black_box-phosphene/. TAG is Tertiary Access Group, now Student Experience Network: https://studentexperiencenetwork.com.au/about-us/. The obsolete 2017 Courthouse/Lockup grant claim is removed from the exhibition page; no separate exhibition there established. Melbourne filming location confirmed by Finn’s art CV; specific freeway not confirmed.
+- Downpour: Finn confirms Open Borders, ASRC fundraising event (2016), and George Paton Gallery, University of Melbourne (year not supplied). Geographic country Australia; a general acknowledgement is used without naming unverified individual Countries. Section 11’s provisional names remain unpublished. The essay’s Simpson Desert reference is corrected to Lambert Centre.
+- Phosphene: short film and screen installation, custom LED screen using Raspberry Pi and Changhong television (artist-supplied hardware description; brand spelling standardised, model unverified).

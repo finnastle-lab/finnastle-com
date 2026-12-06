@@ -73,7 +73,7 @@ const medium = mediumRow?.value.split('.')[0];
         <h3>Awards</h3>
         <dl class="receipt receipt--dated">
           {d.awards.map((a) => (
-            <div><dt>{a.year}</dt><dd>{a.name}</dd></div>
+            <div><dt>{a.year}</dt><dd>{a.href ? <a href={a.href}>{a.name}</a> : a.name}</dd></div>
           ))}
         </dl>
       </section>

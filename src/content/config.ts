@@ -98,7 +98,7 @@ const film = defineCollection({
       // record. Omit a row rather than guess at it.
       credits: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
       exhibitions: z.array(z.object({ year: z.string(), venue: z.string() })).default([]),
-      awards: z.array(z.object({ year: z.string(), name: z.string() })).default([]),
+      awards: z.array(z.object({ year: z.string(), name: z.string(), href: z.string().url().optional() })).default([]),
       // Acknowledgement of the lands a work crossed. Rendered only when written,
       // because a placeholder here is worse than an absence.
       country: z.string().optional(),
