@@ -1,0 +1,60 @@
+---
+import { getImage } from 'astro:assets';
+import { CUTOUT_IMAGES, type CutoutName } from './home/cutout-images';
+
+interface Props {
+  image: CutoutName;
+  tag: string;
+  alt: string;
+  ink?: boolean;
+}
+const { image, tag, alt, ink = false } = Astro.props;
+const rendered = await getImage({ src: CUTOUT_IMAGES[image], width: 320, format: 'webp' });
+---
+<figure class="editorial-note" class:list={{ 'editorial-note--ink': ink }}>
+  <img src={rendered.src} alt={alt} width={rendered.attributes.width} height={rendered.attributes.height} loading="lazy" decoding="async" />
+  <figcaption>{tag}</figcaption>
+</figure>
+
+<style>
+  /* The reading measure is fixed at 40rem; notes occupy the existing
+     empty space to its right, not a new column or the text itself.
+     At 56rem the 3rem page gutters still leave 53rem of content. */
+  :global(.editorial-note-anchor) {
+    position: relative;
+    max-width: 40rem;
+  }
+  .editorial-note {
+    display: none;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(100% + var(--space-m));
+    width: 7.5rem;
+    margin: 0;
+    pointer-events: none;
+  }
+  @media (min-width: 56rem) {
+    .editorial-note { display: block; }
+  }
+  .editorial-note img {
+    display: block;
+    width: 100%;
+    height: 7rem;
+    object-fit: contain;
+    margin: 0;
+    filter: grayscale(1);
+    mix-blend-mode: var(--ink-blend);
+  }
+  .editorial-note--ink img {
+    filter: grayscale(1) invert(var(--mark-inv));
+  }
+  .editorial-note figcaption {
+    margin: var(--space-xs) 0 0;
+    font-family: var(--mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: var(--graphite);
+    line-height: 1.4;
+  }
+</style>
