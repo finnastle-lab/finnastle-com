@@ -21,8 +21,10 @@ It's another one about a dystopian future. The purposelessness of the modern mal
 
 ![A man in a grey suit, seen from behind, facing a tagged concrete wall in a stairwell, holding a blank sheet of paper at his side.](../../assets/writing/2016-07-25-after-the-tone/alien-in-your-own-city.webp)
 
-It won the 3D artwork prize at the National Campus Art Prize, Watt Space Gallery in Newcastle,
-2016. It showed at George Paton Gallery in Melbourne the same year.
+In 2016 it won first prize for 3D artwork at the National Campus Art Prize (TAG),
+shown at Watt Space Gallery in Newcastle. TAG was the Tertiary Access Group, now the
+[Student Experience Network](https://studentexperiencenetwork.com.au/about-us/). It showed at George Paton Gallery in Melbourne the same year.
+The award is also recorded in the [KINGS Artist-Run exhibition archive](https://www.kingsartistrun.org.au/program/black_box-phosphene/).
 
 A short film and sculpture by Trent Crawford and Finn Astle.
 
