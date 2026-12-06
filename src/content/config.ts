@@ -9,6 +9,10 @@ const essays = defineCollection({
       title: z.string(),
       description: z.string().optional(),
       pubDate: z.coerce.date(),
+      // Set when an essay is materially rewritten rather than corrected. Shown
+      // next to the publication date so a 2015 piece carrying 2026 thinking says
+      // so, instead of a line at the foot repeating the date already at the top.
+      updatedDate: z.coerce.date().optional(),
       // Where this was syndicated, so canonical stays pointed home.
       canonicalUrl: z.string().url().optional(),
       // Which platform the copy came from, for the provenance line.
