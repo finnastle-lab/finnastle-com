@@ -9,6 +9,14 @@
 */
 
 :root {
+  /* Inner-page rhythm; keep home.css and authored poem line spacing independent. */
+  --space-2xs: 0.4rem;
+  --space-xs: 0.75rem;
+  --space-s: 1.25rem;
+  --space-m: 2rem;
+  --space-l: 3.5rem;
+  --space-xl: 5.5rem;
+  --page-section-gap: var(--space-l);
   color-scheme: light;
   --ink: #0f0f0e;
   --graphite: #6f6b63;
@@ -309,8 +317,8 @@ footer .mark { width: 18px; height: auto; }
 .stub { color: var(--graphite); font-style: italic; }
 
 /* Writing index — eras, signposts, and image-led rows */
-.essay-era { margin-top: 2.5rem; }
-.essay-era:first-of-type { margin-top: 2rem; }
+.essay-era { margin-top: var(--page-section-gap); }
+.essay-era:first-of-type { margin-top: var(--space-m); }
 .essay-era-label {
   font-style: italic;
   color: var(--graphite);
@@ -325,7 +333,7 @@ footer .mark { width: 18px; height: auto; }
   padding-left: 0.9rem;
   border-left: 2px solid var(--accent);
 }
-.essay-era .flourish { margin: 2.5rem auto 3rem; }
+.essay-era .flourish { margin: 0 auto var(--space-m); }
 
 
 /* --- Poems ------------------------------------------------------------------ */
@@ -544,7 +552,7 @@ footer .mark { width: 18px; height: auto; }
 }
 
 /* Art chapters: one key image + optional gallery */
-.chapter { margin: 3.5rem 0; padding-bottom: 3rem; border-bottom: 1px solid var(--line); }
+.chapter { margin: var(--space-l) 0 0; padding-bottom: var(--page-section-gap); border-bottom: 1px solid var(--line); }
 .chapter h2 { margin: 0 0 1rem; }
 .chapter-key { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: var(--card); }
 .chapter-thumbs {
@@ -593,8 +601,9 @@ code { font-family: var(--mono); font-size: 0.9em; }
 
 .essay { max-width: 40rem; }
 .essay :where(h1, h2, h3) { max-width: none; }
-.essay :where(h2, h3) { margin-top: 2.5rem; }
-.essay img { width: 100%; height: auto; display: block; margin: 1.5rem 0; }
+.essay h2 { margin-top: var(--page-section-gap); }
+.essay h3 { margin-top: var(--space-m); }
+.essay img { width: 100%; height: auto; display: block; margin: var(--space-m) 0; }
 .essay-clip { width: 100%; height: auto; display: block; margin: 1.5rem 0; }
 
 /* A film that lives on YouTube rather than in the repo. nocookie host, so a
@@ -769,3 +778,26 @@ code { font-family: var(--mono); font-size: 0.9em; }
   .work-card:hover img { transform: none; }
   .work-card:hover { transform: none; }
 }
+
+/* Inner-page sections: one boundary, one gap. Never stack two section paddings.
+   Use on explicit semantic groups, not every heading or individual list row. */
+@media (min-width: 40rem) {
+  :root { --page-section-gap: var(--space-xl); }
+}
+.page-section { margin-block-start: var(--page-section-gap); }
+.page-section > :first-child { margin-block-start: 0; }
+.page-section > :last-child { margin-block-end: 0; }
+.page-section--close {
+  border-top: 1px solid var(--line);
+  padding-block-start: var(--space-m);
+}
+.page-section--close > :last-child { margin-block-end: 0; }
+main:not(.main--wide) .work-grid {
+  margin-block-start: var(--space-l);
+  row-gap: var(--space-l);
+}
+.chapter-thumbs { margin-block-start: var(--space-s); }
+.essay .essay-follow { margin-block-start: var(--page-section-gap); }
+.essay .essay-hero { margin-block: var(--space-l); }
+.essay-era .essay-item { padding-block: var(--space-s); }
+.essay-era .essay-item:first-child { padding-block-start: 0; }
