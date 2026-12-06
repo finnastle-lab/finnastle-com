@@ -11,7 +11,7 @@ interface Props {
 const { image, tag, alt, ink = false } = Astro.props;
 const rendered = await getImage({ src: CUTOUT_IMAGES[image], width: 320, format: 'webp' });
 ---
-<figure class="editorial-note" class:list={{ 'editorial-note--ink': ink }}>
+<figure class:list={['editorial-note', { 'editorial-note--ink': ink }]}>
   <img src={rendered.src} alt={alt} width={rendered.attributes.width} height={rendered.attributes.height} loading="lazy" decoding="async" />
   <figcaption>{tag}</figcaption>
 </figure>
@@ -24,6 +24,7 @@ const rendered = await getImage({ src: CUTOUT_IMAGES[image], width: 320, format:
     position: relative;
     max-width: 40rem;
   }
+  :global(.editorial-note-anchor > h2:first-child) { margin-block-start: 0; }
   .editorial-note {
     display: none;
     position: absolute;
