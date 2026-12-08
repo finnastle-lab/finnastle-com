@@ -154,6 +154,19 @@ def main():
     print("  %-36s %d" % ("hidden video deferred", media))
     html = rest[0] + html[start:end] + rest[1]
 
+    # 3c · No password on this one. The deck's in-page gate comes out, and
+    # functions/review/_middleware.js exempts this path at the edge. The
+    # /review/ noindex headers and the robots.txt disallow still apply.
+    m = re.search(
+        r'<div id="bb-gate".*?</div>\s*<script id="bb-gate-script">.*?</script>',
+        html,
+        re.S,
+    )
+    if m is None:
+        raise SystemExit("gate markup not found")
+    html = html[: m.start()] + html[m.end() :]
+    print("  %-36s %d" % ("in-page password gate removed", 1))
+
     # 4 · Single-chapter chrome.
     assert "</body>" in html
     html = html.replace("</body>", SOLO + "</body>", 1)
