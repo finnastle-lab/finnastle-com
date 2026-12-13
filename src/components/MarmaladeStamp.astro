@@ -1,0 +1,110 @@
+---
+// One artwork mark from the Marmalade set, placed in the page flow.
+//
+// The set ships three kinds of mark and the manifest says which each one is
+// (`groundMethod`), so the theme handling is read from the data rather than
+// decided at every call site:
+//
+//   currentColor — SVG, inlined with every fill forced to currentColor, so it
+//                  takes the page's ink and follows the toggle. Same treatment
+//                  the studio wordmarks get in src/pages/studio.astro.
+//   reverse-file — a light/dark pair. Both render; --show-light / --show-dark
+//                  pick one. No JS, so it survives the no-flash theme script.
+//   as-is        — one file that reads on both grounds. Anything Finn painted a
+//                  colour into lives here: the flame's vermilion and the magenta
+//                  registration marks must not be filtered to ink.
+//
+// Sizing is bounded by the manifest: minSize is where the mark stops reading,
+// maxSize is half the exported long edge. Out-of-range widths warn at build.
+import { getImage } from 'astro:assets';
+import manifest from '../assets/marmalade/manifest.json';
+
+interface Props {
+  mark: string;
+  width: number;
+  /** Positioning, as the .stamp class is absolute. e.g. "top:2rem; right:-3rem" */
+  style?: string;
+  /** Which of a multi-file device to use (the falcon's four, the two stars). */
+  index?: number;
+  alt?: string;
+  rotate?: number;
+  opacity?: number;
+}
+const { mark, width, style = '', index = 0, alt = '', rotate, opacity } = Astro.props;
+
+const fragment = manifest.fragments.find((f) => f.id === mark);
+if (!fragment) throw new Error(`MarmaladeStamp: no mark "${mark}" in manifest.json`);
+if (width < fragment.minSize || width > fragment.maxSize) {
+  console.warn(
+    `MarmaladeStamp: "${mark}" at ${width}px is outside its measured range ` +
+    `${fragment.minSize}–${fragment.maxSize}px.`,
+  );
+}
+
+// Lazy, not eager, which keeps the module graph to the one file a call needs.
+// It does NOT stop the other assets shipping: Astro emits every file the glob
+// pattern matches whether or not a page references it, so all 24 land in
+// dist/_astro. That costs the visitor nothing, since only the marks actually
+// in the HTML are ever fetched, and the preview field will use most of the set
+// anyway. Do not "fix" this by switching back to eager.
+const rasters = import.meta.glob<{ default: ImageMetadata }>('../assets/marmalade/*.png');
+const vectors = import.meta.glob<string>(
+  '../assets/marmalade/*.svg', { query: '?raw', import: 'default' },
+);
+const file = (name: string) => `../assets/marmalade/${name}`;
+
+// Same rule as studio.astro: colour becomes ink, "none" stays none, the root
+// tag loses its fixed sizing so CSS can size it.
+const monoSvg = (raw: string, px: number) =>
+  raw
+    .replace(/<\?xml[^>]*>|<!--[\s\S]*?-->|<title>[\s\S]*?<\/title>/g, '')
+    .replace(/\s(fill|stroke)="(?!none)[^"]*"/g, ' $1="currentColor"')
+    .replace(/<svg\b[^>]*>/, (tag) =>
+      tag.replace(/\s(width|height|class|style|fill|role)="[^"]*"/g, '')
+        .replace('<svg', `<svg width="${px}" fill="currentColor" aria-hidden="true" focusable="false"`))
+    .trim();
+
+// 2x for retina, capped at the exported native size.
+const render = async (name: string) =>
+  getImage({ src: (await rasters[file(name)]()).default, width: Math.round(width * 2), format: 'webp' });
+
+const files: string[] = fragment.files ?? [fragment.file];
+const chosen = files[index % files.length];
+const isVector = chosen.endsWith('.svg');
+const light = isVector ? null : await render(chosen);
+const dark = fragment.fileDark ? await render(fragment.fileDark) : null;
+
+// --stamp-min carries the manifest's measured floor onto the element, so a
+// narrow breakpoint can shrink a mark to its own limit instead of applying one
+// blanket size that takes the 72px film cell below the point it stops reading.
+const transform = rotate ? `rotate(${rotate}deg)` : undefined;
+const box = [style, `width:${width}px`, `--stamp-min:${fragment.minSize}px`,
+  transform && `transform:${transform}`,
+  opacity !== undefined && `opacity:${opacity}`].filter(Boolean).join('; ');
+---
+{isVector ? (
+  <span class="stamp stamp--mark" style={box} aria-hidden={alt ? undefined : 'true'}
+    set:html={monoSvg(await vectors[file(chosen)](), width)} />
+) : dark ? (
+  <>
+    <img class="stamp stamp--mark stamp--on-light" style={box} src={light!.src}
+      width={light!.attributes.width} height={light!.attributes.height}
+      alt={alt} aria-hidden={alt ? undefined : 'true'} loading="lazy" decoding="async" />
+    <img class="stamp stamp--mark stamp--on-dark" style={box} src={dark.src}
+      width={dark.attributes.width} height={dark.attributes.height}
+      alt="" aria-hidden="true" loading="lazy" decoding="async" />
+  </>
+) : (
+  <img class="stamp stamp--mark" style={box} src={light!.src}
+    width={light!.attributes.width} height={light!.attributes.height}
+    alt={alt} aria-hidden={alt ? undefined : 'true'} loading="lazy" decoding="async" />
+)}
+
+<style is:global>
+  /* .stamp already gives absolute, pointer-events:none, z-index 0. These add
+     the pair swap and keep a mark from ever setting the page's own height. */
+  .stamp--mark { height: auto; max-width: none; }
+  .stamp--on-light { display: var(--show-light); }
+  .stamp--on-dark { display: var(--show-dark); }
+  .stamp--mark svg { width: 100%; height: auto; display: block; color: var(--ink); }
+</style>

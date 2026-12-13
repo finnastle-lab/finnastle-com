@@ -1,29 +1,25 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-// Build-time adapter: the art agent's manifest remains the source of truth.
-// No invented file names or synthetic art. See README for the placement contract.
-const artRoot = '/review/marmalade/art/';
-const root = resolve(process.cwd(), 'public/review/marmalade/art');
-type Placement = { id:string; file:string; fileDark?:string; x:number; y:number; width:number; maxSize:number; minSize?:number; dx:number; dy:number; rotate?:number; ground?:'both'|'light'|'dark'; motion?:'bird'|'target'; section?:'field'|'paid'|'ai'|'work' };
-// minSize is the manifest's measured floor, the width below which a mark stops
-// reading. An echo is capped at 56px, which is under the floor of some devices
-// (the film cell stops at 72), so the cap is clamped up to the floor rather
-// than shrinking a mark past the point it carries.
-const echoSize = (a: Placement) => Math.max(a.minSize ?? 0, Math.min(a.maxSize, 56));
-const config = resolve(root, 'placements.json');
-const safeFile = (file:unknown): file is string => typeof file === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]*\.(png|webp|svg)$/i.test(file) && existsSync(resolve(root, file));
-let art: Placement[] = [];
-if (existsSync(config)) {
-  const rows: unknown = JSON.parse(readFileSync(config, 'utf8'));
-  if (!Array.isArray(rows)) throw new Error('Marmalade placements must be an array');
-  art = rows.filter((a): a is Placement => Boolean(a && typeof a.id === 'string' && safeFile(a.file) && [a.x,a.y,a.width,a.maxSize,a.dx,a.dy].every(Number.isFinite) && a.width > 0 && a.maxSize > 0 && a.x >= 0 && a.x <= 100 && a.y >= 0 && a.y <= 100));
-  if (art.length !== rows.length) throw new Error('Invalid Marmalade artwork placement or missing file');
-  for (const a of art) if (a.fileDark && !safeFile(a.fileDark)) throw new Error(`Missing dark artwork: ${a.fileDark}`);
+import MarmaladeStamp from '../../components/MarmaladeStamp.astro';
+import manifest from '../../assets/marmalade/manifest.json';
+// Composition only: the branch's manifest and existing stamp adapter own assets,
+// theme variants, currentColor SVGs and sizing. Do not duplicate them.
+type FieldMark = { mark:string; width:number; x:number; y:number; dx:number; dy:number; spin?:number; index?:number; motion?:'bird'|'target'; percent?:number };
+const fieldArt: FieldMark[] = [
+  { mark:'interruption-bird-stroke', width:260, percent:65, x:18, y:22, dx:100, dy:-22, spin:-12, motion:'bird' },
+  { mark:'target-registration-strokes', width:86, x:68, y:64, dx:45, dy:34, spin:0, motion:'target' },
+  { mark:'accent-flame', width:50, x:16, y:68, dx:-40, dy:45, spin:-10 },
+  { mark:'dispersal-falcon-flight', index:0, width:44, x:7, y:35, dx:-42, dy:-28, spin:-18 },
+  { mark:'dispersal-falcon-flight', index:1, width:48, x:75, y:12, dx:45, dy:-35, spin:12 },
+  { mark:'dispersal-falcon-flight', index:2, width:45, x:53, y:12, dx:18, dy:-45, spin:-9 },
+  { mark:'dispersal-falcon-flight', index:3, width:42, x:38, y:68, dx:23, dy:42, spin:18 },
+  ...[[29,14,18],[67,33,18],[25,17,18],[11,58,18],[51,36,40],[53,74,18],[88,58,18]].map(([x,y,width])=>({mark:'signature-fa-sun',width,x,y,dx:(x-50)*1.8,dy:(y-50)*1.6,spin:x%2?20:-25})),
+];
+// Assert the measured ranges at build; bird is additionally responsive in CSS.
+for (const a of fieldArt) {
+  const f = manifest.fragments.find(f => f.id === a.mark);
+  if (!f || a.width < f.minSize || a.width > f.maxSize) throw new Error(`Invalid field mark ${a.mark}: ${a.width}px`);
 }
-const fieldArt = art.filter(a => !a.section || a.section === 'field');
-const echoes = (section: 'paid'|'ai'|'work') => art.filter(a => a.section === section);
 const tones = Array.from({length:9}, (_,i) => i / 8);
 const ticks = Array.from({length:25}, (_,i) => i);
 const bars = Array.from({length:16}, (_,i) => i);
@@ -55,12 +51,12 @@ const work = [
             {['tl','tr','bl','br'].map(c => <i class:list={['corner','exit-layer',c]}></i>)}
           </div>
           <div class="tone exit-layer" aria-hidden="true" style="--dx:-900%;--dy:0%">{tones.map(o => <i style={`opacity:${1-o*.92}`}></i>)}</div>
-          <div class="audio exit-layer" aria-hidden="true" style="--dx:900%;--dy:0%"><div>{bars.map(() => <i></i>)}</div><div>{bars.slice(0,12).map(() => <i></i>)}</div><small>L R</small></div>
+          <div class="audio exit-layer" aria-hidden="true" style="--dx:900%;--dy:0%"><div>{bars.map(() => <i></i>)}</div><div>{bars.slice(0,12).map(() => <i></i>)}</div><small>L R / STBY</small></div>
           <div class="focus-gate exit-layer" aria-hidden="true" style="--dx:0%;--dy:-900%"><span class="gate-tracker"><i></i><i></i><i></i><i></i><b></b></span></div>
           <div class="art-layer" aria-hidden="true">
-            {fieldArt.map(a => <span class:list={['art-fragment','exit-layer',a.ground==='light'?'light-only':a.ground==='dark'?'dark-only':'both']} style={`--x:${a.x}%;--y:${a.y}%;--w:${a.width}%;--max:${a.maxSize}px;--dx:${a.dx}vw;--dy:${a.dy}vh;--spin:${a.rotate ?? 0}deg;`}>
+            {fieldArt.map(a => <span class="art-fragment exit-layer" style={`--x:${a.x}%;--y:${a.y}%;--w:${a.percent ? a.percent+'%' : a.width+'px'};--max:${a.width}px;--min:${manifest.fragments.find(f=>f.id===a.mark)!.minSize}px;--ratio:${manifest.fragments.find(f=>f.id===a.mark)!.nativePx.join(" / ")};--dx:${a.dx}vw;--dy:${a.dy}vh;--spin:${a.spin ?? 0}deg;`}>
               <span class:list={['art-drift',a.motion ? `drift-${a.motion}` : '']}>
-              {a.fileDark ? <><img class="art-light" src={artRoot+a.file} alt="" /><img class="art-dark" src={artRoot+a.fileDark} alt="" /></> : a.file.endsWith('.svg') ? <span class="ink-mask" style={`--mask:url(${artRoot+a.file})`}><img src={artRoot+a.file} alt="" /></span> : <img src={artRoot+a.file} alt="" />}
+                <MarmaladeStamp mark={a.mark} width={a.width} index={a.index ?? 0} style="top:0;left:0" />
               </span>
             </span>)}
           </div>
@@ -79,9 +75,7 @@ const work = [
     <section class="evidence" aria-labelledby="paid-title">
       <div class="evidence-heading">
         <h2 id="paid-title">Paid social.</h2>
-        {echoes('paid').map(a => <span class:list={['evidence-mark',a.ground==='light'?'light-only':a.ground==='dark'?'dark-only':'both']} style={`--echo-size:${echoSize(a)}px`} aria-hidden="true">
-          {a.fileDark ? <><img class="art-light" src={artRoot+a.file} alt="" loading="lazy" /><img class="art-dark" src={artRoot+a.fileDark} alt="" loading="lazy" /></> : a.file.endsWith('.svg') ? <span class="ink-mask" style={`--mask:url(${artRoot+a.file})`}><img src={artRoot+a.file} alt="" loading="lazy" /></span> : <img src={artRoot+a.file} alt="" loading="lazy" />}
-        </span>)}
+        <span class="evidence-mark" style="--echo-size:48px" aria-hidden="true"><MarmaladeStamp mark="dispersal-falcon-flight" width={48} index={1} rotate={6} style="top:0;left:0" /></span>
       </div>
       <p class="meta">Tekspace / LinkedIn campaigns</p>
       <dl class="metrics">
@@ -94,9 +88,7 @@ const work = [
     <section class="evidence" aria-labelledby="ai-title">
       <div class="evidence-heading">
         <h2 id="ai-title">Made with Claude.</h2>
-        {echoes('ai').map(a => <span class:list={['evidence-mark',a.ground==='light'?'light-only':a.ground==='dark'?'dark-only':'both']} style={`--echo-size:${echoSize(a)}px`} aria-hidden="true">
-          {a.fileDark ? <><img class="art-light" src={artRoot+a.file} alt="" loading="lazy" /><img class="art-dark" src={artRoot+a.fileDark} alt="" loading="lazy" /></> : a.file.endsWith('.svg') ? <span class="ink-mask" style={`--mask:url(${artRoot+a.file})`}><img src={artRoot+a.file} alt="" loading="lazy" /></span> : <img src={artRoot+a.file} alt="" loading="lazy" />}
-        </span>)}
+        <span class="evidence-mark" style="--echo-size:56px" aria-hidden="true"><MarmaladeStamp mark="instrument-leader-three" width={56} index={0} rotate={4} style="top:0;left:0" /></span>
       </div>
       <p>I built this reel with Claude and Python rather than editing in a timeline. The edit lives in a data table. Two scripts rebuild the picture and sound.</p>
       <p>I set the framing shot by shot, previewed every crop as a still and reviewed the rendered cut at one frame per second.</p>
@@ -106,15 +98,13 @@ const work = [
     <section class="evidence" aria-labelledby="work-title">
       <div class="evidence-heading">
         <h2 id="work-title">More work.</h2>
-        {echoes('work').map(a => <span class:list={['evidence-mark',a.ground==='light'?'light-only':a.ground==='dark'?'dark-only':'both']} style={`--echo-size:${echoSize(a)}px`} aria-hidden="true">
-          {a.fileDark ? <><img class="art-light" src={artRoot+a.file} alt="" loading="lazy" /><img class="art-dark" src={artRoot+a.fileDark} alt="" loading="lazy" /></> : a.file.endsWith('.svg') ? <span class="ink-mask" style={`--mask:url(${artRoot+a.file})`}><img src={artRoot+a.file} alt="" loading="lazy" /></span> : <img src={artRoot+a.file} alt="" loading="lazy" />}
-        </span>)}
+        <span class="evidence-mark" style="--echo-size:56px" aria-hidden="true"><MarmaladeStamp mark="dispersal-falcon-flight" width={56} index={2} rotate={-8} style="top:0;left:0" /></span>
       </div>
       <nav aria-label="Selected portfolio work" class="work-index">
         {work.map(item => <a href={item.href}><span><strong>{item.title}</strong><small>{item.detail}</small></span><span aria-hidden="true">↗</span></a>)}
       </nav>
     </section>
-    <p class="signoff">Thanks, Alex.<br />Finn</p>
+    <p class="signoff">Thanks, Alex.<br />Finn<br /><a href="mailto:finnastle@gmail.com">finnastle@gmail.com</a></p>
   </article>
 </BaseLayout>
 <style>
@@ -155,9 +145,9 @@ const work = [
   .focus-gate i:nth-child(2) { top:0;right:0;border-top-width:1px;border-right-width:1px; }
   .focus-gate i:nth-child(3) { bottom:0;left:0;border-bottom-width:1px;border-left-width:1px; }
   .focus-gate i:nth-child(4) { bottom:0;right:0;border-bottom-width:1px;border-right-width:1px; }
-  .art-fragment { position:absolute;left:var(--x);top:var(--y);width:min(var(--w),var(--max));display:block; }
-  .art-drift { display:block; }
-  .art-fragment img,.evidence-mark img { display:block;width:100%;height:auto; }
+  .art-fragment { position:absolute;left:var(--x);top:var(--y);width:clamp(var(--min),var(--w),var(--max));display:block; }
+  .art-drift { display:block; position:relative; width:100%; aspect-ratio:var(--ratio); }
+  .art-fragment :global(.stamp--mark), .evidence-mark :global(.stamp--mark) { width:100% !important; height:auto; }
   /* One quiet autofocus sweep (4.8 s). Separate transforms from the exit layer. */
   .screen.is-tracking .drift-bird { animation:bird-drift 4.8s ease-in-out both; }
   .screen.is-tracking .drift-target { animation:target-drift 4.8s ease-in-out both; }
@@ -166,15 +156,6 @@ const work = [
   @keyframes target-drift { 0% {transform:translate(1.5cqi,1cqi) rotate(2deg);} 33% {transform:translate(-2.5cqi,-2cqi) rotate(-2deg);} 70% {transform:translate(1cqi,-.5cqi) rotate(1deg);} 100% {transform:translate(2cqi,1cqi) rotate(2deg);} }
   @keyframes gate-follow { 0% {transform:translate(-2cqi,-1cqi);} 10% {transform:translate(-2cqi,-1cqi);} 39% {transform:translate(4.2cqi,-3cqi);} 76% {transform:translate(1.8cqi,1.8cqi);} 100% {transform:translate(-1.2cqi,.5cqi);} }
   .screen.is-clearing .art-drift,.screen.is-clearing .gate-tracker { animation-play-state:paused; }
-  .ink-mask { display:block; background:var(--ink); mask-image:var(--mask); mask-size:contain; mask-position:center; mask-repeat:no-repeat; }
-  .ink-mask img { visibility:hidden; }
-  .art-dark,.dark-only { display:none !important; }
-  :global(html[data-theme="dark"]) .art-dark, :global(html[data-theme="dark"]) .dark-only { display:block !important; }
-  :global(html[data-theme="dark"]) .art-light, :global(html[data-theme="dark"]) .light-only { display:none !important; }
-  @media (prefers-color-scheme: dark) {
-    :global(html:not([data-theme])) .art-dark, :global(html:not([data-theme])) .dark-only { display:block !important; }
-    :global(html:not([data-theme])) .art-light, :global(html:not([data-theme])) .light-only { display:none !important; }
-  }
   .field-title { position:absolute;left:9.5%;top:43.3%;font:italic 400 clamp(32px,17.8cqi,68px)/.84 'Instrument Serif',serif;letter-spacing:-.035em;white-space:nowrap; }
   .play-strip { position:absolute;left:4%;right:4%;top:80%;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;min-height:44px;border-top:1px solid var(--ink);padding-top:4%;font:500 clamp(12px,5.2cqi,20px)/1.15 Inter,sans-serif;text-transform:uppercase; }
   .duration { margin-left:auto;font:400 clamp(10px,3.8cqi,14px) Cousine,monospace; }
@@ -199,7 +180,9 @@ const work = [
   .evidence { border-top: 1px solid var(--line); margin-top: var(--space-xl); padding-top: var(--space-l); }
   .evidence-heading { display:flex; align-items:flex-start; gap:var(--space-xs); }
   .evidence-heading h2 { flex:1; }
-  .evidence-mark { display:block; flex:0 0 auto; width:var(--echo-size); max-width:18%; margin-top:.35rem; }
+  .evidence-mark { display:block; position:relative; flex:0 0 var(--echo-size); width:var(--echo-size); min-height:var(--echo-size); margin-top:.35rem; }
+  .evidence-heading { min-height: 4.5rem; }
+  .evidence-heading:has(#ai-title) { min-height: 7.5rem; }
   .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-s); border-block: 1px solid var(--line); padding-block: var(--space-m); margin: var(--space-m) 0; }
   .metrics dt { font: 500 .75rem/1.4 Inter, sans-serif; color: var(--graphite); }
   .metrics dd { font-size: clamp(1.6rem, 5vw, 2.5rem); line-height: 1.3; margin: .25rem 0 0; letter-spacing: -.05em; }
@@ -207,13 +190,13 @@ const work = [
   .work-index a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: var(--space-s); min-height: 76px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
   .work-index strong, .work-index small { display: block; }
   .work-index small { color: var(--graphite); font: 400 .75rem/1.5 Inter, sans-serif; }
-  .work-index a > span:last-child { color: var(--accent); font-size: 1.15rem; }
+  .work-index a > span:last-child { color: var(--ink); font-size: 1.15rem; }
   .signoff { margin-top: var(--space-xl); }
   @media (max-width: 480px) {
     .screening { padding-top: var(--space-m); }
     .evidence { margin-top: 4.5rem; padding-top: var(--space-m); }
   }
-  a:focus-visible, .screen :global(video:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  a:focus-visible, .screen :global(video:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { .exit-layer,.field-ground { transition:none !important; } .art-drift,.gate-tracker,.shutter-pulse { animation:none !important; } }
 </style>
 <script>
@@ -231,7 +214,8 @@ const work = [
     link.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const screen = link.closest<HTMLElement>('[data-reel]');
-      if (!screen || screen.classList.contains('is-clearing')) return;
+      if (!screen) return;
+      if (screen.classList.contains('is-clearing')) { event.preventDefault(); return; }
       const status = screen.closest('figure')?.querySelector<HTMLElement>('[data-status]');
       const video = document.createElement('video');
       video.controls = true; video.playsInline = true; video.muted = false; video.preload = 'none';
