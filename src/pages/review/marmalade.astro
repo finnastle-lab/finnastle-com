@@ -101,14 +101,14 @@ const work = [
       {(experiments.length > 0 || sonoraVideo) && <div class="rail-shell">
         <div class="rail-head"><span class="meta">Browse experiments</span><span class="rail-controls"><button type="button" data-rail-step="-1" aria-label="Previous experiment">←</button><button type="button" data-rail-step="1" aria-label="Next experiment">→</button></span></div>
         <div class="work-rail" tabindex="0" aria-label="Creative experiments">
-          {sonoraVideo && <figure class="rail-item motion-item"><video src={sonoraVideo} controls playsinline muted preload="none" aria-label="Sonora Under Wraps film"></video><figcaption><strong>Sonora / Under Wraps</strong><span>AI-assisted film development</span></figcaption></figure>}
-          {experiments.filter(x=>!sonoraVideo || x.file!=='sonora-underwraps').map(item=><figure class="rail-item"><a href={item.image.src} target="_blank" rel="noopener" aria-label={`Open ${item.title} artwork`}><Image src={item.image} width={Math.min(1200,item.image.width)} format="webp" alt={item.title} loading="lazy" /></a><figcaption><strong>{item.title}</strong><span>{item.detail}</span></figcaption></figure>)}
+          {sonoraVideo && <figure class="rail-item motion-item" style="--media-ratio:1.78"><video src={sonoraVideo} controls playsinline muted loop preload="auto" aria-label="Sonora Under Wraps, alley camera sighting"></video><figcaption><strong>Sonora / Under Wraps</strong><span>GPT-generated motion / independent concept</span></figcaption></figure>}
+          {experiments.filter(x=>!sonoraVideo || x.file!=='sonora-underwraps').map(item=><figure class="rail-item" style={`--media-ratio:${item.image.width / item.image.height}`}><a href={item.image.src} target="_blank" rel="noopener" aria-label={`Open ${item.title} artwork`}><Image src={item.image} width={Math.min(1200,item.image.width)} format="webp" alt={item.title} loading="lazy" /></a><figcaption><strong>{item.title}</strong><span>{item.detail}</span></figcaption></figure>)}
         </div>
       </div>}
       {caseCards.length > 0 && <div class="rail-shell">
         <div class="rail-head"><span class="meta">Commissioned work</span><span class="rail-controls"><button type="button" data-rail-step="-1" aria-label="Previous work">←</button><button type="button" data-rail-step="1" aria-label="Next work">→</button></span></div>
         <div class="work-rail" tabindex="0" aria-label="Commissioned work">
-          {caseCards.map(item=><figure class="rail-item"><a href={item.href}><Image src={item.image} width={Math.min(960,item.image.width)} format="webp" alt={item.title} loading="lazy" /></a><figcaption><strong>{item.title}</strong><span>{item.detail}</span></figcaption></figure>)}
+          {caseCards.map(item=><figure class="rail-item" style={`--media-ratio:${item.image.width / item.image.height}`}><a href={item.href}><Image src={item.image} width={Math.min(960,item.image.width)} format="webp" alt={item.title} loading="lazy" /></a><figcaption><strong>{item.title}</strong><span>{item.detail}</span></figcaption></figure>)}
         </div>
       </div>}
     </section>
@@ -216,16 +216,16 @@ const work = [
   .rail-shell.is-enhanced .rail-controls { display:flex; }
   .rail-controls button { min-width:44px; min-height:44px; background:transparent; color:var(--ink); border:1px solid var(--line-strong); font:inherit; cursor:pointer; }
   .work-rail { display:flex; gap:clamp(1rem,2vw,2rem); overflow-x:auto; scroll-snap-type:x proximity; padding:0 0 1rem; overscroll-behavior-inline:contain; scrollbar-color:var(--graphite) var(--paper); }
-  .rail-item { margin:0; flex:0 0 clamp(15rem,46%,32rem); min-width:0; scroll-snap-align:start; }
+  .rail-item { margin:0; flex:0 0 clamp(14rem,calc(clamp(12rem,25vw,19rem) * var(--media-ratio,1.33)),38rem); min-width:0; max-width:92%; scroll-snap-align:start; }
   .rail-item a { display:block; }
-  .rail-item img,.rail-item video { width:100%; aspect-ratio:4/3; display:block; object-fit:contain; background:var(--paper); border:1px solid var(--line); }
+  .rail-item img,.rail-item video { width:100%; height:clamp(12rem,25vw,19rem); display:block; object-fit:contain; background:var(--paper); border:1px solid var(--line); }
   .rail-item figcaption { display:grid; gap:.35rem; text-align:left; }
   .rail-item figcaption strong { color:var(--ink); font-weight:500; }
   .tekspace-shots { display:grid; gap:1rem; }
   .tekspace-shots img { display:block; width:100%; height:auto; border:1px solid var(--line); }
   .case-link { display:inline-flex; min-height:44px; align-items:center; }
   .build-receipt { margin-block:0; }
-  @media(max-width:700px) { .opening,.editorial-grid { grid-template-columns:minmax(0,1fr); gap:var(--space-m); } .screening-figure { width:min(100%,23rem); } .rail-item { flex-basis:84%; } }
+  @media(max-width:700px) { .opening,.editorial-grid { grid-template-columns:minmax(0,1fr); gap:var(--space-m); } .screening-figure { width:min(100%,23rem); } .rail-item { flex-basis:clamp(12rem,calc(12rem * var(--media-ratio,1.33)),84%); } }
   @media(prefers-reduced-motion:reduce){ .work-rail { scroll-behavior:auto; } }
   .evidence-heading { display:flex; align-items:flex-start; gap:var(--space-xs); }
   .evidence-heading h2 { flex:1; }
@@ -265,8 +265,12 @@ const work = [
     shell.classList.add('is-enhanced');
     shell.querySelectorAll<HTMLButtonElement>('[data-rail-step]').forEach(button => {
       button.addEventListener('click', () => {
-        const item = rail.querySelector<HTMLElement>('.rail-item');
-        rail.scrollBy({left: Number(button.dataset.railStep) * ((item?.offsetWidth ?? rail.clientWidth) + 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+        const direction = Number(button.dataset.railStep);
+        const items = Array.from(rail.querySelectorAll<HTMLElement>('.rail-item'));
+        const start = rail.scrollLeft;
+        const offsets = items.map(node => node.offsetLeft - (items[0]?.offsetLeft ?? 0));
+        const target = direction > 0 ? offsets.find(x => x > start + 8) ?? rail.scrollWidth : offsets.filter(x => x < start - 8).pop() ?? 0;
+        rail.scrollTo({left: target, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
       });
     });
   });
