@@ -56,12 +56,12 @@ const work = [
     <div class="opening">
       <figure class="screening-figure">
       <div class="screen" data-reel data-poster={poster}>
-        <a class="invitation" href={reel} data-play aria-label="Play Finn Astle's one-minute showreel">
+        <a class="invitation" href={reel} data-play aria-label="Play Finn Astle's showreel (26 seconds)">
           <div class="field-ground" aria-hidden="true"></div>
           <div class="grid-plane exit-layer" aria-hidden="true" style="--dx:0%;--dy:-115%"></div>
           <div class="hud exit-layer" aria-hidden="true" style="--dx:0%;--dy:-115%">
             <span class="hud-left">STBY / 9:16<br /><small>1080 × 1920<br />30 FPS / H.264</small></span>
-            <span class="hud-right">00:00:00:00<br /><small>59.70 S</small></span>
+            <span class="hud-right">00:00:00:00<br /><small>25.97 S</small></span>
           </div>
           <div class="corners" aria-hidden="true">
             {['tl','tr','bl','br'].map(c => <i class:list={['corner','exit-layer',c]}></i>)}
@@ -74,21 +74,21 @@ const work = [
               </span>
             </span>)}
           </div>
-          <span class="field-title exit-layer" style="--dx:-120%;--dy:0%">A minute<br />of my work.</span>
-          <span class="play-strip exit-layer" style="--dx:0%;--dy:500%"><span>Play showreel</span><span class="duration">01:00</span><small>Film · Words · Paint</small></span>
+          <span class="field-title exit-layer" style="--dx:-120%;--dy:0%">Selected<br />work.</span>
+          <span class="play-strip exit-layer" style="--dx:0%;--dy:500%"><span>▶ Play showreel</span><span class="duration">0:26</span><small>Film · Words · Paint</small></span>
           <div class="scale exit-layer" aria-hidden="true" style="--dx:0%;--dy:700%">{ticks.map(i => <i class:list={[i%5===0?'major':'minor']}></i>)}</div>
           <span class="proof exit-layer" aria-hidden="true" style="--dx:0%;--dy:400%">FA / VIEWFINDER / 01</span>
         </a>
         <div class="shutter-pulse" aria-hidden="true"></div>
       </div>
-      <figcaption><span>Selected work / 2026</span><span>01:00</span></figcaption>
+      <figcaption><span>Selected work / 2026</span><span>0:26</span></figcaption>
       <a class="direct" href={reel}>Open video directly ↗</a>
       <p class="player-status" role="status" data-status></p>
     </figure>
     <div class="opening-aside">
       <p class="meta">01 / Screening</p>
       <h2>Film. Words. Paint.</h2>
-      <p>A minute of my work, followed by a few things I've been making.</p>
+      <p>A short reel and a few things I've been making.</p>
       <span class="opening-flame" aria-hidden="true"><MarmaladeStamp mark="accent-flame" width={64} style="top:0;left:0" /></span>
     </div>
     </div>
@@ -101,7 +101,7 @@ const work = [
       {(experiments.length > 0 || sonoraVideo) && <div class="rail-shell">
         <div class="rail-head"><span class="meta">Browse experiments</span><span class="rail-controls"><button type="button" data-rail-step="-1" aria-label="Previous experiment">←</button><button type="button" data-rail-step="1" aria-label="Next experiment">→</button></span></div>
         <div class="work-rail" tabindex="0" aria-label="Creative experiments">
-          {sonoraVideo && <figure class="rail-item motion-item" style="--media-ratio:1.78"><video src={sonoraVideo} controls playsinline muted loop preload="auto" aria-label="Sonora Under Wraps, alley camera sighting"></video><figcaption><strong>Sonora / Under Wraps</strong><span>GPT-generated motion / independent concept</span></figcaption></figure>}
+          {sonoraVideo && <figure class="rail-item motion-item" style="--media-ratio:1.78"><video src={sonoraVideo} controls playsinline muted loop preload="metadata" aria-label="Sonora Under Wraps, alley camera sighting"></video><figcaption><strong>Sonora / Under Wraps</strong><span>GPT-generated motion / independent concept</span></figcaption></figure>}
           {experiments.filter(x=>!sonoraVideo || x.file!=='sonora-underwraps').map(item=><figure class="rail-item" style={`--media-ratio:${item.image.width / item.image.height}`}><a href={item.image.src} target="_blank" rel="noopener" aria-label={`Open ${item.title} artwork`}><Image src={item.image} width={Math.min(1200,item.image.width)} format="webp" alt={item.title} loading="lazy" /></a><figcaption><strong>{item.title}</strong><span>{item.detail}</span></figcaption></figure>)}
         </div>
       </div>}
@@ -113,7 +113,7 @@ const work = [
       </div>}
     </section>
     <section class="evidence" aria-labelledby="ai-title">
-      <div class="section-intro"><p class="meta">03 / Process</p><h2 id="ai-title">Made with Claude.</h2></div>
+      <div class="section-intro"><p class="meta">03 / Process</p><h2 id="ai-title">How I work.</h2></div>
       <div class="editorial-grid"><div>
         <p>I built this reel with Claude and Python. The edit lives in a data table.</p>
         <p>I set the framing shot by shot, previewed every crop as a still and reviewed the rendered cut at one frame per second.</p>
@@ -146,7 +146,7 @@ const work = [
   .eyebrow { color: var(--graphite); margin: 0 0 var(--space-s); }
   h1, h2 { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; line-height: .88; margin: 0 0 var(--space-m); }
   h1 { font-size: clamp(3.25rem, 9vw, 5rem); color: var(--ink); letter-spacing: -.035em; }
-  h2 { font-size: clamp(2.85rem, 8vw, 4.25rem); letter-spacing: -.025em; }
+  h2 { font-size: clamp(2.5rem, 6vw, 3.75rem); letter-spacing: -.025em; line-height:.98; }
   p { margin: 0 0 var(--space-s); }
   .screening-figure { margin: 0; width: min(100%, 24rem); }
   .screen { position: relative; aspect-ratio: 9 / 16; background: var(--paper); overflow: hidden; isolation:isolate; border:1px solid var(--ink); }
@@ -203,9 +203,10 @@ const work = [
   .direct { display: inline-flex; align-items: center; min-height: 44px; font-size: .75rem; color: var(--graphite); }
   .player-status:empty { display: none; }
   .player-status { font-size: .75rem; }
-  .evidence { border-top: 1px solid var(--line); margin-top: clamp(4rem, 9vw, 8rem); padding-top: clamp(2rem, 4vw, 3.5rem); }
+  .evidence { border-top: 1px solid var(--line); margin-top: clamp(3.5rem, 7vw, 6rem); padding-top: clamp(2rem, 4vw, 3.5rem); }
   .opening { display:grid; grid-template-columns:minmax(0,24rem) minmax(0,1fr); gap:clamp(2rem,7vw,7rem); align-items:center; }
   .opening-aside { max-width:26rem; }
+  .rail-controls button:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
   .opening-flame { display:block; position:relative; width:64px; height:46px; margin-top:var(--space-m); }
   .section-intro { max-width:40rem; margin-bottom:var(--space-m); }
   .section-intro .meta,.opening-aside .meta { margin-bottom:var(--space-xs); }
