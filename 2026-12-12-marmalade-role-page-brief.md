@@ -67,11 +67,14 @@ TVCs, five paintings. Vertical, because the role is social-first.
 cannot reach. Faststart confirmed: `moov` sits in the first 64 bytes. The silent cut is
 not shipped, because a `muted` attribute silences the sound cut anyway.
 
-**Register: still open.** The reel carries vermilion `#E5451A`, while `global.css`
-points `--accent` at `--ink` under `register="studio"`, so a studio-register page
-renders monochrome around a video that is not. Either run the page in art register, or
-let the reel be the only coloured thing on a monochrome page. The second reads as
-deliberate and is probably the better answer, but it is a design call, not a default.
+**Register and colour: settled 2026-12-13 by Finn.** Studio register, so the chrome is
+monochrome and `--accent` resolves to `--ink`. On top of that, the artwork set's own
+law: magenta only ever appears as a registration mark, vermilion appears once, on the
+flame, and the rest is ink on paper. The reel's vermilion sits outside that count
+because it is inside the video.
+
+This overrides §02 of Finn's creative note, which asked the orange to operate as a field
+of ink or a colour separation. He withdrew it in favour of the artwork rule.
 
 ## 5. Route and indexing
 

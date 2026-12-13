@@ -79,13 +79,19 @@ Facts that constrain the design:
   carries sound, all of it Finn's own audio from his own films. Autoplay with sound is
   blocked everywhere. A click is what buys the audio. That is the structural reason the
   interaction earns its place, so do not design a click that opens onto a muted video.
-- **It carries vermilion `#E5451A`.** The site has two registers (see §5) and the
-  business register resolves the accent to ink, so a studio-register page is monochrome
-  around a video that is not. Two ways out: run the page in art register and let the
-  colours agree, or run studio and let the reel be the only coloured thing on the page.
-  **Recommendation: studio, reel as the only colour.** A job application to a B2B
-  payments company belongs in the business register, and the work breaking the
-  monochrome reads as deliberate. Your call, but make it one.
+- **Colour. Settled 2026-12-13 by Finn, and this overrides his own earlier note.**
+  His creative direction asked the orange to operate as a field of ink or a colour
+  separation. That is withdrawn. The law is now the one the artwork set ships with:
+
+  > **Magenta is the registration mark and only ever appears as one** (the targets
+  > inside the bird, the crosses on the horse, the strokes off the block).
+  > **Vermilion appears once, on the flame.** The rest is ink on paper.
+
+  The reel's own vermilion `#E5451A` sits outside that count, because it is inside the
+  video. So the page runs in **studio register**, where `global.css` resolves `--accent`
+  to `--ink` and nothing in the chrome is coloured. Every colour a reader sees comes
+  from something Finn painted: the magenta registration marks, the one flame, and the
+  reel. No orange field, no coloured ground, no accent borrowed from the tokens.
 - **Its type is a near-miss.** The cards were set in Didot and Courier New because the
   real fonts are not installed on that Mac. The page has Instrument Serif and Cousine.
   Expect a small mismatch between the video's type and the page's; do not try to hide
@@ -193,6 +199,8 @@ Spacing: `--space-2xs` 0.4rem, `--space-xs` 0.75rem, `--space-s` 1.25rem, `--spa
 **Registers.** `<html data-register="art|studio">`. Studio resolves `--accent` to
 `--ink` and `--accent-press` to `--graphite`, so the business register is monochrome.
 Art keeps the vermilion. The two registers are kept apart on principle and never merged.
+**This page is studio**, per the colour law in §3. Do not reach for `--accent` expecting
+colour: on this page it is ink.
 
 **Three type voices, held apart:**
 
