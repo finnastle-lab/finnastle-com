@@ -416,6 +416,63 @@
         162
       ],
       "bytesKb": 19.7
+    },
+    {
+      "id": "ink-d",
+      "file": "marmalade-ink-d.svg",
+      "title": "D ink drawing",
+      "source": {
+        "figmaNodeId": "2851:58",
+        "figmaUrl": "https://www.figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2851-58"
+      },
+      "role": "interruption",
+      "minSize": 32,
+      "maxSize": 120,
+      "ground": "either",
+      "groundMethod": "currentColor",
+      "format": "svg",
+      "nativePx": [
+        517,
+        377
+      ]
+    },
+    {
+      "id": "ink-swoosh",
+      "file": "marmalade-ink-swoosh.svg",
+      "title": "Swoosh ink drawing",
+      "source": {
+        "figmaNodeId": "2848:58",
+        "figmaUrl": "https://www.figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2848-58"
+      },
+      "role": "interruption",
+      "minSize": 55,
+      "maxSize": 180,
+      "ground": "either",
+      "groundMethod": "currentColor",
+      "format": "svg",
+      "nativePx": [
+        1187,
+        478
+      ]
+    },
+    {
+      "id": "nicotine-warning",
+      "file": "marmalade-nicotine-warning.svg",
+      "title": "Nicotine warning label",
+      "source": {
+        "figmaNodeId": "2853:58",
+        "figmaUrl": "https://www.figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2853-58"
+      },
+      "role": "interruption",
+      "minSize": 160,
+      "maxSize": 380,
+      "ground": "either",
+      "groundMethod": "as-is",
+      "format": "svg",
+      "nativePx": [
+        1177,
+        232
+      ]
     }
   ]
 }

@@ -51,6 +51,9 @@ const rasters = import.meta.glob<{ default: ImageMetadata }>('../assets/marmalad
 const vectors = import.meta.glob<string>(
   '../assets/marmalade/*.svg', { query: '?raw', import: 'default' },
 );
+const vectorUrls = import.meta.glob<string>(
+  '../assets/marmalade/*.svg', { query: '?url', import: 'default' },
+);
 const file = (name: string) => `../assets/marmalade/${name}`;
 
 // Same rule as studio.astro: colour becomes ink, "none" stays none, the root
@@ -71,6 +74,7 @@ const render = async (name: string) =>
 const files: string[] = fragment.files ?? [fragment.file];
 const chosen = files[index % files.length];
 const isVector = chosen.endsWith('.svg');
+const preserveVector = isVector && fragment.groundMethod === 'as-is';
 const light = isVector ? null : await render(chosen);
 const dark = fragment.fileDark ? await render(fragment.fileDark) : null;
 
@@ -82,7 +86,11 @@ const box = [style, `width:${width}px`, `--stamp-min:${fragment.minSize}px`,
   transform && `transform:${transform}`,
   opacity !== undefined && `opacity:${opacity}`].filter(Boolean).join('; ');
 ---
-{isVector ? (
+{preserveVector ? (
+  <img class="stamp stamp--mark" style={box} src={await vectorUrls[file(chosen)]()}
+    width={fragment.nativePx[0]} height={fragment.nativePx[1]}
+    alt={alt} aria-hidden={alt ? undefined : 'true'} loading="lazy" decoding="async" />
+) : isVector ? (
   <span class="stamp stamp--mark" style={box} aria-hidden={alt ? undefined : 'true'}
     set:html={monoSvg(await vectors[file(chosen)](), width)} />
 ) : dark ? (
