@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import research from '../../assets/review/marmalade/tekspace-01.webp';
+import landscape from '../../assets/review/marmalade/tekspace-02.webp';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 const recipient = 'Marmalade';
@@ -31,15 +33,16 @@ const caseCards = cases.filter(c => /afterpay|7-eleven|coca-cola|telstra|agl/i.t
 const reviewAsset = (file:string) => ['webp','png'].map(ext=>reviewImages[`../../assets/review/marmalade/${file}.${ext}`]?.default).find(Boolean);
 const experiments = [
   {file:'sonora-underwraps', title:'Sonora / Under Wraps', detail:'GPT-generated moving image / independent concept'},
-  {file:'pogo-product', title:'POGO', detail:'Independent concept / product and packaging'},
+  {file:'pogo-product', title:'POGO / The POGO that goes on', detail:'Independent concept / product and packaging'},
   {file:'greenfield-hero', title:'Greenfield / Better Bacon', detail:'Independent concept / AI-generated packaging visualisation'},
-  {file:'greenfield-ad', title:'Greenfield / 3PM Bacon', detail:'Independent concept / illustrated outdoor'},
-  {file:'greenfield-copy', title:"Everything’s better with bacon", detail:'Greenfield / independent concept'},
   {file:'greenfield-before', title:'Greenfield / Before Bacon', detail:'Independent concept / typography and identity'},
 ].flatMap(x => { const image = reviewAsset(x.file); return image ? [{...x,image}] : []; });
 const sonoraVideos = import.meta.glob<string>('../../assets/review/marmalade/sonora-underwraps.mp4', { eager: true, query:'?url', import:'default' });
 const sonoraVideo = Object.values(sonoraVideos)[0];
-const tekspaceShots = ['tekspace-01','tekspace-02','tekspace-03'].flatMap(file=>{const image=reviewAsset(file);return image?[image]:[]});
+const tekspaceShots = [
+  {image:research, title:'Research site and vendor wall', href:'https://tekspace.com.au/research'},
+  {image:landscape, title:'Browser security landscape', href:'https://tekspace.com.au/research/browser-security#section-product'},
+];
 const work = [
   { href: '/film', title: 'Film', detail: 'Phosphene, After the Tone, Downpour' },
   { href: '/studio/fearless-answers', title: 'Social & strategy', detail: '7-Eleven, Fearless & Answers' },
@@ -47,21 +50,21 @@ const work = [
   { href: '/tools', title: 'Tools & AI', detail: 'un-write, FA Almanac, collage cutouts' },
 ];
 ---
-<BaseLayout register="studio" title={`For ${recipient} | Finn Astle`} description={`Selected creative work for ${recipient}.`} noindex={true} wide={true}>
+<BaseLayout register="studio" title={`For ${recipient}`} description={`Selected creative work for ${recipient}.`} noindex={true} wide={true}>
   <article class="screening">
     <header class="letter">
-      <p class="meta eyebrow">Finn Astle / Selected work / 2026</p>
-      <h1>For {recipient}'s eyes only.</h1>
+      <p class="meta eyebrow">Finn Astle / 2026</p>
+      <h1>For {recipient}'s <span>eyes only.</span></h1>
     </header>
     <div class="opening">
       <figure class="screening-figure">
       <div class="screen" data-reel data-poster={poster}>
-        <a class="invitation" href={reel} data-play aria-label="Play Finn Astle's showreel (26 seconds)">
+        <a class="invitation" href={reel} data-play aria-label="Play Finn Astle's showreel (26 seconds, silent)">
           <div class="field-ground" aria-hidden="true"></div>
           <div class="grid-plane exit-layer" aria-hidden="true" style="--dx:0%;--dy:-115%"></div>
           <div class="hud exit-layer" aria-hidden="true" style="--dx:0%;--dy:-115%">
             <span class="hud-left">STBY / 9:16<br /><small>1080 × 1920<br />30 FPS / H.264</small></span>
-            <span class="hud-right">00:00:00:00<br /><small>25.97 S</small></span>
+            <span class="hud-right">00:00:00:00<br /><small>0:26 / SILENT</small></span>
           </div>
           <div class="corners" aria-hidden="true">
             {['tl','tr','bl','br'].map(c => <i class:list={['corner','exit-layer',c]}></i>)}
@@ -75,20 +78,20 @@ const work = [
             </span>)}
           </div>
           <span class="field-title exit-layer" style="--dx:-120%;--dy:0%">Selected<br />work.</span>
-          <span class="play-strip exit-layer" style="--dx:0%;--dy:500%"><span>▶ Play showreel</span><span class="duration">0:26</span><small>Film · Words · Paint</small></span>
+          <span class="play-strip exit-layer" style="--dx:0%;--dy:500%"><span><i aria-hidden="true"></i>Play showreel</span><span class="duration">0:26</span></span>
           <div class="scale exit-layer" aria-hidden="true" style="--dx:0%;--dy:700%">{ticks.map(i => <i class:list={[i%5===0?'major':'minor']}></i>)}</div>
           <span class="proof exit-layer" aria-hidden="true" style="--dx:0%;--dy:400%">FA / VIEWFINDER / 01</span>
         </a>
         <div class="shutter-pulse" aria-hidden="true"></div>
       </div>
-      <figcaption><span>Selected work / 2026</span><span>0:26</span></figcaption>
-      <a class="direct" href={reel}>Open video directly ↗</a>
+
+      <a class="direct" href={reel}>Open video directly <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
       <p class="player-status" role="status" data-status></p>
     </figure>
     <div class="opening-aside">
       <p class="meta">01 / Screening</p>
       <h2>Film. Words. Paint.</h2>
-      <p>A short reel and a few things I've been making.</p>
+      <p>A short reel and <a href="#experiments-title">a few things I've been making</a>.</p>
       <span class="opening-flame" aria-hidden="true"><MarmaladeStamp mark="accent-flame" width={64} style="top:0;left:0" /></span>
     </div>
     </div>
@@ -96,12 +99,12 @@ const work = [
       <div class="section-intro">
         <p class="meta">02 / Studio experiments</p>
         <h2 id="experiments-title">Things I've been making.</h2>
-        <p>Independent briefs, art direction and experiments with AI.</p><a class="case-link" href="https://uw.finnastle.com">Sonora / Under Wraps campaign preview ↗</a>
+        <p>Independent concepts, art direction and copywriting.</p><a class="case-link" href="https://uw.finnastle.com">Under Wraps campaign <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
       </div>
       {(experiments.length > 0 || sonoraVideo) && <div class="rail-shell">
         <div class="rail-head"><span class="meta">Browse experiments</span><span class="rail-controls"><button type="button" data-rail-step="-1" aria-label="Previous experiment">←</button><button type="button" data-rail-step="1" aria-label="Next experiment">→</button></span></div>
         <div class="work-rail" tabindex="0" aria-label="Creative experiments">
-          {sonoraVideo && <figure class="rail-item motion-item" style="--media-ratio:1.78"><video src={sonoraVideo} controls playsinline muted loop preload="metadata" aria-label="Sonora Under Wraps, alley camera sighting"></video><figcaption><strong>Sonora / Under Wraps</strong><span>GPT-generated motion / independent concept</span></figcaption></figure>}
+          {sonoraVideo && <figure class="rail-item motion-item" style="--media-ratio:1.78"><video src={sonoraVideo} controls playsinline muted loop preload="none" poster={reviewAsset('sonora-underwraps')?.src} aria-label="Sonora Under Wraps, alley camera sighting"></video><figcaption><strong>Sonora / Under Wraps</strong><span>GPT-generated motion / independent concept</span></figcaption></figure>}
           {experiments.filter(x=>!sonoraVideo || x.file!=='sonora-underwraps').map(item=><figure class="rail-item" style={`--media-ratio:${item.image.width / item.image.height}`}><a href={item.image.src} target="_blank" rel="noopener" aria-label={`Open ${item.title} artwork`}><Image src={item.image} width={Math.min(1200,item.image.width)} format="webp" alt={item.title} loading="lazy" /></a><figcaption><strong>{item.title}</strong><span>{item.detail}</span></figcaption></figure>)}
         </div>
       </div>}
@@ -115,15 +118,24 @@ const work = [
     <section class="evidence" aria-labelledby="ai-title">
       <div class="section-intro"><p class="meta">03 / Process</p><h2 id="ai-title">How I work.</h2></div>
       <div class="editorial-grid"><div>
-        <p>I built this reel with Claude and Python. The edit lives in a data table.</p>
+        <p>I worked with Claude to build the reel in Python. A data table holds the edit timeline.</p>
         <p>I set the framing shot by shot, previewed every crop as a still and reviewed the rendered cut at one frame per second.</p>
-      </div><div class="receipt build-receipt" aria-label="Reel build commands"><code>python3 timeline.py</code></div></div>
+      </div><div class="build-receipt" aria-label="Reel build command"><code>python3 timeline.py</code></div></div>
     </section>
     <section class="evidence" aria-labelledby="paid-title">
       <div class="section-intro"><p class="meta">04 / In practice</p><h2 id="paid-title">Making things at Tekspace.</h2></div>
+      <p class="research-intro">I designed and ran the Cyber Lab at Tekspace. On the research site, you can go from a wall of vendors to a side-by-side comparison of 13 browser security products.</p>
+      <div class="tekspace-shots">
+        {tekspaceShots.map(({image,title,href}) => (
+          <a href={href}>
+            <Image src={image} width={1000} format="webp" alt="" loading="lazy" />
+            <span>{title} <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></span>
+          </a>
+        ))}
+      </div>
       <div class="editorial-grid">
-        <div><p>At Tekspace, I built an agentic production pipeline for the Cyber Lab, doubling output sprint over sprint without additional budget.</p><p>I also ran LinkedIn campaigns, managing creative production, targeting, testing, infrastructure and reporting to the CEO.</p><p>I'm particularly proud of the research site and the way we mapped the browser security landscape.</p><p class="meta">LinkedIn / $5,000 weekly spend / 1.75% average CTR across six assets.</p><a class="case-link" href="https://tekspace.com.au/research">Research site / vendor wall ↗</a><br /><a class="case-link" href="https://tekspace.com.au/research/browser-security">Browser security landscape ↗</a><br /><a class="case-link" href="/studio#tekspace">Cyber Lab case study ↗</a><br /><a class="case-link" href="/tools">Fact or Phishing ↗</a></div>
-        {tekspaceShots.length > 0 && <div class="tekspace-shots">{tekspaceShots.map((image,i)=><a href={image.src} target="_blank" rel="noopener"><Image src={image} width={Math.min(1000,image.width)} format="webp" alt={`Tekspace work example ${i+1}`} loading="lazy" /></a>)}</div>}
+        <p>The agentic AI workflow I built for the <a href="/studio#tekspace">Cyber Lab</a> helped us double output from one sprint to the next on the same budget.</p>
+        <p>I ran LinkedIn campaigns from creative and targeting through testing and reporting to the CEO. With $5,000 a week in media spend, six ads averaged a 1.75% click-through rate.</p>
       </div>
     </section>
     <section class="evidence" aria-labelledby="work-title">
@@ -132,23 +144,25 @@ const work = [
         <span class="evidence-mark" style="--echo-size:56px" aria-hidden="true"><MarmaladeStamp mark="dispersal-falcon-flight" width={56} index={2} rotate={-8} style="top:0;left:0" /></span>
       </div>
       <nav aria-label="Selected portfolio work" class="work-index">
-        {work.map(item => <a href={item.href}><span><strong>{item.title}</strong><small>{item.detail}</small></span><span aria-hidden="true">↗</span></a>)}
+        {work.map(item => <a href={item.href}><span><strong>{item.title}</strong><small>{item.detail}</small></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a>)}
       </nav>
     </section>
     <p class="signoff">Finn Astle<br /><a href="mailto:finnastle@gmail.com">finnastle@gmail.com</a></p>
   </article>
 </BaseLayout>
 <style>
-  .screening { max-width: 70rem; margin-inline: auto; padding: var(--space-l) clamp(1rem, 4vw, 3.5rem) var(--space-xl); color: var(--ink); }
-  .letter { margin-bottom: clamp(2.5rem, 6vw, 5rem); }
-  .letter h1 { margin-bottom: 0; }
-  .letter > p:last-child { max-width: 32rem; }
-  .eyebrow { color: var(--graphite); margin: 0 0 var(--space-s); }
+  :global(main.main--wide) { max-width:none; padding:0; }
+  .screening { max-width: 66rem; margin-inline: auto; padding: clamp(1rem,3svh,2rem) clamp(1rem, 4vw, 3.5rem) var(--space-xl); color: var(--ink); }
+  .letter { margin-bottom:clamp(1.25rem,4svh,2.5rem); }
+  .letter h1 { margin:0; line-height:1; }
+  .letter h1 span { white-space:nowrap; }
+  .meta { color:var(--graphite); font:500 .82rem/1.5 var(--sans); }
+  .eyebrow { margin:0 0 .5rem; }
   h1, h2 { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; line-height: .88; margin: 0 0 var(--space-m); }
   h1 { font-size: clamp(3.25rem, 9vw, 5rem); color: var(--ink); letter-spacing: -.035em; }
   h2 { font-size: clamp(2.5rem, 6vw, 3.75rem); letter-spacing: -.025em; line-height:.98; }
   p { margin: 0 0 var(--space-s); }
-  .screening-figure { margin: 0; width: min(100%, 24rem); }
+  .screening-figure { margin: 0; width:100%; }
   .screen { position: relative; aspect-ratio: 9 / 16; background: var(--paper); overflow: hidden; isolation:isolate; border:1px solid var(--ink); }
   .invitation { position: absolute; inset: 0; display:block; color:var(--ink); text-decoration:none; z-index:2; container-type:inline-size; }
   .field-ground,.grid-plane,.hud,.corners,.art-layer { position:absolute; inset:0; pointer-events:none; }
@@ -182,11 +196,12 @@ const work = [
   @keyframes target-drift { 0% {transform:translate(1.5cqi,1cqi) rotate(2deg);} 33% {transform:translate(-2.5cqi,-2cqi) rotate(-2deg);} 70% {transform:translate(1cqi,-.5cqi) rotate(1deg);} 100% {transform:translate(2cqi,1cqi) rotate(2deg);} }
   @keyframes gate-follow { 0% {transform:translate(-2cqi,-1cqi);} 10% {transform:translate(-2cqi,-1cqi);} 39% {transform:translate(4.2cqi,-3cqi);} 76% {transform:translate(1.8cqi,1.8cqi);} 100% {transform:translate(-1.2cqi,.5cqi);} }
   .screen.is-clearing .art-drift,.screen.is-clearing .gate-tracker { animation-play-state:paused; }
-  .field-title { position:absolute;left:9.5%;top:65%;font:italic 400 clamp(32px,17.8cqi,68px)/.84 'Instrument Serif',serif;letter-spacing:-.035em;white-space:nowrap; }
-  .play-strip { position:absolute;left:4%;right:4%;top:82%;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;min-height:44px;border-top:1px solid var(--ink);padding-top:4%;font:500 clamp(12px,5.2cqi,20px)/1.15 Inter,sans-serif;text-transform:uppercase; }
+  .field-title { position:absolute;left:9.5%;top:62%;font:italic 400 clamp(32px,17.8cqi,68px)/.84 'Instrument Serif',serif;letter-spacing:-.035em;white-space:nowrap; }
+  .play-strip { position:absolute;left:4%;right:4%;top:81%;display:flex;align-items:center;min-height:44px;padding:0 4%;background:var(--ink);color:var(--paper);font:500 clamp(12px,5.2cqi,20px)/1.15 Inter,sans-serif;text-transform:uppercase; }
   .duration { margin-left:auto;font:400 clamp(10px,3.8cqi,14px) Cousine,monospace; }
-  .play-strip small { flex-basis:100%;font:400 clamp(7px,2.6cqi,10px) Cousine,monospace;color:var(--graphite); }
-  .scale { position:absolute;left:15%;right:15%;top:92%;display:flex;align-items:start;justify-content:space-between; }
+  .play-strip i { display:inline-block; border-left:.7em solid; border-block:.42em solid transparent; margin-right:.55em; }
+  .invitation:is(:hover,:focus-visible) .play-strip { text-decoration:underline; text-underline-offset:.14em; }
+  .scale { position:absolute;left:15%;right:15%;top:92.5%;display:flex;align-items:start;justify-content:space-between; }
   .scale i { width:1px;height:4px;background:var(--ink); } .scale i.major {height:9px;}
   .proof { position:absolute;left:4%;bottom:3%;font:400 clamp(7px,2.6cqi,10px) Cousine,monospace;color:var(--graphite); }
   .exit-layer { transition:transform 340ms cubic-bezier(.45,0,.25,1),opacity 280ms ease; }
@@ -199,13 +214,15 @@ const work = [
   @keyframes exposure-pulse { 0% {opacity:0;} 24% {opacity:.32;} 100% {opacity:0;} }
   .screen.is-clearing .invitation { pointer-events:none; }
   .screen :global(video) { position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:var(--ink); }
-  figcaption { display: flex; justify-content: space-between; gap: .5rem; margin-top: var(--space-s); font: 500 .72rem/1.4 Inter, sans-serif; color: var(--graphite); }
+  figcaption { display: flex; justify-content: space-between; gap: .5rem; margin-top: var(--space-s); font: 400 .84rem/1.4 Inter, sans-serif; color: var(--graphite); }
   .direct { display: inline-flex; align-items: center; min-height: 44px; font-size: .75rem; color: var(--graphite); }
   .player-status:empty { display: none; }
   .player-status { font-size: .75rem; }
   .evidence { border-top: 1px solid var(--line); margin-top: clamp(3.5rem, 7vw, 6rem); padding-top: clamp(2rem, 4vw, 3.5rem); }
-  .opening { display:grid; grid-template-columns:minmax(0,24rem) minmax(0,1fr); gap:clamp(2rem,7vw,7rem); align-items:center; }
-  .opening-aside { max-width:26rem; }
+  .opening { display:grid; grid-template-columns:min(42%,clamp(14rem,calc(56.25svh - 9rem),24rem)) minmax(0,1fr); gap:clamp(2rem,7vw,7rem); align-items:center; }
+  .opening-aside { max-width:29rem; }
+  .opening-aside h2 { text-wrap:balance; }
+  .opening-aside p:last-of-type { max-width:34ch; }
   .rail-controls button:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
   .opening-flame { display:block; position:relative; width:64px; height:46px; margin-top:var(--space-m); }
   .section-intro { max-width:40rem; margin-bottom:var(--space-m); }
@@ -215,35 +232,45 @@ const work = [
   .rail-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:var(--space-xs); }
   .rail-controls { display:none; gap:.5rem; }
   .rail-shell.is-enhanced .rail-controls { display:flex; }
-  .rail-controls button { min-width:44px; min-height:44px; background:transparent; color:var(--ink); border:1px solid var(--line-strong); font:inherit; cursor:pointer; }
+  .rail-controls button { font-size:1.2rem; min-width:44px; min-height:44px; background:transparent; color:var(--ink); border:1px solid var(--line-strong); font-family:var(--sans); cursor:pointer; }
   .work-rail { display:flex; gap:clamp(1rem,2vw,2rem); overflow-x:auto; scroll-snap-type:x proximity; padding:0 0 1rem; overscroll-behavior-inline:contain; scrollbar-color:var(--graphite) var(--paper); }
   .rail-item { margin:0; flex:0 0 clamp(14rem,calc(clamp(12rem,25vw,19rem) * var(--media-ratio,1.33)),38rem); min-width:0; max-width:92%; scroll-snap-align:start; }
   .rail-item a { display:block; }
   .rail-item img,.rail-item video { width:100%; height:clamp(12rem,25vw,19rem); display:block; object-fit:contain; background:var(--paper); border:1px solid var(--line); }
   .rail-item figcaption { display:grid; gap:.35rem; text-align:left; }
   .rail-item figcaption strong { color:var(--ink); font-weight:500; }
-  .tekspace-shots { display:grid; gap:1rem; }
-  .tekspace-shots img { display:block; width:100%; height:auto; border:1px solid var(--line); }
+  .research-intro { max-width:68ch; }
+  .tekspace-shots { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-s); margin:var(--space-m) 0; }
+  .tekspace-shots a { font:500 .9rem/1.5 var(--sans); }
+  .tekspace-shots span { display:block; padding-block:.7rem; }
+  .rail-controls button:disabled { opacity:.35; cursor:default; }
+  .work-rail:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
+  .screen:has(:focus-visible) { outline:2px solid var(--ink); outline-offset:4px; }
+  .work-rail a:focus-visible { outline-offset:-4px; outline-color:var(--paper); box-shadow:inset 0 0 0 6px var(--ink); }
+  .tekspace-shots img { display:block; width:100%; height:auto; aspect-ratio:1.6; object-fit:cover; border:1px solid var(--line); }
   .case-link { display:inline-flex; min-height:44px; align-items:center; }
-  .build-receipt { margin-block:0; }
-  @media(max-width:700px) { .opening,.editorial-grid { grid-template-columns:minmax(0,1fr); gap:var(--space-m); } .screening-figure { width:min(100%,23rem); } .rail-item { flex-basis:clamp(12rem,calc(12rem * var(--media-ratio,1.33)),84%); } }
+
+  @media(max-width:700px) { .opening,.editorial-grid,.tekspace-shots { grid-template-columns:minmax(0,1fr); gap:var(--space-m); } .screening-figure { width:min(100%,clamp(14rem,calc(56.25svh - 8.75rem),23rem)); margin:auto; } .rail-item { flex-basis:clamp(12rem,calc(12rem * var(--media-ratio,1.33)),84%); } }
   @media(prefers-reduced-motion:reduce){ .work-rail { scroll-behavior:auto; } }
   .evidence-heading { display:flex; align-items:flex-start; gap:var(--space-xs); }
   .evidence-heading h2 { flex:1; }
   .evidence-mark { display:block; position:relative; flex:0 0 var(--echo-size); width:var(--echo-size); min-height:var(--echo-size); margin-top:.35rem; }
   .evidence-heading { min-height: 4.5rem; }
-  .evidence-heading:has(#ai-title) { min-height: 7.5rem; }
-  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-s); border-block: 1px solid var(--line); padding-block: var(--space-m); margin: var(--space-m) 0; }
-  .metrics dt { font: 500 .75rem/1.4 Inter, sans-serif; color: var(--graphite); }
-  .metrics dd { font-size: clamp(1.6rem, 5vw, 2.5rem); line-height: 1.3; margin: .25rem 0 0; letter-spacing: -.05em; }
-  .build-receipt { display: grid; gap: .25rem; margin-block: var(--space-m); padding-block: var(--space-s); border-block: 1px solid var(--line); }
+  .build-receipt { display: grid; gap: .25rem; margin:0; padding-block: var(--space-s); border-block: 1px solid var(--line); }
   .work-index a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: var(--space-s); min-height: 76px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
   .work-index strong, .work-index small { display: block; }
   .work-index small { color: var(--graphite); font: 400 .75rem/1.5 Inter, sans-serif; }
-  .work-index a > span:last-child { color: var(--ink); font-size: 1.15rem; }
+  .screening a svg { flex:none; margin-left:.4em; vertical-align:middle; width:.9em; height:.9em; }
+  .screening [id] { scroll-margin-top:5rem; }
+  .rail-item figcaption strong { text-decoration:none; }
+  .rail-item a:hover + figcaption strong { text-decoration:underline; }
+  .rail-controls button:enabled:hover { color:var(--paper); background:var(--ink); }
+  .rail-head { margin-top:var(--space-m); }
+  .rail-head .meta { color:var(--ink); }
+  .opening-aside a { text-underline-offset:.18em; }
   .signoff { margin-top: var(--space-xl); }
   @media (max-width: 480px) {
-    .screening { padding-top: var(--space-m); }
+    .screening { padding-top:1rem; }
     .evidence { margin-top: 4.5rem; padding-top: var(--space-m); }
   }
   a:focus-visible, .screen :global(video:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -264,13 +291,22 @@ const work = [
     const rail = shell.querySelector<HTMLElement>('.work-rail');
     if (!rail) return;
     shell.classList.add('is-enhanced');
+    const previous = shell.querySelector<HTMLButtonElement>('[data-rail-step="-1"]')!;
+    const next = shell.querySelector<HTMLButtonElement>('[data-rail-step="1"]')!;
+    const sync = () => {
+      previous.disabled = rail.scrollLeft <= 1;
+      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+    };
+    sync();
+    rail.addEventListener('scroll', sync, {passive:true});
+    new ResizeObserver(sync).observe(rail);
     shell.querySelectorAll<HTMLButtonElement>('[data-rail-step]').forEach(button => {
       button.addEventListener('click', () => {
         const direction = Number(button.dataset.railStep);
         const items = Array.from(rail.querySelectorAll<HTMLElement>('.rail-item'));
         const start = rail.scrollLeft;
         const offsets = items.map(node => node.offsetLeft - (items[0]?.offsetLeft ?? 0));
-        const target = direction > 0 ? offsets.find(x => x > start + 8) ?? rail.scrollWidth : offsets.filter(x => x < start - 8).pop() ?? 0;
+        const target = direction > 0 ? offsets.find(x => x > start + 1) ?? rail.scrollWidth : offsets.filter(x => x < start - 1).pop() ?? 0;
         rail.scrollTo({left: target, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
       });
     });
@@ -283,9 +319,9 @@ const work = [
       if (screen.classList.contains('is-clearing')) { event.preventDefault(); return; }
       const status = screen.closest('figure')?.querySelector<HTMLElement>('[data-status]');
       const video = document.createElement('video');
-      video.controls = true; video.playsInline = true; video.muted = true; video.preload = 'none';
+      video.controls = true; video.playsInline = true; video.preload = 'none';
       video.poster = screen.dataset.poster || '';
-      video.setAttribute('aria-label', 'Finn Astle showreel');
+      video.setAttribute('aria-label', 'Finn Astle showreel, 26 seconds, silent');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let timer: ReturnType<typeof setTimeout> | undefined;
       const finish = () => { if (!video.isConnected) return; link.remove(); screen.classList.remove('is-clearing','is-tracking'); video.focus({preventScroll:true}); };
@@ -294,7 +330,7 @@ const work = [
         video.pause(); video.remove(); video.removeAttribute('src'); video.load();
         if (!link.isConnected) screen.append(link);
         screen.classList.remove('is-clearing');
-        if (status) status.textContent = 'Inline playback unavailable. Open the video directly below.';
+        if (status) status.textContent = 'Inline playback unavailable. Open the video directly using the link above.';
         link.focus({preventScroll:true});
       };
       video.addEventListener('error', restore, {once:true});
