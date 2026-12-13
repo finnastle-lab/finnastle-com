@@ -21,18 +21,21 @@ const ticks = Array.from({length:25}, (_,i) => i);
 const reel = '/review/marmalade/fa-hype-reel.mp4';
 const poster = '/review/marmalade/fa-hype-reel-poster.jpg';
 // Only real, approved assets appear. New files can be dropped into this folder.
-const reviewImages = import.meta.glob<{ default: ImageMetadata }>('../../assets/review/marmalade/*.webp', { eager: true });
+const reviewImages = import.meta.glob<{ default: ImageMetadata }>('../../assets/review/marmalade/*.{webp,png}', { eager: true });
 const studioImages = import.meta.glob<{ default: ImageMetadata }>('../../assets/studio/*.{png,jpg,jpeg,webp}', { eager: true });
 const cases = await getCollection('studio', ({data}) => !data.draft);
 const caseCards = cases.filter(c => /afterpay|7-eleven|coca-cola|telstra|agl/i.test(c.data.brand)).sort((a,b)=>a.data.order-b.data.order).flatMap(c => {
   const image = c.data.hero ? studioImages[`../../assets/studio/${c.data.hero}`]?.default : undefined;
   return image ? [{ image, title:c.data.brand, detail:c.data.line ?? c.data.tag ?? 'Selected work', href:`/studio#${c.slug}` }] : [];
 }).slice(0,5);
-const reviewAsset = (file:string) => reviewImages[`../../assets/review/marmalade/${file}.webp`]?.default;
+const reviewAsset = (file:string) => ['webp','png'].map(ext=>reviewImages[`../../assets/review/marmalade/${file}.${ext}`]?.default).find(Boolean);
 const experiments = [
-  {file:'sonora-underwraps', title:'Sonora / Under Wraps', detail:'AI-assisted film development'},
+  {file:'sonora-underwraps', title:'Sonora / Under Wraps', detail:'GPT-generated moving image / independent concept'},
   {file:'pogo-product', title:'POGO', detail:'Independent concept / product and packaging'},
-  {file:'greenfield', title:'Greenfield Natural Meat Co.', detail:'Independent concept / campaign development'},
+  {file:'greenfield-hero', title:'Greenfield / Better Bacon', detail:'Independent concept / AI-generated packaging visualisation'},
+  {file:'greenfield-ad', title:'Greenfield / 3PM Bacon', detail:'Independent concept / illustrated outdoor'},
+  {file:'greenfield-copy', title:"Everything’s better with bacon", detail:'Greenfield / independent concept'},
+  {file:'greenfield-before', title:'Greenfield / Before Bacon', detail:'Independent concept / typography and identity'},
 ].flatMap(x => { const image = reviewAsset(x.file); return image ? [{...x,image}] : []; });
 const sonoraVideos = import.meta.glob<string>('../../assets/review/marmalade/sonora-underwraps.mp4', { eager: true, query:'?url', import:'default' });
 const sonoraVideo = Object.values(sonoraVideos)[0];
@@ -93,7 +96,7 @@ const work = [
       <div class="section-intro">
         <p class="meta">02 / Studio experiments</p>
         <h2 id="experiments-title">Things I've been making.</h2>
-        <p>Independent creative briefs, visual development and experiments with AI.</p>
+        <p>Independent briefs, art direction and experiments with AI.</p><a class="case-link" href="https://uw.finnastle.com">Sonora / Under Wraps campaign preview ↗</a>
       </div>
       {(experiments.length > 0 || sonoraVideo) && <div class="rail-shell">
         <div class="rail-head"><span class="meta">Browse experiments</span><span class="rail-controls"><button type="button" data-rail-step="-1" aria-label="Previous experiment">←</button><button type="button" data-rail-step="1" aria-label="Next experiment">→</button></span></div>
@@ -119,7 +122,7 @@ const work = [
     <section class="evidence" aria-labelledby="paid-title">
       <div class="section-intro"><p class="meta">04 / In practice</p><h2 id="paid-title">Making things at Tekspace.</h2></div>
       <div class="editorial-grid">
-        <div><p>At Tekspace, I built an agentic production pipeline for the Cyber Lab, doubling output sprint over sprint without additional budget.</p><p>I also ran LinkedIn campaigns, managing creative production, targeting, testing, infrastructure and reporting to the CEO.</p><p class="meta">LinkedIn / $5,000 weekly spend / 1.75% average CTR across six assets.</p><a class="case-link" href="/studio#tekspace">Cyber Lab case study ↗</a><br /><a class="case-link" href="/tools">Fact or Phishing ↗</a></div>
+        <div><p>At Tekspace, I built an agentic production pipeline for the Cyber Lab, doubling output sprint over sprint without additional budget.</p><p>I also ran LinkedIn campaigns, managing creative production, targeting, testing, infrastructure and reporting to the CEO.</p><p>I'm particularly proud of the research site and the way we mapped the browser security landscape.</p><p class="meta">LinkedIn / $5,000 weekly spend / 1.75% average CTR across six assets.</p><a class="case-link" href="https://tekspace.com.au/research">Research site / vendor wall ↗</a><br /><a class="case-link" href="https://tekspace.com.au/research/browser-security">Browser security landscape ↗</a><br /><a class="case-link" href="/studio#tekspace">Cyber Lab case study ↗</a><br /><a class="case-link" href="/tools">Fact or Phishing ↗</a></div>
         {tekspaceShots.length > 0 && <div class="tekspace-shots">{tekspaceShots.map((image,i)=><a href={image.src} target="_blank" rel="noopener"><Image src={image} width={Math.min(1000,image.width)} format="webp" alt={`Tekspace work example ${i+1}`} loading="lazy" /></a>)}</div>}
       </div>
     </section>
