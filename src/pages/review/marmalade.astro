@@ -284,14 +284,35 @@ const work = [
   .art-fragment { position:absolute;left:var(--x);top:var(--y);width:clamp(var(--min),var(--w),var(--max));display:block; }
   .art-drift { display:block; position:relative; width:100%; aspect-ratio:var(--ratio); }
   .art-fragment :global(.stamp--mark), .evidence-mark :global(.stamp--mark) { width:100% !important; height:auto; }
-  /* One quiet autofocus sweep (4.8 s). Separate transforms from the exit layer. */
-  .screen.is-tracking .drift-bird { animation:bird-drift 4.8s ease-in-out both; }
-  .screen.is-tracking .drift-target { animation:target-drift 4.8s ease-in-out both; }
-  .screen.is-tracking .gate-tracker { animation:gate-follow 4.8s ease-in-out both; }
-  @keyframes bird-drift { 0% {transform:translate(-3cqi,-1.5cqi) rotate(-3deg);} 28% {transform:translate(5cqi,-3.5cqi) rotate(1.5deg);} 64% {transform:translate(2cqi,2cqi) rotate(-1deg);} 100% {transform:translate(-1.5cqi,.5cqi) rotate(-2deg);} }
-  @keyframes target-drift { 0% {transform:translate(1.5cqi,1cqi) rotate(2deg);} 33% {transform:translate(-2.5cqi,-2cqi) rotate(-2deg);} 70% {transform:translate(1cqi,-.5cqi) rotate(1deg);} 100% {transform:translate(2cqi,1cqi) rotate(2deg);} }
-  @keyframes gate-follow { 0% {transform:translate(-2cqi,-1cqi);} 10% {transform:translate(-2cqi,-1cqi);} 39% {transform:translate(4.2cqi,-3cqi);} 76% {transform:translate(1.8cqi,1.8cqi);} 100% {transform:translate(-1.2cqi,.5cqi);} }
-  .screen.is-clearing .art-drift,.screen.is-clearing .gate-tracker { animation-play-state:paused; }
+  /* Optical registration: discrete exposures, not floating illustrations.
+     The fixed gate reacts only during the central registration beat. */
+  .focus-gate { z-index:1; }
+  .gate-tracker::before { content:""; position:absolute; inset:0; opacity:0; backdrop-filter:invert(1); -webkit-backdrop-filter:invert(1); }
+  .screen.is-tracking .drift-bird { animation:bird-register 4.8s step-end both; }
+  .screen.is-tracking .drift-target { animation:target-register 4.8s step-end both; }
+  .screen.is-tracking .gate-tracker::before { animation:gate-exposure 4.8s step-end both; }
+  .screen.is-tracking .gate-tracker i,.screen.is-tracking .gate-tracker b { animation:gate-polarity 4.8s step-end both; }
+  @keyframes bird-register {
+    0% {transform:translate(0,0);opacity:1;}
+    17% {opacity:0;}
+    25% {transform:translate(9cqi,-2cqi) rotate(-4deg);opacity:1;}
+    47% {opacity:0;}
+    62% {transform:translate(-4cqi,5cqi) rotate(2deg);opacity:1;}
+    84% {opacity:0;}
+    92%,100% {transform:translate(0,0);opacity:1;}
+  }
+  @keyframes target-register {
+    0% {transform:translate(0,0);opacity:1;}
+    17% {opacity:0;}
+    25% {transform:translate(-20cqi,-37cqi);opacity:1;}
+    47% {opacity:0;}
+    62% {transform:translate(5cqi,3cqi);opacity:1;}
+    84% {opacity:0;}
+    92%,100% {transform:translate(0,0);opacity:1;}
+  }
+  @keyframes gate-exposure { 0%,25% {opacity:0;} 32% {opacity:1;} 47%,100% {opacity:0;} }
+  @keyframes gate-polarity { 0%,25% {filter:none;} 32% {filter:invert(1);} 47%,100% {filter:none;} }
+  .screen.is-clearing .art-drift,.screen.is-clearing .gate-tracker::before,.screen.is-clearing .gate-tracker i,.screen.is-clearing .gate-tracker b { animation:none; }
   .field-title { position:absolute;left:9.5%;top:62%;font:italic 400 clamp(32px,17.8cqi,68px)/.84 'Instrument Serif',serif;letter-spacing:-.035em;white-space:nowrap; }
   .play-strip { position:absolute;left:4%;right:4%;top:81%;display:flex;align-items:center;min-height:44px;padding:0 4%;background:var(--ink);color:var(--paper);font:500 clamp(12px,5.2cqi,20px)/1.15 Inter,sans-serif;text-transform:uppercase; }
   .duration { margin-left:auto;font:400 clamp(10px,3.8cqi,14px) Cousine,monospace; }
@@ -300,8 +321,8 @@ const work = [
   .scale { position:absolute;left:15%;right:15%;top:92.5%;display:flex;align-items:start;justify-content:space-between; }
   .scale i { width:1px;height:4px;background:var(--ink); } .scale i.major {height:9px;}
   .proof { position:absolute;left:4%;bottom:3%;font:400 clamp(7px,2.6cqi,10px) Cousine,monospace;color:var(--graphite); }
-  .exit-layer { transition:transform 340ms cubic-bezier(.45,0,.25,1),opacity 280ms ease; }
-  .screen.is-clearing .exit-layer { transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--spin,0deg));opacity:0; }
+  .exit-layer { transition:opacity 140ms linear; }
+  .screen.is-clearing .exit-layer { opacity:0; }
   .screen.is-clearing .field-ground { opacity:0;transition:opacity 220ms ease; }
   .shutter-pulse { position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;background:var(--paper); }
   :global(html[data-theme="dark"]) .shutter-pulse { background:var(--ink); }
@@ -469,10 +490,10 @@ const work = [
     .evidence { margin-top: 4.5rem; padding-top: var(--space-m); }
   }
   a:focus-visible, .screen :global(video:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { .exit-layer,.field-ground { transition:none !important; } .art-drift,.gate-tracker,.shutter-pulse { animation:none !important; } }
+  @media (prefers-reduced-motion: reduce) { .exit-layer,.field-ground { transition:none !important; } .art-drift,.gate-tracker,.gate-tracker::before,.gate-tracker i,.gate-tracker b,.shutter-pulse { animation:none !important; } }
 </style>
 <script>
-  // Only start tracking when the field is visible. It plays once and then rests.
+  // One registration sequence when the field becomes visible, then a static invitation.
   const fields = document.querySelectorAll<HTMLElement>('[data-reel]');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     if ('IntersectionObserver' in window) {
