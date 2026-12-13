@@ -1,190 +1,264 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import MarmaladeStamp from '../../components/MarmaladeStamp.astro';
-
-// SCAFFOLD. The route, the assets and the indexing are settled. The creative
-// idea, the preview field and the real copy are not: GPT owns the composition
-// and its V1 package has not landed in this checkout yet.
-//
-// What is real here: the player, the outbound links, and the page-flow stamp
-// placement, which is the part Finn asked for directly. The marks come from
-// src/assets/marmalade (13 devices, manifest.json) via MarmaladeStamp.
-//
-// The placement rule, so the field and the flow do not compete: the preview
-// field is dense, everything below it is sparse. One mark per section, in the
-// margin, never in the reading column, never two visible at once on a phone.
-// The FA sun stamp is deliberately NOT down here. Its manifest placement note
-// says never in a corner or margin, where it would read as a credit line, so
-// it belongs in the field with its six to nine scattered instances.
-//
-// Unlisted: public/_headers sets X-Robots-Tag on /review/*, and `noindex` adds
-// the meta tag. Not in NAV, not in the sitemap. Keep it that way.
-
-const REEL = '/review/marmalade/fa-hype-reel.mp4';
-const POSTER = '/review/marmalade/fa-hype-reel-poster.jpg';
-
-const proof = [
-  { ask: 'Video, photography, graphics made yourself', href: '/film', label: 'Film',
-    body: 'Three short films with credits, exhibitions and awards.' },
-  { ask: 'AI-native, Claude daily', href: '/tools', label: 'Lab',
-    body: 'un-write, the FA Almanac, the collage cutouts. Built, not prompted.' },
-  { ask: 'Campaign and copy range', href: '/studio', label: 'Studio',
-    body: 'Sixteen cases, Afterpay to Coca-Cola.' },
-  { ask: 'Strategy, and growing social for a brand', href: '/studio/fearless-answers', label: 'Fearless & Answers',
-    body: '7-Eleven, shot twice a day and earmarked by time variable.' },
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+// Build-time adapter: the art agent's manifest remains the source of truth.
+// No invented file names or synthetic art. See README for the placement contract.
+const artRoot = '/review/marmalade/art/';
+const root = resolve(process.cwd(), 'public/review/marmalade/art');
+type Placement = { id:string; file:string; fileDark?:string; x:number; y:number; width:number; maxSize:number; minSize?:number; dx:number; dy:number; rotate?:number; ground?:'both'|'light'|'dark'; motion?:'bird'|'target'; section?:'field'|'paid'|'ai'|'work' };
+// minSize is the manifest's measured floor, the width below which a mark stops
+// reading. An echo is capped at 56px, which is under the floor of some devices
+// (the film cell stops at 72), so the cap is clamped up to the floor rather
+// than shrinking a mark past the point it carries.
+const echoSize = (a: Placement) => Math.max(a.minSize ?? 0, Math.min(a.maxSize, 56));
+const config = resolve(root, 'placements.json');
+const safeFile = (file:unknown): file is string => typeof file === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]*\.(png|webp|svg)$/i.test(file) && existsSync(resolve(root, file));
+let art: Placement[] = [];
+if (existsSync(config)) {
+  const rows: unknown = JSON.parse(readFileSync(config, 'utf8'));
+  if (!Array.isArray(rows)) throw new Error('Marmalade placements must be an array');
+  art = rows.filter((a): a is Placement => Boolean(a && typeof a.id === 'string' && safeFile(a.file) && [a.x,a.y,a.width,a.maxSize,a.dx,a.dy].every(Number.isFinite) && a.width > 0 && a.maxSize > 0 && a.x >= 0 && a.x <= 100 && a.y >= 0 && a.y <= 100));
+  if (art.length !== rows.length) throw new Error('Invalid Marmalade artwork placement or missing file');
+  for (const a of art) if (a.fileDark && !safeFile(a.fileDark)) throw new Error(`Missing dark artwork: ${a.fileDark}`);
+}
+const fieldArt = art.filter(a => !a.section || a.section === 'field');
+const echoes = (section: 'paid'|'ai'|'work') => art.filter(a => a.section === section);
+const tones = Array.from({length:9}, (_,i) => i / 8);
+const ticks = Array.from({length:25}, (_,i) => i);
+const bars = Array.from({length:16}, (_,i) => i);
+const reel = '/review/marmalade/fa-hype-reel.mp4';
+const poster = '/review/marmalade/fa-hype-reel-poster.jpg';
+const work = [
+  { href: '/film', title: 'Film', detail: 'Phosphene, After the Tone, Downpour' },
+  { href: '/studio/fearless-answers', title: 'Social & strategy', detail: '7-Eleven, Fearless & Answers' },
+  { href: '/studio', title: 'Campaigns & copy', detail: 'Afterpay to Coca-Cola' },
+  { href: '/tools', title: 'Tools & AI', detail: 'un-write, FA Almanac, collage cutouts' },
 ];
 ---
-<BaseLayout
-  title="Finn Astle for Marmalade"
-  description="Sixty seconds of the work, and where the rest of it lives."
-  register="studio"
-  noindex
->
-  <h1>Sixty seconds</h1>
-  <p>Scaffold. The reel plays and the marks are placed; the copy and the preview field are not built.</p>
-
-  {/* Poster first, video built on click: the 7.5 MB file never downloads for a
-      reader who only scrolls. Same shape as src/pages/film/[slug].astro. */}
-  {/* The control is a link to the file, not a button. With no JS a button does
-      nothing at all and the reel is unreachable; a link plays it in the
-      browser's own player. The handler below intercepts the click and upgrades
-      it to an in-page video, so the gesture that opens the reel is also the
-      gesture that unlocks its sound. */}
-  <div class="reel" data-reel data-src={REEL}>
-    <img src={POSTER} alt="" width="1080" height="1920" />
-    <a class="reel-play" href={REEL}>Play the reel</a>
-  </div>
-  <p class="meta">1:00 · vertical · sound on</p>
-
-  {/* The falcon's four positions run down the page rather than clustering, so
-      the repetition is something the reader meets on the third one. */}
-  <section class="page-section stamped">
-    <MarmaladeStamp mark="dispersal-falcon-flight" index={0} width={56}
-      style="top:0.5rem; right:-4.5rem" rotate={-8} />
-    <h2>Where the rest of it lives</h2>
-    <dl class="receipt">
-      {proof.map((p) => (
-        <div>
-          <dt>{p.ask}</dt>
-          <dd><a href={p.href}>{p.label}</a> — {p.body}</dd>
-        </div>
-      ))}
-    </dl>
-  </section>
-
-  <section class="page-section stamped">
-    <MarmaladeStamp mark="dispersal-falcon-flight" index={1} width={44}
-      style="top:1rem; left:-4rem" rotate={6} />
-    <h2>Paid social</h2>
-    <p>Tekspace LinkedIn: $5,000 a week, 1.75% average CTR across six assets. Creative production, targeting, testing reports, campaign infrastructure, CEO reporting.</p>
-  </section>
-
-  <section class="page-section stamped">
-    <MarmaladeStamp mark="instrument-film-cell" width={92}
-      style="top:0; right:-6rem" rotate={4} />
-    <h2>How it was made</h2>
-    <p>The reel was not cut in a timeline. The edit is a data table and one command rebuilds it.</p>
-  </section>
-
-  <section class="page-section stamped">
-    <MarmaladeStamp mark="dispersal-shooting-star" index={0} width={64}
-      style="top:1.5rem; left:-4.5rem" />
-    <h2>Film, paint, campaigns</h2>
-    <p>Placeholder. GPT owns this copy.</p>
-  </section>
-
-  {/* The flame is the one vermilion in the whole set. It appears once. */}
-  <section class="page-section page-section--close stamped">
-    <MarmaladeStamp mark="accent-flame" width={72}
-      style="top:-1rem; right:-4rem" />
-    <p><a href="mailto:finnastle@gmail.com">finnastle@gmail.com</a></p>
-  </section>
+<BaseLayout register="studio" title="For Marmalade | Finn Astle" description="Selected work for Marmalade's Social and Content Manager role." noindex={true}>
+  <article class="screening">
+    <header class="letter">
+      <p class="meta eyebrow">Finn Astle / For Marmalade</p>
+      <h1>Hi Alex.</h1>
+    </header>
+    <figure class="screening-figure">
+      <div class="screen" data-reel data-poster={poster}>
+        <a class="invitation" href={reel} data-play aria-label="Play Finn Astle's showreel, one minute, with sound">
+          <div class="field-ground" aria-hidden="true"></div>
+          <div class="grid-plane exit-layer" aria-hidden="true" style="--dx:0%;--dy:-115%"></div>
+          <div class="hud exit-layer" aria-hidden="true" style="--dx:0%;--dy:-115%">
+            <span class="hud-left">STBY / 9:16<br /><small>1080 × 1920<br />30 FPS / H.264</small></span>
+            <span class="hud-right">00:00:00:00<br /><small>59.70 S</small></span>
+          </div>
+          <div class="corners" aria-hidden="true">
+            {['tl','tr','bl','br'].map(c => <i class:list={['corner','exit-layer',c]}></i>)}
+          </div>
+          <div class="tone exit-layer" aria-hidden="true" style="--dx:-900%;--dy:0%">{tones.map(o => <i style={`opacity:${1-o*.92}`}></i>)}</div>
+          <div class="audio exit-layer" aria-hidden="true" style="--dx:900%;--dy:0%"><div>{bars.map(() => <i></i>)}</div><div>{bars.slice(0,12).map(() => <i></i>)}</div><small>L R</small></div>
+          <div class="focus-gate exit-layer" aria-hidden="true" style="--dx:0%;--dy:-900%"><span class="gate-tracker"><i></i><i></i><i></i><i></i><b></b></span></div>
+          <div class="art-layer" aria-hidden="true">
+            {fieldArt.map(a => <span class:list={['art-fragment','exit-layer',a.ground==='light'?'light-only':a.ground==='dark'?'dark-only':'both']} style={`--x:${a.x}%;--y:${a.y}%;--w:${a.width}%;--max:${a.maxSize}px;--dx:${a.dx}vw;--dy:${a.dy}vh;--spin:${a.rotate ?? 0}deg;`}>
+              <span class:list={['art-drift',a.motion ? `drift-${a.motion}` : '']}>
+              {a.fileDark ? <><img class="art-light" src={artRoot+a.file} alt="" /><img class="art-dark" src={artRoot+a.fileDark} alt="" /></> : a.file.endsWith('.svg') ? <span class="ink-mask" style={`--mask:url(${artRoot+a.file})`}><img src={artRoot+a.file} alt="" /></span> : <img src={artRoot+a.file} alt="" />}
+              </span>
+            </span>)}
+          </div>
+          <span class="field-title exit-layer" style="--dx:-120%;--dy:0%">A minute<br />of my work.</span>
+          <span class="play-strip exit-layer" style="--dx:0%;--dy:500%"><span>Play showreel</span><span class="duration">01:00</span><small>Sound on / Film · Words · Paint</small></span>
+          <div class="scale exit-layer" aria-hidden="true" style="--dx:0%;--dy:700%">{ticks.map(i => <i class:list={[i%5===0?'major':'minor']}></i>)}</div>
+          <span class="proof exit-layer" aria-hidden="true" style="--dx:0%;--dy:400%">FA / VIEWFINDER / 01</span>
+        </a>
+        <div class="shutter-pulse" aria-hidden="true"></div>
+      </div>
+      <figcaption><span>Selected work / 2026</span><span>Sound on</span></figcaption>
+      <a class="direct" href={reel}>Open video directly ↗</a>
+      <p class="player-status" role="status" data-status></p>
+    </figure>
+    <p class="screening-note">I’ve put together a minute of my work for you, followed by a few things relevant to the role.</p>
+    <section class="evidence" aria-labelledby="paid-title">
+      <div class="evidence-heading">
+        <h2 id="paid-title">Paid social.</h2>
+        {echoes('paid').map(a => <span class:list={['evidence-mark',a.ground==='light'?'light-only':a.ground==='dark'?'dark-only':'both']} style={`--echo-size:${echoSize(a)}px`} aria-hidden="true">
+          {a.fileDark ? <><img class="art-light" src={artRoot+a.file} alt="" loading="lazy" /><img class="art-dark" src={artRoot+a.fileDark} alt="" loading="lazy" /></> : a.file.endsWith('.svg') ? <span class="ink-mask" style={`--mask:url(${artRoot+a.file})`}><img src={artRoot+a.file} alt="" loading="lazy" /></span> : <img src={artRoot+a.file} alt="" loading="lazy" />}
+        </span>)}
+      </div>
+      <p class="meta">Tekspace / LinkedIn campaigns</p>
+      <dl class="metrics">
+        <div><dt>Weekly spend</dt><dd>$5,000</dd></div>
+        <div><dt>Average CTR</dt><dd>1.75%</dd></div>
+      </dl>
+      <p>Across six assets, following a series of tests. I owned creative production, targeting, campaign infrastructure, testing and reporting to the CEO.</p>
+      <p>I’ve also run paid promotions of my own work on Meta and Instagram.</p>
+    </section>
+    <section class="evidence" aria-labelledby="ai-title">
+      <div class="evidence-heading">
+        <h2 id="ai-title">Made with Claude.</h2>
+        {echoes('ai').map(a => <span class:list={['evidence-mark',a.ground==='light'?'light-only':a.ground==='dark'?'dark-only':'both']} style={`--echo-size:${echoSize(a)}px`} aria-hidden="true">
+          {a.fileDark ? <><img class="art-light" src={artRoot+a.file} alt="" loading="lazy" /><img class="art-dark" src={artRoot+a.fileDark} alt="" loading="lazy" /></> : a.file.endsWith('.svg') ? <span class="ink-mask" style={`--mask:url(${artRoot+a.file})`}><img src={artRoot+a.file} alt="" loading="lazy" /></span> : <img src={artRoot+a.file} alt="" loading="lazy" />}
+        </span>)}
+      </div>
+      <p>I built this reel with Claude and Python rather than editing in a timeline. The edit lives in a data table. Two scripts rebuild the picture and sound.</p>
+      <p>I set the framing shot by shot, previewed every crop as a still and reviewed the rendered cut at one frame per second.</p>
+      <div class="receipt build-receipt" aria-label="Reel build commands"><code>python3 timeline.py</code><code>python3 audio.py</code></div>
+      <p>At Tekspace, I also built an agentic production pipeline for the Cyber Lab, doubling output sprint over sprint without additional budget.</p>
+    </section>
+    <section class="evidence" aria-labelledby="work-title">
+      <div class="evidence-heading">
+        <h2 id="work-title">More work.</h2>
+        {echoes('work').map(a => <span class:list={['evidence-mark',a.ground==='light'?'light-only':a.ground==='dark'?'dark-only':'both']} style={`--echo-size:${echoSize(a)}px`} aria-hidden="true">
+          {a.fileDark ? <><img class="art-light" src={artRoot+a.file} alt="" loading="lazy" /><img class="art-dark" src={artRoot+a.fileDark} alt="" loading="lazy" /></> : a.file.endsWith('.svg') ? <span class="ink-mask" style={`--mask:url(${artRoot+a.file})`}><img src={artRoot+a.file} alt="" loading="lazy" /></span> : <img src={artRoot+a.file} alt="" loading="lazy" />}
+        </span>)}
+      </div>
+      <nav aria-label="Selected portfolio work" class="work-index">
+        {work.map(item => <a href={item.href}><span><strong>{item.title}</strong><small>{item.detail}</small></span><span aria-hidden="true">↗</span></a>)}
+      </nav>
+    </section>
+    <p class="signoff">Thanks, Alex.<br />Finn</p>
+  </article>
 </BaseLayout>
-
 <style>
-  /* 9:16 on a phone wants a height cap, not a width: full-bleed vertical video
-     on a 390px viewport runs past two screens. */
-  .reel {
-    position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 9 / 16;
-    max-height: 78vh;
-    margin-inline: auto;
-    background: var(--ink);
+  .screening { max-width: 40rem; margin-inline: auto; padding: var(--space-l) clamp(1.5rem, 5vw, 3rem) var(--space-xl); color: var(--ink); }
+  .letter { margin-bottom: var(--space-s); }
+  .letter h1 { margin-bottom: 0; }
+  .screening-note { max-width:32rem; margin:var(--space-s) auto 0; }
+  .letter > p:last-child { max-width: 32rem; }
+  .eyebrow { color: var(--graphite); margin: 0 0 var(--space-s); }
+  h1, h2 { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; line-height: .88; margin: 0 0 var(--space-m); }
+  h1 { font-size: clamp(3.25rem, 9vw, 5rem); color: var(--ink); letter-spacing: -.035em; }
+  h2 { font-size: clamp(2.85rem, 8vw, 4.25rem); letter-spacing: -.025em; }
+  p { margin: 0 0 var(--space-s); }
+  .screening-figure { margin: 0 auto; width: min(100%, 24rem, 43.875vh); }
+  .screen { position: relative; aspect-ratio: 9 / 16; background: var(--paper); overflow: hidden; isolation:isolate; border:1px solid var(--ink); }
+  .invitation { position: absolute; inset: 0; display:block; color:var(--ink); text-decoration:none; z-index:2; container-type:inline-size; }
+  .field-ground,.grid-plane,.hud,.corners,.art-layer { position:absolute; inset:0; pointer-events:none; }
+  .field-ground { background:var(--paper); }
+  .grid-plane { background: linear-gradient(to right, transparent calc(33.333% - .5px), var(--line-strong) 33.333%, transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), var(--line-strong) 66.666%, transparent calc(66.666% + .5px)), linear-gradient(to bottom, transparent calc(33.333% - .5px), var(--line-strong) 33.333%, transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), var(--line-strong) 66.666%, transparent calc(66.666% + .5px)); opacity:.75; }
+  .hud { font-family:Cousine,monospace; font-size:clamp(8px,2.9cqi,11px); line-height:1.45; }
+  .hud-left,.hud-right { position:absolute; top:2.5%; }
+  .hud-left { left:4%; } .hud-right { right:4%; text-align:right; }
+  .hud small { font-size:.85em; color:var(--graphite); }
+  .corner { position:absolute; width:4.2%; aspect-ratio:1; border-color:var(--ink); border-style:solid; border-width:0; }
+  .corner.tl { top:1.4%;left:2.5%;border-top-width:1px;border-left-width:1px;--dx:-400%;--dy:-400%; }
+  .corner.tr { top:1.4%;right:2.5%;border-top-width:1px;border-right-width:1px;--dx:400%;--dy:-400%; }
+  .corner.bl { bottom:1.4%;left:2.5%;border-bottom-width:1px;border-left-width:1px;--dx:-400%;--dy:400%; }
+  .corner.br { bottom:1.4%;right:2.5%;border-bottom-width:1px;border-right-width:1px;--dx:400%;--dy:400%; }
+  .tone { position:absolute; top:16.8%;left:4%;width:2.7%;display:grid;gap:1px; }
+  .tone i { background:var(--ink);aspect-ratio:1.15; }
+  .audio { position:absolute;right:3%;top:38%;width:6%;height:16%;display:flex;align-items:end;gap:3px; }
+  .audio > div { display:grid;gap:3px;flex:1; } .audio i { height:1px;background:var(--graphite); } .audio small { position:absolute;top:105%;right:0;font:8px Cousine,monospace;white-space:nowrap; }
+  .focus-gate { position:absolute;top:26.5%;left:33%;width:34%;height:12%;pointer-events:none; }
+  .gate-tracker { display:block;position:absolute;inset:0; }
+  .gate-tracker b { position:absolute;left:50%;top:50%;width:9px;height:9px;transform:translate(-50%,-50%);background:linear-gradient(var(--ink),var(--ink)) center/1px 9px no-repeat,linear-gradient(var(--ink),var(--ink)) center/9px 1px no-repeat;opacity:.65; }
+  .focus-gate i { position:absolute;width:12%;height:30%;border:solid var(--ink);border-width:0; }
+  .focus-gate i:nth-child(1) { top:0;left:0;border-top-width:1px;border-left-width:1px; }
+  .focus-gate i:nth-child(2) { top:0;right:0;border-top-width:1px;border-right-width:1px; }
+  .focus-gate i:nth-child(3) { bottom:0;left:0;border-bottom-width:1px;border-left-width:1px; }
+  .focus-gate i:nth-child(4) { bottom:0;right:0;border-bottom-width:1px;border-right-width:1px; }
+  .art-fragment { position:absolute;left:var(--x);top:var(--y);width:min(var(--w),var(--max));display:block; }
+  .art-drift { display:block; }
+  .art-fragment img,.evidence-mark img { display:block;width:100%;height:auto; }
+  /* One quiet autofocus sweep (4.8 s). Separate transforms from the exit layer. */
+  .screen.is-tracking .drift-bird { animation:bird-drift 4.8s ease-in-out both; }
+  .screen.is-tracking .drift-target { animation:target-drift 4.8s ease-in-out both; }
+  .screen.is-tracking .gate-tracker { animation:gate-follow 4.8s ease-in-out both; }
+  @keyframes bird-drift { 0% {transform:translate(-3cqi,-1.5cqi) rotate(-3deg);} 28% {transform:translate(5cqi,-3.5cqi) rotate(1.5deg);} 64% {transform:translate(2cqi,2cqi) rotate(-1deg);} 100% {transform:translate(-1.5cqi,.5cqi) rotate(-2deg);} }
+  @keyframes target-drift { 0% {transform:translate(1.5cqi,1cqi) rotate(2deg);} 33% {transform:translate(-2.5cqi,-2cqi) rotate(-2deg);} 70% {transform:translate(1cqi,-.5cqi) rotate(1deg);} 100% {transform:translate(2cqi,1cqi) rotate(2deg);} }
+  @keyframes gate-follow { 0% {transform:translate(-2cqi,-1cqi);} 10% {transform:translate(-2cqi,-1cqi);} 39% {transform:translate(4.2cqi,-3cqi);} 76% {transform:translate(1.8cqi,1.8cqi);} 100% {transform:translate(-1.2cqi,.5cqi);} }
+  .screen.is-clearing .art-drift,.screen.is-clearing .gate-tracker { animation-play-state:paused; }
+  .ink-mask { display:block; background:var(--ink); mask-image:var(--mask); mask-size:contain; mask-position:center; mask-repeat:no-repeat; }
+  .ink-mask img { visibility:hidden; }
+  .art-dark,.dark-only { display:none !important; }
+  :global(html[data-theme="dark"]) .art-dark, :global(html[data-theme="dark"]) .dark-only { display:block !important; }
+  :global(html[data-theme="dark"]) .art-light, :global(html[data-theme="dark"]) .light-only { display:none !important; }
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme])) .art-dark, :global(html:not([data-theme])) .dark-only { display:block !important; }
+    :global(html:not([data-theme])) .art-light, :global(html:not([data-theme])) .light-only { display:none !important; }
   }
-  .reel img,
-  .reel video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .reel-play {
-    position: absolute;
-    padding: 0.7rem 1.4rem;
-    border: 1px solid var(--ink);
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    cursor: pointer;
+  .field-title { position:absolute;left:9.5%;top:43.3%;font:italic 400 clamp(32px,17.8cqi,68px)/.84 'Instrument Serif',serif;letter-spacing:-.035em;white-space:nowrap; }
+  .play-strip { position:absolute;left:4%;right:4%;top:80%;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;min-height:44px;border-top:1px solid var(--ink);padding-top:4%;font:500 clamp(12px,5.2cqi,20px)/1.15 Inter,sans-serif;text-transform:uppercase; }
+  .duration { margin-left:auto;font:400 clamp(10px,3.8cqi,14px) Cousine,monospace; }
+  .play-strip small { flex-basis:100%;font:400 clamp(7px,2.6cqi,10px) Cousine,monospace;color:var(--graphite); }
+  .scale { position:absolute;left:15%;right:15%;top:92%;display:flex;align-items:start;justify-content:space-between; }
+  .scale i { width:1px;height:4px;background:var(--ink); } .scale i.major {height:9px;}
+  .proof { position:absolute;left:4%;bottom:3%;font:400 clamp(7px,2.6cqi,10px) Cousine,monospace;color:var(--graphite); }
+  .exit-layer { transition:transform 340ms cubic-bezier(.45,0,.25,1),opacity 280ms ease; }
+  .screen.is-clearing .exit-layer { transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--spin,0deg));opacity:0; }
+  .screen.is-clearing .field-ground { opacity:0;transition:opacity 220ms ease; }
+  .shutter-pulse { position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;background:var(--paper); }
+  :global(html[data-theme="dark"]) .shutter-pulse { background:var(--ink); }
+  @media (prefers-color-scheme:dark) { :global(html:not([data-theme])) .shutter-pulse { background:var(--ink); } }
+  .screen.is-clearing .shutter-pulse { animation:exposure-pulse 220ms ease-out both; }
+  @keyframes exposure-pulse { 0% {opacity:0;} 24% {opacity:.32;} 100% {opacity:0;} }
+  .screen.is-clearing .invitation { pointer-events:none; }
+  .screen :global(video) { position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:var(--ink); }
+  figcaption { display: flex; justify-content: space-between; gap: .5rem; margin-top: var(--space-s); font: 500 .72rem/1.4 Inter, sans-serif; color: var(--graphite); }
+  .direct { display: inline-flex; align-items: center; min-height: 44px; font-size: .75rem; color: var(--graphite); }
+  .player-status:empty { display: none; }
+  .player-status { font-size: .75rem; }
+  .evidence { border-top: 1px solid var(--line); margin-top: var(--space-xl); padding-top: var(--space-l); }
+  .evidence-heading { display:flex; align-items:flex-start; gap:var(--space-xs); }
+  .evidence-heading h2 { flex:1; }
+  .evidence-mark { display:block; flex:0 0 auto; width:var(--echo-size); max-width:18%; margin-top:.35rem; }
+  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-s); border-block: 1px solid var(--line); padding-block: var(--space-m); margin: var(--space-m) 0; }
+  .metrics dt { font: 500 .75rem/1.4 Inter, sans-serif; color: var(--graphite); }
+  .metrics dd { font-size: clamp(1.6rem, 5vw, 2.5rem); line-height: 1.3; margin: .25rem 0 0; letter-spacing: -.05em; }
+  .build-receipt { display: grid; gap: .25rem; margin-block: var(--space-m); padding-block: var(--space-s); border-block: 1px solid var(--line); }
+  .work-index a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: var(--space-s); min-height: 76px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .work-index strong, .work-index small { display: block; }
+  .work-index small { color: var(--graphite); font: 400 .75rem/1.5 Inter, sans-serif; }
+  .work-index a > span:last-child { color: var(--accent); font-size: 1.15rem; }
+  .signoff { margin-top: var(--space-xl); }
+  @media (max-width: 480px) {
+    .screening { padding-top: var(--space-m); }
+    .evidence { margin-top: 4.5rem; padding-top: var(--space-m); }
   }
-  .reel-play:hover { background: var(--ink); color: var(--paper); }
-
-  /* A stamp is absolute, so its section is the positioning context. */
-  .stamped { position: relative; }
-
-  /* The marks live in the gutter between the 62rem column and the 78rem frame.
-     Below that there is no gutter, so they come inside and shrink rather than
-     being clipped by the frame's overflow. */
-  /* The gutter narrows before it disappears. Shrink each mark to its own
-     measured floor rather than to one blanket size: --stamp-min comes off the
-     manifest, so the 72px film cell never drops to 30px and stop reading. */
-  @media (max-width: 72rem) {
-    .stamped :global(.stamp--mark) {
-      transform: none !important;
-      width: var(--stamp-min) !important;
-      inset-inline: auto 0.25rem !important;
-    }
-  }
-
-  /* On a phone there is no gutter at all. Rather than shrinking a mark until
-     it is indistinct decoration behind the type, it leaves the margin and
-     becomes a section-break device in the flow, centred between blocks, at
-     full strength. Same move the site already makes with .flourish. */
-  @media (max-width: 34rem) {
-    .stamped :global(.stamp--mark) {
-      position: static;
-      inset: auto;
-      transform: none !important;
-      width: var(--stamp-min) !important;
-      margin: 0 auto var(--space-m);
-      opacity: 1;
-    }
-    .stamped :global(img.stamp--mark), .stamped :global(span.stamp--mark) { display: block; }
-    .stamped :global(.stamp--on-light) { display: var(--show-light); }
-    .stamped :global(.stamp--on-dark) { display: var(--show-dark); }
-  }
+  a:focus-visible, .screen :global(video:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .exit-layer,.field-ground { transition:none !important; } .art-drift,.gate-tracker,.shutter-pulse { animation:none !important; } }
 </style>
-
 <script>
-  // One handler, delegated. The <video> is created on click, so preload never
-  // fires for a reader who only scrolls past.
-  document.addEventListener('click', (event) => {
-    const btn = (event.target as HTMLElement)?.closest('[data-reel] .reel-play');
-    if (!btn) return;
-    const reel = btn.closest<HTMLElement>('[data-reel]');
-    const src = reel?.dataset.src;
-    if (!reel || !src) return;
-    // Only now, once the in-page player is certain to be built. Until this
-    // line the link is still a working link.
-    event.preventDefault();
-    const video = document.createElement('video');
-    video.src = src;
-    video.controls = true;
-    video.autoplay = true;
-    video.playsInline = true;
-    reel.replaceChildren(video);
-    video.focus();
+  // Only start tracking when the field is visible. It plays once and then rests.
+  const fields = document.querySelectorAll<HTMLElement>('[data-reel]');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-tracking'); observer.unobserve(entry.target); }
+      }), {threshold: .25});
+      fields.forEach(field => observer.observe(field));
+    } else fields.forEach(field => field.classList.add('is-tracking'));
+  }
+  document.querySelectorAll<HTMLAnchorElement>('[data-play]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const screen = link.closest<HTMLElement>('[data-reel]');
+      if (!screen || screen.classList.contains('is-clearing')) return;
+      const status = screen.closest('figure')?.querySelector<HTMLElement>('[data-status]');
+      const video = document.createElement('video');
+      video.controls = true; video.playsInline = true; video.muted = false; video.preload = 'none';
+      video.poster = screen.dataset.poster || '';
+      video.setAttribute('aria-label', 'Finn Astle showreel');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const finish = () => { if (!video.isConnected) return; link.remove(); screen.classList.remove('is-clearing','is-tracking'); video.focus({preventScroll:true}); };
+      const restore = () => {
+        if (timer !== undefined) clearTimeout(timer);
+        video.pause(); video.remove(); video.removeAttribute('src'); video.load();
+        if (!link.isConnected) screen.append(link);
+        screen.classList.remove('is-clearing');
+        if (status) status.textContent = 'Inline playback unavailable. Open the video directly below.';
+        link.focus({preventScroll:true});
+      };
+      video.addEventListener('error', restore, {once:true});
+      event.preventDefault();
+      try {
+        screen.prepend(video); video.src = link.href;
+        // The original user gesture calls play immediately; never await an animation.
+        const playback = video.play();
+        screen.classList.add('is-clearing');
+        if (status) status.textContent = '';
+        playback?.catch(() => { if (video.isConnected && status) status.textContent = 'Use the player controls or open the video directly.'; });
+        if (reduce) finish(); else timer = setTimeout(finish, 360);
+      } catch { restore(); window.location.assign(link.href); }
+    });
   });
 </script>
