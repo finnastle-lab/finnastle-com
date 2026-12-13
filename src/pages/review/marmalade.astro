@@ -44,6 +44,14 @@ const caseCards = cases.filter(c => /afterpay|7-eleven|coca-cola|telstra|agl/i.t
   return image ? [{ image, title:c.data.brand, detail:c.data.line ?? c.data.tag ?? 'Selected work', href:`/studio#${c.slug}` }] : [];
 }).slice(0,5);
 const reviewAsset = (file:string) => ['webp','png'].map(ext=>reviewImages[`../../assets/review/marmalade/${file}.${ext}`]?.default).find(Boolean);
+// Sideways: exact layer assets from Studio File 1598:579. Keep the current
+// references visible until the four original exports are present together.
+const sidewaysMain = reviewAsset('process-sideways');
+const sidewaysSketch = reviewAsset('process-sideways-sketch');
+const sidewaysSmile = reviewAsset('process-sideways-smile');
+const sidewaysVectors = import.meta.glob<string>('../../assets/review/marmalade/process-sideways-detail.svg', { eager:true, query:'?url', import:'default' });
+const sidewaysDetail = Object.values(sidewaysVectors)[0];
+const sidewaysReady = Boolean(sidewaysMain && sidewaysSketch && sidewaysSmile && sidewaysDetail);
 const experiments = [
   {file:'welly-mango-packaging', title:'Welly / Mango smoothie', detail:'Packaging imagery'},
   {file:'welly-website', title:'Welly / Website', detail:'Digital design'},
@@ -151,10 +159,23 @@ const work = [
       <div class="section-intro"><p class="meta">03 / Process</p><h2 id="ai-title">How I work.</h2></div>
       <div class="process">
         <div>
-          <p>I collect things I see and things I make, from lettering on packaging to birds drawn in pen. AI helps me tag and organise the cutouts.</p>
-          <p>I pulled two birds from the collection for this page. The falcon marks the index. The brushstroke flies out of frame when you press play.</p>
+          <p class="process-lead">I collect creativity.</p>
+          <p>Advertising, film, packaging, symbols, language and the little peculiarities of everyday culture.</p>
+          <p>I don't think ideas exist in a vacuum. I'm interested in how context changes meaning and how familiar things can be given new significance.</p>
+          <p>I've built a <a href="/tools/collage-cutouts">digital archive</a> of the things I find and the things I make. I use AI and develop my own tools to organise, explore and create with that material.</p>
+          <p>This page, and the <a href="#screening">film above</a>, are an extension of that process.</p>
         </div>
-        <figure class="birds">
+        {sidewaysReady && sidewaysMain && sidewaysSketch && sidewaysSmile && sidewaysDetail ? (
+          <figure class="sideways-example">
+            <div class="sideways-art" role="img" aria-label="Sideways: yellow collage with hand-drawn road signs, a no camping sign, a blue emblem, a smiley face and a black building illustration">
+              <img class="sideways-main" src={sidewaysMain.src} alt="" loading="lazy" decoding="async" />
+              <img class="sideways-detail" src={sidewaysDetail} alt="" loading="lazy" decoding="async" />
+              <div class="sideways-sketch"><img src={sidewaysSketch.src} alt="" loading="lazy" decoding="async" /></div>
+              <img class="sideways-smile" src={sidewaysSmile.src} alt="" loading="lazy" decoding="async" />
+            </div>
+            <figcaption><span>Sideways</span> / Independent artwork and visual studies.</figcaption>
+          </figure>
+        ) : <figure class="birds">
           <a href="/tools/collage-cutouts">
             <span class="drawings">
               {[...drawings].reverse().map(d => <img src={d.file} width={d.width} height={d.height} alt={d.alt} loading="lazy" />)}
@@ -173,16 +194,17 @@ const work = [
             </span>
             <span>In the viewfinder</span>
           </a>
-        </figure>
+        </figure>}
       </div>
-      <figure class="references">
+      <p class="process-sign"><strong>From an electric fence to an artwork.</strong> I photographed a sign, turned it into a vector and began experimenting with it in different artworks. One of those experiments appears in the <a href="#screening">film above</a>.</p>
+      {!sidewaysReady && <figure class="references">
         <div class="scraps">
           <Image src={dogDay} alt="A still from Dog Day Afternoon" loading="lazy" />
           <Image src={lettering} alt="Napoleon beside hand-lettered Neoliberalism" loading="lazy" />
         </div>
         <figcaption>From my collection / Dog Day Afternoon (1975), lettering and horse studies.</figcaption>
         <span class="horses" aria-hidden="true"><MarmaladeStamp mark="interruption-horse-procession" width={260} style="top:0;left:0" /></span>
-      </figure>
+      </figure>}
       <p class="build-receipt">For the reel, I used Claude and Python to turn a table of shots into an edit. I framed each shot and reviewed the cut at one frame per second.</p>
     </section>
     <section class="evidence" aria-labelledby="paid-title">
@@ -307,6 +329,22 @@ const work = [
   .studio-pair a:nth-child(2) { transform:translateY(16%); }
   .opening-flame { position:absolute; right:4%; bottom:74%; width:64px; height:46px; pointer-events:none; }
   .process { display:grid; grid-template-columns:1fr 1.14fr; align-items:center; gap:clamp(1.5rem,4vw,3rem); }
+  .process-lead { font-weight:600; }
+  .process-sign { max-width:68ch; margin:var(--space-m) 0 0; }
+  .process-sign strong { display:block; margin-bottom:.35rem; font-weight:600; }
+  /* Sideways artwork coordinates are relative to the original 3277 × 4096 frame.
+     Its white ground and painted colours belong to the artwork, not the site theme. */
+  .sideways-example { margin:0; min-width:0; width:100%; max-width:30rem; }
+  .sideways-art { position:relative; aspect-ratio:3277/4096; background:#fff; isolation:isolate; overflow:hidden; }
+  .sideways-art img { display:block; position:absolute; max-width:none; }
+  .sideways-main { left:15.3189%; top:8.7402%; width:83.1248%; height:37.4023%; object-fit:cover; }
+  .sideways-detail { left:74.1837%; top:84.2773%; width:12.8929%; height:4.8462%; }
+  .sideways-sketch { position:absolute; left:63.3439%; top:53.4902%; width:27.2389%; height:38.3926%; transform:rotate(-176.7deg); overflow:hidden; background:#ffef00; isolation:isolate; }
+  .sideways-sketch img { left:-378.89%; top:4.64%; width:472.2%; height:120.74%; mix-blend-mode:darken; }
+  .sideways-smile { left:17.7357%; top:55.2852%; width:22.1239%; height:17.7002%; transform:rotate(-15deg); object-fit:cover; }
+  .sideways-example figcaption { margin-top:.65rem; font:400 .8rem/1.5 var(--sans); }
+  .sideways-example figcaption span { display:inline-block; padding:.08rem .35rem; background:#ffef00; color:#111; font-weight:600; }
+  @media(max-width:900px) { .sideways-example { width:min(100%,25rem); margin-top:var(--space-s); } }
   .birds { margin:0; display:grid; grid-template-columns:1.15fr .85fr 1fr; gap:1rem; align-items:end; }
   .birds a { display:grid; justify-items:center; gap:.75rem; font:500 .8rem/1.4 var(--sans); text-align:center; }
   .birds a > span:first-child { display:block; position:relative; width:100%; height:clamp(7rem,12vw,9rem); }
