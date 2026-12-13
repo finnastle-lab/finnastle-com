@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ApplicationCredentials from '../../components/ApplicationCredentials.astro';
 import canvas from '../../assets/work/mays-end/00-key.png';
 import studio from '../../assets/work/paper-universe/00-key.jpg';
 import catalogue from '../../../public/icons/index.json';
@@ -38,6 +39,8 @@ const caseCards = cases.filter(c => /afterpay|7-eleven|coca-cola|telstra|agl/i.t
 }).slice(0,5);
 const reviewAsset = (file:string) => ['webp','png'].map(ext=>reviewImages[`../../assets/review/marmalade/${file}.${ext}`]?.default).find(Boolean);
 const experiments = [
+  {file:'welly-mango-packaging', title:'Welly / Mango smoothie', detail:'Packaging imagery'},
+  {file:'welly-website', title:'Welly / Website', detail:'Digital design'},
   {file:'sonora-underwraps', title:'Sonora / Under Wraps', detail:'GPT-generated moving image / independent concept'},
   {file:'pogo-product', title:'POGO / The POGO that goes on', detail:'Independent concept / product and packaging'},
   {file:'greenfield-hero', title:'Greenfield / Better Bacon', detail:'Independent concept / AI-generated packaging visualisation'},
@@ -172,6 +175,11 @@ const work = [
         <p>I ran LinkedIn campaigns from creative and targeting through testing and reporting to the CEO. With $5,000 a week in media spend, six ads averaged a 1.75% click-through rate.</p>
       </div>
     </section>
+    <ApplicationCredentials credentials={[
+      {issuer:'HubSpot Academy',title:'Marketing Hub Software',validUntil:'1 Sep 2027'},
+      {issuer:'HubSpot Academy',title:'Inbound',validUntil:'30 Aug 2028'},
+      {issuer:'HubSpot Academy',title:'Content Marketing',validUntil:'30 Aug 2028'},
+    ]} />
     <section class="evidence" aria-labelledby="work-title">
       <div class="evidence-heading">
         <div><p class="meta">05 / Index</p><h2 id="work-title">More work.</h2></div>
