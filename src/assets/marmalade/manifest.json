@@ -4,8 +4,8 @@
   "brief": "01_ART/art-edits/2026-12-13-marmalade-opening-screen-art-brief.md",
   "owns": "Original artwork, cutouts, hand marks. Not the viewfinder, not the print graphics, not the composition.",
   "sourceFile": "Figma Studio File, key qyEFUAVCyOfiHMK2spNi2D, page FA_cutouts (1082:2)",
-  "deviceCount": 13,
-  "fileCount": 24,
+  "deviceCount": 14,
+  "fileCount": 25,
   "grounds": {
     "light": "#faf9f6",
     "dark": "#121211",
@@ -19,6 +19,22 @@
     "The three instrument fragments come off one 1080x1080 sheet and cannot go larger without a rescan of the original drawing."
   ],
   "fragments": [
+    {
+      "id": "fa-imprint",
+      "title": "FA sunmark, closing impression",
+      "file": "marmalade-fa-imprint.svg",
+      "source": {
+        "figmaNodeId": "2541:1822",
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2541-1822",
+        "derivation": "Original transparent Figma SVG, no background frame."
+      },
+      "groundMethod": "currentColor",
+      "role": "signature",
+      "minSize": 32,
+      "maxSize": 80,
+      "format": "svg",
+      "nativePx": [580,405]
+    },
     {
       "id": "instrument-film-cell",
       "file": "marmalade-instrument-film-cell.png",

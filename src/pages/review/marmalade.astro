@@ -1,6 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ApplicationCredentials from '../../components/ApplicationCredentials.astro';
+// Career 60:113, then Studio File 2120:57, 2541:2917, 1033:137 and 2820:4792.
+import yin from '../../assets/review/marmalade/yin-yang.png';
+import tennis from '../../assets/review/marmalade/tennis.png';
+import wink from '../../assets/review/marmalade/wink.png';
+import dogDay from '../../assets/review/marmalade/dog-day-afternoon.webp';
+import lettering from '../../assets/review/marmalade/neoliberalism.webp';
 import canvas from '../../assets/work/mays-end/00-key.png';
 import studio from '../../assets/work/paper-universe/00-key.jpg';
 import catalogue from '../../../public/icons/index.json';
@@ -64,7 +70,7 @@ const work = [
   <article class="screening">
     <header class="letter">
       <p class="meta eyebrow">Finn Astle / 2026</p>
-      <h1>For {recipient}'s <span>eyes only.</span></h1>
+      <h1>For <span class="recipient">{recipient}</span>'s <span>eyes only.</span></h1>
     </header>
     <div class="opening">
       <figure class="screening-figure">
@@ -91,6 +97,7 @@ const work = [
           <span class="play-strip exit-layer" style="--dx:0%;--dy:500%"><span><i aria-hidden="true"></i>Play showreel</span><span class="duration">0:26</span></span>
           <div class="scale exit-layer" aria-hidden="true" style="--dx:0%;--dy:700%">{ticks.map(i => <i class:list={[i%5===0?'major':'minor']}></i>)}</div>
           <span class="proof exit-layer" aria-hidden="true" style="--dx:0%;--dy:400%">FA / VIEWFINDER / 01</span>
+          <span class="proof-mark exit-layer" aria-hidden="true" style="--dx:0%;--dy:400%"><MarmaladeStamp mark="signature-fa-sun" width={27} rotate={-5} style="right:0;bottom:0" /></span>
         </a>
         <div class="shutter-pulse" aria-hidden="true"></div>
       </div>
@@ -111,7 +118,13 @@ const work = [
     </div>
     <section class="evidence" aria-labelledby="experiments-title">
       <div class="section-intro">
-        <p class="meta">02 / Studio experiments</p>
+        <div class="studio-label">
+          <p class="meta">02 / Studio experiments</p>
+          <span aria-hidden="true" class="pair">
+            <Image src={tennis} width={96} alt="" loading="lazy" />
+            <span class="balance" style={`--drawing:url("${yin.src}")`}></span>
+          </span>
+        </div>
         <h2 id="experiments-title">Things I've been making.</h2>
         <p>Independent concepts, art direction and copywriting.</p><a class="case-link" href="https://uw.finnastle.com">Under Wraps campaign <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
       </div>
@@ -157,6 +170,14 @@ const work = [
           </a>
         </figure>
       </div>
+      <figure class="references">
+        <div class="scraps">
+          <Image src={dogDay} alt="A still from Dog Day Afternoon" loading="lazy" />
+          <Image src={lettering} alt="Napoleon beside hand-lettered Neoliberalism" loading="lazy" />
+        </div>
+        <figcaption>From my collection / Dog Day Afternoon (1975), lettering and horse studies.</figcaption>
+        <span class="horses" aria-hidden="true"><MarmaladeStamp mark="interruption-horse-procession" width={260} style="top:0;left:0" /></span>
+      </figure>
       <p class="build-receipt">For the reel, I used Claude and Python to turn a table of shots into an edit. I framed each shot and reviewed the cut at one frame per second.</p>
     </section>
     <section class="evidence" aria-labelledby="paid-title">
@@ -189,7 +210,11 @@ const work = [
         {work.map(item => <a href={item.href}><span><strong>{item.title}</strong><small>{item.detail}</small></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a>)}
       </nav>
     </section>
-    <p class="signoff">Finn Astle<br /><a href="mailto:finnastle@gmail.com">finnastle@gmail.com</a></p>
+    <div class="signoff">
+      <span class="imprint" aria-hidden="true"><MarmaladeStamp mark="fa-imprint" width={64} rotate={-6} style="top:0;left:0" /></span>
+      <p>Finn Astle<br /><a href="mailto:finnastle@gmail.com">finnastle@gmail.com</a></p>
+      <span class="wink" aria-hidden="true"><Image src={wink} width={128} alt="" loading="lazy" /></span>
+    </div>
   </article>
 </BaseLayout>
 <style>
@@ -338,7 +363,33 @@ const work = [
   .rail-head { margin-top:var(--space-m); }
   .rail-head .meta { color:var(--ink); }
   .opening-aside a { text-underline-offset:.18em; }
-  .signoff { margin-top: var(--space-xl); }
+  .recipient { color:#e5451a; }
+  .proof-mark { position:absolute; right:6%; bottom:2.6%; }
+  .studio-label { display:flex; align-items:center; justify-content:space-between; position:relative; }
+  .pair { position:absolute; right:0; bottom:0; display:flex; align-items:center; gap:.25rem; transform:rotate(-8deg); }
+  .pair img { width:clamp(1.55rem,3.5vw,2.8rem); height:auto; }
+  .balance { display:block; width:clamp(2.1rem,5.2vw,4rem); aspect-ratio:453/358; background:var(--ink); mask:var(--drawing) center / contain no-repeat; }
+  .references { margin:var(--space-m) 0 0; display:grid; grid-template-columns:1.35fr 1fr; align-items:center; gap:1rem; }
+  .scraps { display:flex; align-items:center; }
+  .scraps img { width:38%; height:auto; transform:rotate(-4deg); }
+  .scraps img + img { width:56%; margin-left:-4%; transform:rotate(4deg); }
+  .references figcaption { grid-row:2; grid-column:1/-1; margin:0; font-size:.76rem; }
+  .horses { width:min(100%,260px); position:relative; display:block; justify-self:center; aspect-ratio:2.5; }
+  .horses :global(.stamp--mark) { width:100% !important; }
+  .signoff { margin-top:var(--space-xl); display:flex; align-items:center; gap:var(--space-s); }
+  .signoff p { margin:0; }
+  .imprint { position:relative; width:64px; height:45px; }
+  .wink { width:3rem; height:2.65rem; overflow:hidden; margin-left:auto; transform:rotate(8deg); }
+  .wink img { display:block; width:100%; height:auto; }
+  @media(max-width:600px) {
+    .references { grid-template-columns:1fr; gap:.65rem; }
+    .references figcaption { grid-row:3; }
+    .horses { width:220px; justify-self:end; }
+    .signoff { gap:.85rem; font-size:.875rem; }
+    .wink { width:2.15rem; height:1.9rem; }
+    .imprint { width:46px; height:33px; }
+    .imprint :global(.stamp--mark) { width:100% !important; }
+  }
   @media (max-width: 480px) {
     .screening { padding-top:1rem; }
     .evidence { margin-top: 4.5rem; padding-top: var(--space-m); }
