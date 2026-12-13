@@ -33,8 +33,6 @@ const experiments = [
   {file:'sonora-underwraps', title:'Sonora / Under Wraps', detail:'AI-assisted film development'},
   {file:'pogo-product', title:'POGO', detail:'Independent concept / product and packaging'},
   {file:'greenfield', title:'Greenfield Natural Meat Co.', detail:'Independent concept / campaign development'},
-  {file:'pogo-scroll', title:'POGO / The extra-long ad', detail:'Independent concept / social format'},
-  {file:'pogo-creators', title:'POGO / The Great Canadian POGO', detail:'Independent concept / creator activation'},
 ].flatMap(x => { const image = reviewAsset(x.file); return image ? [{...x,image}] : []; });
 const sonoraVideos = import.meta.glob<string>('../../assets/review/marmalade/sonora-underwraps.mp4', { eager: true, query:'?url', import:'default' });
 const sonoraVideo = Object.values(sonoraVideos)[0];
@@ -114,9 +112,9 @@ const work = [
     <section class="evidence" aria-labelledby="ai-title">
       <div class="section-intro"><p class="meta">03 / Process</p><h2 id="ai-title">Made with Claude.</h2></div>
       <div class="editorial-grid"><div>
-        <p>I built this reel with Claude and Python. The edit lives in a data table rather than a conventional editing timeline.</p>
+        <p>I built this reel with Claude and Python. The edit lives in a data table.</p>
         <p>I set the framing shot by shot, previewed every crop as a still and reviewed the rendered cut at one frame per second.</p>
-      </div><div class="receipt build-receipt" aria-label="Reel build commands"><code>python3 timeline.py</code><code>python3 audio.py</code></div></div>
+      </div><div class="receipt build-receipt" aria-label="Reel build commands"><code>python3 timeline.py</code></div></div>
     </section>
     <section class="evidence" aria-labelledby="paid-title">
       <div class="section-intro"><p class="meta">04 / In practice</p><h2 id="paid-title">Making things at Tekspace.</h2></div>
@@ -141,7 +139,6 @@ const work = [
   .screening { max-width: 70rem; margin-inline: auto; padding: var(--space-l) clamp(1rem, 4vw, 3.5rem) var(--space-xl); color: var(--ink); }
   .letter { margin-bottom: clamp(2.5rem, 6vw, 5rem); }
   .letter h1 { margin-bottom: 0; }
-  .screening-note { max-width:32rem; margin:var(--space-s) auto 0; }
   .letter > p:last-child { max-width: 32rem; }
   .eyebrow { color: var(--graphite); margin: 0 0 var(--space-s); }
   h1, h2 { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; line-height: .88; margin: 0 0 var(--space-m); }
@@ -163,10 +160,6 @@ const work = [
   .corner.tr { top:1.4%;right:2.5%;border-top-width:1px;border-right-width:1px;--dx:400%;--dy:-400%; }
   .corner.bl { bottom:1.4%;left:2.5%;border-bottom-width:1px;border-left-width:1px;--dx:-400%;--dy:400%; }
   .corner.br { bottom:1.4%;right:2.5%;border-bottom-width:1px;border-right-width:1px;--dx:400%;--dy:400%; }
-  .tone { position:absolute; top:16.8%;left:4%;width:2.7%;display:grid;gap:1px; }
-  .tone i { background:var(--ink);aspect-ratio:1.15; }
-  .audio { position:absolute;right:3%;top:38%;width:6%;height:16%;display:flex;align-items:end;gap:3px; }
-  .audio > div { display:grid;gap:3px;flex:1; } .audio i { height:1px;background:var(--graphite); } .audio small { position:absolute;top:105%;right:0;font:8px Cousine,monospace;white-space:nowrap; }
   .focus-gate { position:absolute;top:26.5%;left:33%;width:34%;height:12%;pointer-events:none; }
   .gate-tracker { display:block;position:absolute;inset:0; }
   .gate-tracker b { position:absolute;left:50%;top:50%;width:9px;height:9px;transform:translate(-50%,-50%);background:linear-gradient(var(--ink),var(--ink)) center/1px 9px no-repeat,linear-gradient(var(--ink),var(--ink)) center/9px 1px no-repeat;opacity:.65; }
