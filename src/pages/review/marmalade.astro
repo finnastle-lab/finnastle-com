@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import research from '../../assets/review/marmalade/tekspace-01.webp';
+import research from '../../assets/review/marmalade/tekspace-research-hero.png';
+import volumes from '../../assets/review/marmalade/tekspace-research-volumes.png';
 import landscape from '../../assets/review/marmalade/tekspace-02.webp';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
@@ -41,6 +42,7 @@ const sonoraVideos = import.meta.glob<string>('../../assets/review/marmalade/son
 const sonoraVideo = Object.values(sonoraVideos)[0];
 const tekspaceShots = [
   {image:research, title:'Research site and vendor wall', href:'https://tekspace.com.au/research'},
+  {image:volumes, title:'Research library and volumes', href:'https://tekspace.com.au/research'},
   {image:landscape, title:'Browser security landscape', href:'https://tekspace.com.au/research/browser-security#section-product'},
 ];
 const work = [
@@ -128,7 +130,7 @@ const work = [
       <div class="tekspace-shots">
         {tekspaceShots.map(({image,title,href}) => (
           <a href={href}>
-            <Image src={image} width={1000} format="webp" alt="" loading="lazy" />
+            <Image src={image} width={Math.min(1600,image.width)} format="webp" alt={title} loading="lazy" />
             <span>{title} <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></span>
           </a>
         ))}
@@ -247,7 +249,8 @@ const work = [
   .work-rail:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
   .screen:has(:focus-visible) { outline:2px solid var(--ink); outline-offset:4px; }
   .work-rail a:focus-visible { outline-offset:-4px; outline-color:var(--paper); box-shadow:inset 0 0 0 6px var(--ink); }
-  .tekspace-shots img { display:block; width:100%; height:auto; aspect-ratio:1.6; object-fit:cover; border:1px solid var(--line); }
+  .tekspace-shots img { display:block; width:100%; height:auto; border:1px solid var(--line); }
+  .tekspace-shots a:first-child { grid-column:1 / -1; }
   .case-link { display:inline-flex; min-height:44px; align-items:center; }
 
   @media(max-width:700px) { .opening,.editorial-grid,.tekspace-shots { grid-template-columns:minmax(0,1fr); gap:var(--space-m); } .screening-figure { width:min(100%,clamp(14rem,calc(56.25svh - 8.75rem),23rem)); margin:auto; } .rail-item { flex-basis:clamp(12rem,calc(12rem * var(--media-ratio,1.33)),84%); } }
