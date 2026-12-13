@@ -1,10 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import canvas from '../../assets/work/mays-end/00-key.png';
+import studio from '../../assets/work/paper-universe/00-key.jpg';
+import catalogue from '../../../public/icons/index.json';
 import research from '../../assets/review/marmalade/tekspace-research-hero.png';
 import volumes from '../../assets/review/marmalade/tekspace-research-volumes.png';
 import landscape from '../../assets/review/marmalade/tekspace-02.webp';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
+// Pull the drawings from the same records as the public cutout browser.
+const drawings = catalogue.families.find(f => f.id === 'falcon-sketch-1')!.variants;
 const recipient = 'Marmalade';
 import MarmaladeStamp from '../../components/MarmaladeStamp.astro';
 import manifest from '../../assets/marmalade/manifest.json';
@@ -60,7 +65,7 @@ const work = [
     </header>
     <div class="opening">
       <figure class="screening-figure">
-      <div class="screen" data-reel data-poster={poster}>
+      <div class="screen" id="screening" tabindex="-1" data-reel data-poster={poster}>
         <a class="invitation" href={reel} data-play aria-label="Play Finn Astle's showreel (26 seconds, silent)">
           <div class="field-ground" aria-hidden="true"></div>
           <div class="grid-plane exit-layer" aria-hidden="true" style="--dx:0%;--dy:-115%"></div>
@@ -94,7 +99,11 @@ const work = [
       <p class="meta">01 / Screening</p>
       <h2>Film. Words. Paint.</h2>
       <p>A short reel and <a href="#experiments-title">a few things I've been making</a>.</p>
-      <span class="opening-flame" aria-hidden="true"><MarmaladeStamp mark="accent-flame" width={64} style="top:0;left:0" /></span>
+      <div class="studio-pair">
+        <a href="/work/mays-end"><Image src={canvas} width={820} format="webp" alt="May’s End, a painted harbour scene in the studio" /></a>
+        <a href="/work/paper-universe"><Image src={studio} width={400} format="webp" alt="Paper Universe, small works on the studio shelves" /></a>
+        <span class="opening-flame" aria-hidden="true"><MarmaladeStamp mark="accent-flame" width={64} style="top:0;left:0" /></span>
+      </div>
     </div>
     </div>
     <section class="evidence" aria-labelledby="experiments-title">
@@ -119,10 +128,33 @@ const work = [
     </section>
     <section class="evidence" aria-labelledby="ai-title">
       <div class="section-intro"><p class="meta">03 / Process</p><h2 id="ai-title">How I work.</h2></div>
-      <div class="editorial-grid"><div>
-        <p>I worked with Claude to build the reel in Python. A data table holds the edit timeline.</p>
-        <p>I set the framing shot by shot, previewed every crop as a still and reviewed the rendered cut at one frame per second.</p>
-      </div><div class="build-receipt" aria-label="Reel build command"><code>python3 timeline.py</code></div></div>
+      <div class="process">
+        <div>
+          <p>I collect things I see and things I make, from lettering on packaging to birds drawn in pen. AI helps me tag and organise the cutouts.</p>
+          <p>I pulled two birds from the collection for this page. The falcon marks the index. The brushstroke flies out of frame when you press play.</p>
+        </div>
+        <figure class="birds">
+          <a href="/tools/collage-cutouts">
+            <span class="drawings">
+              {[...drawings].reverse().map(d => <img src={d.file} width={d.width} height={d.height} alt={d.alt} loading="lazy" />)}
+            </span>
+            <span>Collage cutouts</span>
+          </a>
+          <a href="#work-title">
+            <span class="flight">
+              <MarmaladeStamp mark="dispersal-falcon-flight" width={74} index={2} style="top:12%;left:22%" />
+            </span>
+            <span>In the index</span>
+          </a>
+          <a href="#screening">
+            <span class="flight">
+              <MarmaladeStamp mark="interruption-bird-stroke" width={160} style="top:26%;left:0" />
+            </span>
+            <span>In the viewfinder</span>
+          </a>
+        </figure>
+      </div>
+      <p class="build-receipt">For the reel, I used Claude and Python to turn a table of shots into an edit. I framed each shot and reviewed the cut at one frame per second.</p>
     </section>
     <section class="evidence" aria-labelledby="paid-title">
       <div class="section-intro"><p class="meta">04 / In practice</p><h2 id="paid-title">Making things at Tekspace.</h2></div>
@@ -226,7 +258,34 @@ const work = [
   .opening-aside h2 { text-wrap:balance; }
   .opening-aside p:last-of-type { max-width:34ch; }
   .rail-controls button:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
-  .opening-flame { display:block; position:relative; width:64px; height:46px; margin-top:var(--space-m); }
+  .opening-aside { position:relative; min-width:0; }
+  .studio-pair { position:relative; display:grid; grid-template-columns: 2.2fr 1fr; align-items:end; gap:clamp(.4rem,1vw,.85rem); margin-top:var(--space-m); }
+  .studio-pair a { display:block; overflow:hidden; }
+  .studio-pair img { display:block; width:100%; height:auto; }
+  /* Keep the studio floor, trim the white backing below the photograph. */
+  .studio-pair a:first-child img { margin:-9% -2.5% -53%; width:105%; max-width:none; }
+  .studio-pair a:nth-child(2) { transform:translateY(16%); }
+  .opening-flame { position:absolute; right:4%; bottom:74%; width:64px; height:46px; pointer-events:none; }
+  .process { display:grid; grid-template-columns:1fr 1.14fr; align-items:center; gap:clamp(1.5rem,4vw,3rem); }
+  .birds { margin:0; display:grid; grid-template-columns:1.15fr .85fr 1fr; gap:1rem; align-items:end; }
+  .birds a { display:grid; justify-items:center; gap:.75rem; font:500 .8rem/1.4 var(--sans); text-align:center; }
+  .birds a > span:first-child { display:block; position:relative; width:100%; height:clamp(7rem,12vw,9rem); }
+  .drawings img { position:absolute; height:auto; width:77%; inset:0 auto auto 0; transform:rotate(-7deg); }
+  .drawings img + img { inset:auto 0 0 auto; transform:rotate(7deg); }
+  .birds a:hover > span:last-child { text-decoration:underline 2px; }
+  .flight :global(.stamp--mark) { max-width:100%; }
+  .birds a:nth-child(2) .flight :global(.stamp--mark) { max-width:70%; }
+  @media (max-width:900px) {
+    .process { grid-template-columns:1fr; gap:.5rem; }
+    .process > div { max-width:58ch; }
+    .birds { width:min(100%,30rem); }
+    .birds a > span:first-child { height:clamp(5rem,27vw,9rem); }
+    .birds a { font-size:clamp(.665rem,3vw,.8rem); }
+    .birds { gap:.45rem; }
+  }
+  @media (max-width:700px) {
+    .opening-aside { padding-bottom:1rem; }
+  }
   .section-intro { max-width:40rem; margin-bottom:var(--space-m); }
   .section-intro .meta,.opening-aside .meta { margin-bottom:var(--space-xs); }
   .editorial-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(1.5rem,5vw,5rem); align-items:start; }
@@ -259,7 +318,7 @@ const work = [
   .evidence-heading h2 { flex:1; }
   .evidence-mark { display:block; position:relative; flex:0 0 var(--echo-size); width:var(--echo-size); min-height:var(--echo-size); margin-top:.35rem; }
   .evidence-heading { min-height: 4.5rem; }
-  .build-receipt { display: grid; gap: .25rem; margin:0; padding-block: var(--space-s); border-block: 1px solid var(--line); }
+  .build-receipt { margin:var(--space-m) 0 0; padding-top:var(--space-s); border-top:1px solid var(--line); color:var(--graphite); font:400 .875rem/1.55 var(--sans); max-width:74ch; }
   .work-index a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: var(--space-s); min-height: 76px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
   .work-index strong, .work-index small { display: block; }
   .work-index small { color: var(--graphite); font: 400 .75rem/1.5 Inter, sans-serif; }
