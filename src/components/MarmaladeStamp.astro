@@ -41,10 +41,12 @@ if (width < fragment.minSize || width > fragment.maxSize) {
   );
 }
 
-// Lazy, not eager. An eager glob imports all 24 assets as ImageMetadata, and
-// Astro then emits the original of every one it has seen, so an unused mark
-// still ships. Resolving only the file this call needs keeps the other 19 out
-// of the build.
+// Lazy, not eager, which keeps the module graph to the one file a call needs.
+// It does NOT stop the other assets shipping: Astro emits every file the glob
+// pattern matches whether or not a page references it, so all 24 land in
+// dist/_astro. That costs the visitor nothing, since only the marks actually
+// in the HTML are ever fetched, and the preview field will use most of the set
+// anyway. Do not "fix" this by switching back to eager.
 const rasters = import.meta.glob<{ default: ImageMetadata }>('../assets/marmalade/*.png');
 const vectors = import.meta.glob<string>(
   '../assets/marmalade/*.svg', { query: '?raw', import: 'default' },
@@ -72,8 +74,12 @@ const isVector = chosen.endsWith('.svg');
 const light = isVector ? null : await render(chosen);
 const dark = fragment.fileDark ? await render(fragment.fileDark) : null;
 
+// --stamp-min carries the manifest's measured floor onto the element, so a
+// narrow breakpoint can shrink a mark to its own limit instead of applying one
+// blanket size that takes the 72px film cell below the point it stops reading.
 const transform = rotate ? `rotate(${rotate}deg)` : undefined;
-const box = [style, `width:${width}px`, transform && `transform:${transform}`,
+const box = [style, `width:${width}px`, `--stamp-min:${fragment.minSize}px`,
+  transform && `transform:${transform}`,
   opacity !== undefined && `opacity:${opacity}`].filter(Boolean).join('; ');
 ---
 {isVector ? (

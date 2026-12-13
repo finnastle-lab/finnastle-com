@@ -45,9 +45,14 @@ const proof = [
 
   {/* Poster first, video built on click: the 7.5 MB file never downloads for a
       reader who only scrolls. Same shape as src/pages/film/[slug].astro. */}
+  {/* The control is a link to the file, not a button. With no JS a button does
+      nothing at all and the reel is unreachable; a link plays it in the
+      browser's own player. The handler below intercepts the click and upgrades
+      it to an in-page video, so the gesture that opens the reel is also the
+      gesture that unlocks its sound. */}
   <div class="reel" data-reel data-src={REEL}>
     <img src={POSTER} alt="" width="1080" height="1920" />
-    <button type="button">Play the reel</button>
+    <a class="reel-play" href={REEL}>Play the reel</a>
   </div>
   <p class="meta">1:00 · vertical · sound on</p>
 
@@ -110,7 +115,7 @@ const proof = [
   }
   .reel img,
   .reel video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .reel button {
+  .reel-play {
     position: absolute;
     padding: 0.7rem 1.4rem;
     border: 1px solid var(--ink);
@@ -121,9 +126,10 @@ const proof = [
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    text-decoration: none;
     cursor: pointer;
   }
-  .reel button:hover { background: var(--ink); color: var(--paper); }
+  .reel-play:hover { background: var(--ink); color: var(--paper); }
 
   /* A stamp is absolute, so its section is the positioning context. */
   .stamped { position: relative; }
@@ -131,24 +137,31 @@ const proof = [
   /* The marks live in the gutter between the 62rem column and the 78rem frame.
      Below that there is no gutter, so they come inside and shrink rather than
      being clipped by the frame's overflow. */
+  /* The gutter narrows before it disappears. Shrink each mark to its own
+     measured floor rather than to one blanket size: --stamp-min comes off the
+     manifest, so the 72px film cell never drops to 30px and stop reading. */
   @media (max-width: 72rem) {
     .stamped :global(.stamp--mark) {
       transform: none !important;
-      opacity: 0.5;
-      width: 38px !important;
+      width: var(--stamp-min) !important;
       inset-inline: auto 0.25rem !important;
     }
   }
-  /* On a phone there is no gutter at all, so the mark comes inside the column
-     and sits behind the type. .stamp is already pointer-events:none at z-index
-     0 and the text paints over it. Hiding it here would mean the one device
-     Finn asked for is invisible on the one device the reader is using. */
+
+  /* On a phone there is no gutter at all. Rather than shrinking a mark until
+     it is indistinct decoration behind the type, it leaves the margin and
+     becomes a section-break device in the flow, centred between blocks, at
+     full strength. Same move the site already makes with .flourish. */
   @media (max-width: 34rem) {
     .stamped :global(.stamp--mark) {
-      width: 30px !important;
-      inset-inline: auto 0.5rem !important;
-      opacity: 0.3;
+      position: static;
+      inset: auto;
+      transform: none !important;
+      width: var(--stamp-min) !important;
+      margin: 0 auto var(--space-m);
+      opacity: 1;
     }
+    .stamped :global(img.stamp--mark), .stamped :global(span.stamp--mark) { display: block; }
     .stamped :global(.stamp--on-light) { display: var(--show-light); }
     .stamped :global(.stamp--on-dark) { display: var(--show-dark); }
   }
@@ -158,11 +171,14 @@ const proof = [
   // One handler, delegated. The <video> is created on click, so preload never
   // fires for a reader who only scrolls past.
   document.addEventListener('click', (event) => {
-    const btn = (event.target as HTMLElement)?.closest('[data-reel] button');
+    const btn = (event.target as HTMLElement)?.closest('[data-reel] .reel-play');
     if (!btn) return;
     const reel = btn.closest<HTMLElement>('[data-reel]');
     const src = reel?.dataset.src;
     if (!reel || !src) return;
+    // Only now, once the in-page player is certain to be built. Until this
+    // line the link is still a working link.
+    event.preventDefault();
     const video = document.createElement('video');
     video.src = src;
     video.controls = true;
