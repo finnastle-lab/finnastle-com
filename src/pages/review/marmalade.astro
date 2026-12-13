@@ -126,19 +126,19 @@ const work = [
           </span>
         </div>
         <h2 id="experiments-title">Things I've been making.</h2>
-        <p>Independent concepts, art direction and copywriting.</p><a class="case-link" href="https://uw.finnastle.com">Under Wraps campaign <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+        <p>Independent concepts, art direction and copywriting.</p>
       </div>
       {(experiments.length > 0 || sonoraVideo) && <div class="rail-shell">
-        <div class="rail-head"><span class="meta">Browse experiments</span><span class="rail-controls"><button type="button" data-rail-step="-1" aria-label="Previous experiment">←</button><button type="button" data-rail-step="1" aria-label="Next experiment">→</button></span></div>
-        <div class="work-rail" tabindex="0" aria-label="Creative experiments">
-          {sonoraVideo && <figure class="rail-item motion-item" style="--media-ratio:1.78"><video src={sonoraVideo} controls playsinline muted loop preload="none" poster={reviewAsset('sonora-underwraps')?.src} aria-label="Sonora Under Wraps, alley camera sighting"></video><figcaption><strong>Sonora / Under Wraps</strong><span>GPT-generated motion / independent concept</span></figcaption></figure>}
-          {experiments.filter(x=>!sonoraVideo || x.file!=='sonora-underwraps').map(item=><figure class="rail-item" style={`--media-ratio:${item.image.width / item.image.height}`}><a href={item.image.src} target="_blank" rel="noopener" aria-label={`Open ${item.title} artwork`}><Image src={item.image} width={Math.min(1200,item.image.width)} format="webp" alt={item.title} loading="lazy" /></a><figcaption><strong>{item.title}</strong><span>{item.detail}</span></figcaption></figure>)}
+        <div class="rail-head"><h3>Independent work</h3><span class="rail-controls"><span class="position" aria-live="polite" aria-atomic="true"></span><button type="button" data-rail-step="-1" aria-label="Previous experiment">←</button><button type="button" data-rail-step="1" aria-label="Next experiment">→</button></span></div>
+        <div class="work-rail" role="group" tabindex="0" aria-label="Creative experiments">
+          {sonoraVideo && <figure class="rail-item motion-item" style="--media-ratio:1.78"><video src={sonoraVideo} controls playsinline muted loop preload="none" poster={reviewAsset('sonora-underwraps')?.src} aria-label="Sonora Under Wraps, alley camera sighting"></video><figcaption><a href="https://uw.finnastle.com">Sonora / Under Wraps <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a><span>GPT-generated motion / independent concept</span></figcaption></figure>}
+          {experiments.filter(x=>!sonoraVideo || x.file!=='sonora-underwraps').map(item=><figure class="rail-item" style={`--media-ratio:${item.image.width / item.image.height}`}><Image src={item.image} width={Math.min(1200,item.image.width)} format="webp" alt={item.title} loading="lazy" /><figcaption><a href={item.image.src} target="_blank" rel="noopener" aria-label={`Open ${item.title} artwork`}>{item.title} <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a><span>{item.detail}</span></figcaption></figure>)}
         </div>
       </div>}
       {caseCards.length > 0 && <div class="rail-shell">
-        <div class="rail-head"><span class="meta">Commissioned work</span><span class="rail-controls"><button type="button" data-rail-step="-1" aria-label="Previous work">←</button><button type="button" data-rail-step="1" aria-label="Next work">→</button></span></div>
-        <div class="work-rail" tabindex="0" aria-label="Commissioned work">
-          {caseCards.map(item=><figure class="rail-item" style={`--media-ratio:${item.image.width / item.image.height}`}><a href={item.href}><Image src={item.image} width={Math.min(960,item.image.width)} format="webp" alt={item.title} loading="lazy" /></a><figcaption><strong>{item.title}</strong><span>{item.detail}</span></figcaption></figure>)}
+        <div class="rail-head"><h3>Commissioned work</h3><span class="rail-controls"><span class="position" aria-live="polite" aria-atomic="true"></span><button type="button" data-rail-step="-1" aria-label="Previous work">←</button><button type="button" data-rail-step="1" aria-label="Next work">→</button></span></div>
+        <div class="work-rail" role="group" tabindex="0" aria-label="Commissioned work">
+          {caseCards.map(item=><figure class="rail-item" style={`--media-ratio:${item.image.width / item.image.height}`}><Image src={item.image} width={Math.min(960,item.image.width)} format="webp" alt={item.title} loading="lazy" /><figcaption><a href={item.href}>{item.title} <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a><span>{item.detail}</span></figcaption></figure>)}
         </div>
       </div>}
     </section>
@@ -197,6 +197,8 @@ const work = [
       </div>
     </section>
     <ApplicationCredentials credentials={[
+      {issuer:'Google / Coursera',title:'Google AI Professional Certificate',href:'https://coursera.org/verify/professional-cert/G820ON21BRMV'},
+      {issuer:'Google / Skillshop',title:'Google Ads',status:'Renewal due'},
       {issuer:'HubSpot Academy',title:'Marketing Hub Software',validUntil:'1 Sep 2027'},
       {issuer:'HubSpot Academy',title:'Inbound',validUntil:'30 Aug 2028'},
       {issuer:'HubSpot Academy',title:'Content Marketing',validUntil:'30 Aug 2028'},
@@ -322,30 +324,51 @@ const work = [
   .section-intro { max-width:40rem; margin-bottom:var(--space-m); }
   .section-intro .meta,.opening-aside .meta { margin-bottom:var(--space-xs); }
   .editorial-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(1.5rem,5vw,5rem); align-items:start; }
-  .rail-shell { margin-block:var(--space-m); min-width:0; }
-  .rail-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:var(--space-xs); }
-  .rail-controls { display:none; gap:.5rem; }
+  .rail-shell { margin-top:var(--space-m); min-width:0; }
+  .rail-shell + .rail-shell { margin-top:clamp(4rem,7vw,6rem); padding-top:clamp(2rem,4vw,3rem); border-top:1px solid var(--line-strong); }
+  .rail-head { display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:1rem; }
+  .rail-head h3 { margin:0; color:var(--ink); font:500 clamp(.95rem,1.6vw,1.15rem)/1.25 var(--sans); letter-spacing:-.02em; text-transform:none; }
+  .rail-controls { display:none; align-items:center; }
   .rail-shell.is-enhanced .rail-controls { display:flex; }
-  .rail-controls button { font-size:1.2rem; min-width:44px; min-height:44px; background:transparent; color:var(--ink); border:1px solid var(--line-strong); font-family:var(--sans); cursor:pointer; }
-  .work-rail { display:flex; gap:clamp(1rem,2vw,2rem); overflow-x:auto; scroll-snap-type:x proximity; padding:0 0 1rem; overscroll-behavior-inline:contain; scrollbar-color:var(--graphite) var(--paper); }
-  .rail-item { margin:0; flex:0 0 clamp(14rem,calc(clamp(12rem,25vw,19rem) * var(--media-ratio,1.33)),38rem); min-width:0; max-width:92%; scroll-snap-align:start; }
-  .rail-item a { display:block; }
-  .rail-item img,.rail-item video { width:100%; height:clamp(12rem,25vw,19rem); display:block; object-fit:contain; background:var(--paper); border:1px solid var(--line); }
-  .rail-item figcaption { display:grid; gap:.35rem; text-align:left; }
-  .rail-item figcaption strong { color:var(--ink); font-weight:500; }
+  .position { font:.75rem var(--mono); color:var(--graphite); margin-right:.5rem; white-space:nowrap; }
+  .rail-controls button { font:1.4rem var(--sans); width:44px; height:44px; background:transparent; color:var(--ink); border:0; cursor:pointer; }
+  .work-rail {
+    --frame:clamp(12rem,28vw,23rem);
+    --gap:clamp(1.5rem,3.5vw,3.5rem);
+    position:relative; display:flex; gap:var(--gap); overflow-x:auto;
+    scroll-snap-type:x mandatory; overscroll-behavior-inline:contain; scrollbar-width:none;
+  }
+  .work-rail::-webkit-scrollbar { display:none; }
+  .rail-item { margin:0; flex:0 0 min(89%,calc(var(--frame) * var(--media-ratio))); min-width:0; scroll-snap-align:start; }
+  /* Leave room for the last work to settle at the same left edge. */
+  .rail-item:last-child { margin-right:max(11%,calc(100% - var(--frame) * var(--media-ratio))); }
+  .rail-item img,.rail-item video { width:100%; height:var(--frame); display:block; object-fit:contain; object-position:left center; }
+  .rail-item figcaption { display:grid; gap:.35rem; text-align:left; padding-bottom:.4rem; }
+  .rail-item figcaption a { width:fit-content; color:var(--ink); font-weight:500; min-height:1.4rem; }
+  .is-enhanced .rail-item img { cursor:pointer; }
+  .is-enhanced .rail-item:not(.current) figcaption { visibility:hidden; }
+  .is-enhanced .rail-item:not(.current) img { opacity:.5; }
+  @media (prefers-reduced-motion:no-preference) { .rail-item img { transition:opacity .2s; } }
+  @media (max-width:500px) {
+    .work-rail { --frame:min(54vw,15rem); --gap:1.25rem; }
+    .rail-item { flex-basis:87%; }
+    .rail-item:last-child { margin-right:13%; }
+    .rail-item img { object-position:left center; }
+    .position { margin:0; font-size:.7rem; }
+  }
   .research-intro { max-width:68ch; }
   .tekspace-shots { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-s); margin:var(--space-m) 0; }
   .tekspace-shots a { font:500 .9rem/1.5 var(--sans); }
   .tekspace-shots span { display:block; padding-block:.7rem; }
-  .rail-controls button:disabled { opacity:.35; cursor:default; }
+
   .work-rail:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
   .screen:has(:focus-visible) { outline:2px solid var(--ink); outline-offset:4px; }
-  .work-rail a:focus-visible { outline-offset:-4px; outline-color:var(--paper); box-shadow:inset 0 0 0 6px var(--ink); }
+  .work-rail a:focus-visible { outline-offset:0; }
   .tekspace-shots img { display:block; width:100%; height:auto; border:1px solid var(--line); }
   .tekspace-shots a:first-child { grid-column:1 / -1; }
-  .case-link { display:inline-flex; min-height:44px; align-items:center; }
 
-  @media(max-width:700px) { .opening,.editorial-grid,.tekspace-shots { grid-template-columns:minmax(0,1fr); gap:var(--space-m); } .screening-figure { width:min(100%,clamp(14rem,calc(56.25svh - 8.75rem),23rem)); margin:auto; } .rail-item { flex-basis:clamp(12rem,calc(12rem * var(--media-ratio,1.33)),84%); } }
+
+  @media(max-width:700px) { .opening,.editorial-grid,.tekspace-shots { grid-template-columns:minmax(0,1fr); gap:var(--space-m); } .screening-figure { width:min(100%,clamp(14rem,calc(56.25svh - 8.75rem),23rem)); margin:auto; } }
   @media(prefers-reduced-motion:reduce){ .work-rail { scroll-behavior:auto; } }
   .evidence-heading { display:flex; align-items:flex-start; gap:var(--space-xs); }
   .evidence-heading h2 { flex:1; }
@@ -357,11 +380,7 @@ const work = [
   .work-index small { color: var(--graphite); font: 400 .75rem/1.5 Inter, sans-serif; }
   .screening a svg { flex:none; margin-left:.4em; vertical-align:middle; width:.9em; height:.9em; }
   .screening [id] { scroll-margin-top:5rem; }
-  .rail-item figcaption strong { text-decoration:none; }
-  .rail-item a:hover + figcaption strong { text-decoration:underline; }
-  .rail-controls button:enabled:hover { color:var(--paper); background:var(--ink); }
-  .rail-head { margin-top:var(--space-m); }
-  .rail-head .meta { color:var(--ink); }
+  .rail-controls button:hover { background:var(--ink); color:var(--paper); }
   .opening-aside a { text-underline-offset:.18em; }
   .recipient { color:#e5451a; }
   .proof-mark { position:absolute; right:6%; bottom:2.6%; }
@@ -411,25 +430,41 @@ const work = [
   document.querySelectorAll<HTMLElement>('.rail-shell').forEach(shell => {
     const rail = shell.querySelector<HTMLElement>('.work-rail');
     if (!rail) return;
-    shell.classList.add('is-enhanced');
-    const previous = shell.querySelector<HTMLButtonElement>('[data-rail-step="-1"]')!;
-    const next = shell.querySelector<HTMLButtonElement>('[data-rail-step="1"]')!;
+    const items = Array.from(rail.querySelectorAll<HTMLElement>('.rail-item'));
+    if (items.length < 2) return;
+    const position = shell.querySelector<HTMLElement>('.position')!;
+    let current = -1;
     const sync = () => {
-      previous.disabled = rail.scrollLeft <= 1;
-      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+      const distance = (item: HTMLElement) => Math.abs(item.offsetLeft - rail.scrollLeft);
+      const active = items.reduce((a,b) => distance(a) <= distance(b) ? a : b);
+      const index = items.indexOf(active);
+      if (index === current) return;
+      items[current]?.classList.remove('current');
+      items[current]?.querySelector('video')?.pause();
+      active.classList.add('current');
+      current = index;
+      position.textContent = `${index + 1} / ${items.length}`;
+    };
+    const move = (step: number) => {
+      const index = (current + step + items.length) % items.length;
+      const smooth = Math.abs(current - index) === 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      rail.scrollTo({left:items[index].offsetLeft, behavior:smooth ? 'smooth' : 'auto'});
     };
     sync();
+    shell.classList.add('is-enhanced');
     rail.addEventListener('scroll', sync, {passive:true});
     new ResizeObserver(sync).observe(rail);
     shell.querySelectorAll<HTMLButtonElement>('[data-rail-step]').forEach(button => {
-      button.addEventListener('click', () => {
-        const direction = Number(button.dataset.railStep);
-        const items = Array.from(rail.querySelectorAll<HTMLElement>('.rail-item'));
-        const start = rail.scrollLeft;
-        const offsets = items.map(node => node.offsetLeft - (items[0]?.offsetLeft ?? 0));
-        const target = direction > 0 ? offsets.find(x => x > start + 1) ?? rail.scrollWidth : offsets.filter(x => x < start - 1).pop() ?? 0;
-        rail.scrollTo({left: target, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-      });
+      button.addEventListener('click', () => move(Number(button.dataset.railStep)));
+    });
+    rail.addEventListener('keydown', event => {
+      if (event.target !== rail || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      move(event.key === 'ArrowRight' ? 1 : -1);
+    });
+    // Native video controls and caption links keep their own click behaviour.
+    items.forEach((item,index) => {
+      item.querySelector('img')?.addEventListener('click', () => move(index === current ? 1 : index - current));
     });
   });
   document.querySelectorAll<HTMLAnchorElement>('[data-play]').forEach(link => {
