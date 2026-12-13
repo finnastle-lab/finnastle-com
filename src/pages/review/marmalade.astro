@@ -83,12 +83,12 @@ const work = [
     <div class="opening">
       <figure class="screening-figure">
       <div class="screen" id="screening" tabindex="-1" data-reel data-poster={poster}>
-        <a class="invitation" href={reel} data-play aria-label="Play Finn Astle's showreel (26 seconds, silent)">
+        <a class="invitation" href={reel} data-play aria-label="Play Finn Astle's showreel (25 seconds, silent)">
           <div class="field-ground" aria-hidden="true"></div>
           <div class="grid-plane exit-layer" aria-hidden="true" style="--dx:0%;--dy:-115%"></div>
           <div class="hud exit-layer" aria-hidden="true" style="--dx:0%;--dy:-115%">
             <span class="hud-left">STBY / 9:16<br /><small>1080 × 1920<br />30 FPS / H.264</small></span>
-            <span class="hud-right">00:00:00:00<br /><small>0:26 / SILENT</small></span>
+            <span class="hud-right">00:00:00:00<br /><small>0:25 / SILENT</small></span>
           </div>
           <div class="corners" aria-hidden="true">
             {['tl','tr','bl','br'].map(c => <i class:list={['corner','exit-layer',c]}></i>)}
@@ -102,7 +102,7 @@ const work = [
             </span>)}
           </div>
           <span class="field-title exit-layer" style="--dx:-120%;--dy:0%">Selected<br />work.</span>
-          <span class="play-strip exit-layer" style="--dx:0%;--dy:500%"><span><i aria-hidden="true"></i>Play showreel</span><span class="duration">0:26</span></span>
+          <span class="play-strip exit-layer" style="--dx:0%;--dy:500%"><span><i aria-hidden="true"></i>Play showreel</span><span class="duration">0:25</span></span>
           <div class="scale exit-layer" aria-hidden="true" style="--dx:0%;--dy:700%">{ticks.map(i => <i class:list={[i%5===0?'major':'minor']}></i>)}</div>
           <span class="proof exit-layer" aria-hidden="true" style="--dx:0%;--dy:400%">FA / VIEWFINDER / 01</span>
           <span class="proof-mark exit-layer" aria-hidden="true" style="--dx:0%;--dy:400%"><MarmaladeStamp mark="signature-fa-sun" width={27} rotate={-5} style="right:0;bottom:0" /></span>
@@ -168,10 +168,10 @@ const work = [
         {sidewaysReady && sidewaysMain && sidewaysSketch && sidewaysSmile && sidewaysDetail ? (
           <figure class="sideways-example">
             <div class="sideways-art" role="img" aria-label="Sideways: yellow collage with hand-drawn road signs, a no camping sign, a blue emblem, a smiley face and a black building illustration">
-              <img class="sideways-main" src={sidewaysMain.src} alt="" loading="lazy" decoding="async" />
+              <Image class="sideways-main" src={sidewaysMain} width={960} format="webp" alt="" loading="lazy" decoding="async" />
               <img class="sideways-detail" src={sidewaysDetail} alt="" loading="lazy" decoding="async" />
-              <div class="sideways-sketch"><img src={sidewaysSketch.src} alt="" loading="lazy" decoding="async" /></div>
-              <img class="sideways-smile" src={sidewaysSmile.src} alt="" loading="lazy" decoding="async" />
+              <div class="sideways-sketch"><Image src={sidewaysSketch} width={1920} format="webp" alt="" loading="lazy" decoding="async" /></div>
+              <Image class="sideways-smile" src={sidewaysSmile} width={320} format="webp" alt="" loading="lazy" decoding="async" />
             </div>
             <figcaption><span>Sideways</span> / Independent artwork and visual studies.</figcaption>
           </figure>
@@ -532,7 +532,7 @@ const work = [
       const video = document.createElement('video');
       video.controls = true; video.playsInline = true; video.preload = 'none';
       video.poster = screen.dataset.poster || '';
-      video.setAttribute('aria-label', 'Finn Astle showreel, 26 seconds, silent');
+      video.setAttribute('aria-label', 'Finn Astle showreel, 25 seconds, silent');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let timer: ReturnType<typeof setTimeout> | undefined;
       const finish = () => { if (!video.isConnected) return; link.remove(); screen.classList.remove('is-clearing','is-tracking'); video.focus({preventScroll:true}); };
