@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MarmaladeStamp from '../../components/MarmaladeStamp.astro';
+
+// SCAFFOLD. The route, the assets and the indexing are settled. The creative
+// idea, the preview field and the real copy are not: GPT owns the composition
+// and its V1 package has not landed in this checkout yet.
+//
+// What is real here: the player, the outbound links, and the page-flow stamp
+// placement, which is the part Finn asked for directly. The marks come from
+// src/assets/marmalade (13 devices, manifest.json) via MarmaladeStamp.
+//
+// The placement rule, so the field and the flow do not compete: the preview
+// field is dense, everything below it is sparse. One mark per section, in the
+// margin, never in the reading column, never two visible at once on a phone.
+// The FA sun stamp is deliberately NOT down here. Its manifest placement note
+// says never in a corner or margin, where it would read as a credit line, so
+// it belongs in the field with its six to nine scattered instances.
+//
+// Unlisted: public/_headers sets X-Robots-Tag on /review/*, and `noindex` adds
+// the meta tag. Not in NAV, not in the sitemap. Keep it that way.
+
+const REEL = '/review/marmalade/fa-hype-reel.mp4';
+const POSTER = '/review/marmalade/fa-hype-reel-poster.jpg';
+
+const proof = [
+  { ask: 'Video, photography, graphics made yourself', href: '/film', label: 'Film',
+    body: 'Three short films with credits, exhibitions and awards.' },
+  { ask: 'AI-native, Claude daily', href: '/tools', label: 'Lab',
+    body: 'un-write, the FA Almanac, the collage cutouts. Built, not prompted.' },
+  { ask: 'Campaign and copy range', href: '/studio', label: 'Studio',
+    body: 'Sixteen cases, Afterpay to Coca-Cola.' },
+  { ask: 'Strategy, and growing social for a brand', href: '/studio/fearless-answers', label: 'Fearless & Answers',
+    body: '7-Eleven, shot twice a day and earmarked by time variable.' },
+];
+---
+<BaseLayout
+  title="Finn Astle for Marmalade"
+  description="Sixty seconds of the work, and where the rest of it lives."
+  register="studio"
+  noindex
+>
+  <h1>Sixty seconds</h1>
+  <p>Scaffold. The reel plays and the marks are placed; the copy and the preview field are not built.</p>
+
+  {/* Poster first, video built on click: the 7.5 MB file never downloads for a
+      reader who only scrolls. Same shape as src/pages/film/[slug].astro. */}
+  <div class="reel" data-reel data-src={REEL}>
+    <img src={POSTER} alt="" width="1080" height="1920" />
+    <button type="button">Play the reel</button>
+  </div>
+  <p class="meta">1:00 · vertical · sound on</p>
+
+  {/* The falcon's four positions run down the page rather than clustering, so
+      the repetition is something the reader meets on the third one. */}
+  <section class="page-section stamped">
+    <MarmaladeStamp mark="dispersal-falcon-flight" index={0} width={56}
+      style="top:0.5rem; right:-4.5rem" rotate={-8} />
+    <h2>Where the rest of it lives</h2>
+    <dl class="receipt">
+      {proof.map((p) => (
+        <div>
+          <dt>{p.ask}</dt>
+          <dd><a href={p.href}>{p.label}</a> — {p.body}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="page-section stamped">
+    <MarmaladeStamp mark="dispersal-falcon-flight" index={1} width={44}
+      style="top:1rem; left:-4rem" rotate={6} />
+    <h2>Paid social</h2>
+    <p>Tekspace LinkedIn: $5,000 a week, 1.75% average CTR across six assets. Creative production, targeting, testing reports, campaign infrastructure, CEO reporting.</p>
+  </section>
+
+  <section class="page-section stamped">
+    <MarmaladeStamp mark="instrument-film-cell" width={92}
+      style="top:0; right:-6rem" rotate={4} />
+    <h2>How it was made</h2>
+    <p>The reel was not cut in a timeline. The edit is a data table and one command rebuilds it.</p>
+  </section>
+
+  <section class="page-section stamped">
+    <MarmaladeStamp mark="dispersal-shooting-star" index={0} width={64}
+      style="top:1.5rem; left:-4.5rem" />
+    <h2>Film, paint, campaigns</h2>
+    <p>Placeholder. GPT owns this copy.</p>
+  </section>
+
+  {/* The flame is the one vermilion in the whole set. It appears once. */}
+  <section class="page-section page-section--close stamped">
+    <MarmaladeStamp mark="accent-flame" width={72}
+      style="top:-1rem; right:-4rem" />
+    <p><a href="mailto:finnastle@gmail.com">finnastle@gmail.com</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  /* 9:16 on a phone wants a height cap, not a width: full-bleed vertical video
+     on a 390px viewport runs past two screens. */
+  .reel {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 9 / 16;
+    max-height: 78vh;
+    margin-inline: auto;
+    background: var(--ink);
+  }
+  .reel img,
+  .reel video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .reel button {
+    position: absolute;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .reel button:hover { background: var(--ink); color: var(--paper); }
+
+  /* A stamp is absolute, so its section is the positioning context. */
+  .stamped { position: relative; }
+
+  /* The marks live in the gutter between the 62rem column and the 78rem frame.
+     Below that there is no gutter, so they come inside and shrink rather than
+     being clipped by the frame's overflow. */
+  @media (max-width: 72rem) {
+    .stamped :global(.stamp--mark) {
+      transform: none !important;
+      opacity: 0.5;
+      width: 38px !important;
+      inset-inline: auto 0.25rem !important;
+    }
+  }
+  /* On a phone there is no gutter at all, so the mark comes inside the column
+     and sits behind the type. .stamp is already pointer-events:none at z-index
+     0 and the text paints over it. Hiding it here would mean the one device
+     Finn asked for is invisible on the one device the reader is using. */
+  @media (max-width: 34rem) {
+    .stamped :global(.stamp--mark) {
+      width: 30px !important;
+      inset-inline: auto 0.5rem !important;
+      opacity: 0.3;
+    }
+    .stamped :global(.stamp--on-light) { display: var(--show-light); }
+    .stamped :global(.stamp--on-dark) { display: var(--show-dark); }
+  }
+</style>
+
+<script>
+  // One handler, delegated. The <video> is created on click, so preload never
+  // fires for a reader who only scrolls past.
+  document.addEventListener('click', (event) => {
+    const btn = (event.target as HTMLElement)?.closest('[data-reel] button');
+    if (!btn) return;
+    const reel = btn.closest<HTMLElement>('[data-reel]');
+    const src = reel?.dataset.src;
+    if (!reel || !src) return;
+    const video = document.createElement('video');
+    video.src = src;
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    reel.replaceChildren(video);
+    video.focus();
+  });
+</script>
