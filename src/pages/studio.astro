@@ -383,9 +383,9 @@ const cases = await Promise.all(
     background: color-mix(in srgb, var(--ink) 3%, transparent);
   }
   details[open] > .case-row { border-bottom: 1px solid var(--line-strong); }
+  /* The closed titles stay in ink. Greying them to raise the open one turned
+     the whole list grey, and the list is the content. */
   details[open] .case-line { color: var(--ink); }
-  details[open] .case-logo-type { color: var(--ink); }
-  .case:not(:has(details[open])) .case-line { color: var(--graphite); }
 
   .case-soon {
     font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.06em;
