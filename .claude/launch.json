@@ -9,11 +9,6 @@
         "dev"
       ],
       "port": 4321
-    },
-    {
-      "name": "finnastle-preview",
-      "port": 4322,
-      "url": "http://localhost:4322"
     }
   ]
 }
