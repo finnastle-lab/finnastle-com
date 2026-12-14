@@ -3,21 +3,38 @@ import { getImage } from 'astro:assets';
 import { NAV } from '../consts';
 import sun from '../assets/brand/fa-sunmark/fa-sunmark-dark.png';
 const sunMark = await getImage({ src: sun, width: 52, format: 'webp' });
-const path = Astro.url.pathname;
+// build.format 'file' makes Astro.url.pathname '/studio.html' at build time,
+// while the page is served at '/studio'. Comparing the raw value against the
+// hrefs in NAV meant every top-level page rendered with no active state in
+// production: only nested routes matched, through the startsWith branch below.
+// Normalise the same way BaseLayout normalises the canonical.
+const path = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
 const isCurrent = (href: string) =>
-  path === href || (href !== '/' && path === href) || (href !== '/' && path.startsWith(href + '/'));
+  path === href || (href !== '/' && path.startsWith(href + '/'));
 const groupCurrent = (items?: { href: string }[]) =>
   !!items && items.some((i) => isCurrent(i.href));
 
-// Flat list for the mobile icon menu — groups dissolve into their links.
-const flat = NAV.flatMap((item) =>
-  item.href ? [{ href: item.href, label: item.label }] : item.items!,
-);
+// Mobile menu: destinations first, the tools inside one of them nested under
+// their section. A group's `section` links are rooms in their own right, so
+// they sit at the top level; its `tool` links hang off the section above them.
+const destinations = NAV.flatMap((item) => {
+  if (item.href) return [{ href: item.href, label: item.label, tools: [] as { href: string; label: string }[] }];
+  const sections = item.items!.filter((i) => i.kind !== 'tool');
+  const tools = item.items!.filter((i) => i.kind === 'tool');
+  return sections.map((s, i) => ({
+    href: s.href,
+    label: s.label,
+    // Tools belong to the group, not to each section, so they hang off the last
+    // section row rather than repeating under every one.
+    tools: i === sections.length - 1 ? tools : [],
+  }));
+});
 
 // Minimal monochrome line icons, keyed by href. stroke=currentColor so they
 // follow the theme like the rest of the chrome.
 const icons: Record<string, string> = {
   '/work': '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="9" r="1.4"/>',
+  '/film': '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 5v14M17 5v14"/><path d="M3 12h4M17 12h4"/>',
   '/exhibitions': '<path d="M3 8l9-5 9 5"/><path d="M5 8v10M10 8v10M14 8v10M19 8v10"/><path d="M3 21h18"/>',
   '/studio': '<path d="M4 20l3.5-1L19 7.5a2 2 0 0 0-2.8-2.8L4.5 16.5z"/><path d="M14 7l3 3"/>',
   '/writing': '<path d="M4 6h16M4 12h16M4 18h10"/>',
@@ -30,7 +47,7 @@ const icon = (href: string) => icons[href] ?? '<circle cx="12" cy="12" r="8"/>';
 <header class="masthead">
   <div class="masthead-in">
     <a class="brand" href="/">
-      <img class="mark" src={sunMark.src} alt="" width="26" aria-hidden="true" />
+      <img class="mark" src={sunMark.src} alt="" width="26" height="26" aria-hidden="true" />
       <span class="name">Finn Astle</span>
     </a>
 
@@ -44,7 +61,7 @@ const icon = (href: string) => icons[href] ?? '<circle cx="12" cy="12" r="8"/>';
             <summary class="nav-top" data-current={groupCurrent(item.items) ? 'true' : undefined}>{item.label}</summary>
             <ul class="nav-panel">
               {item.items!.map((sub) => (
-                <li><a href={sub.href} aria-current={isCurrent(sub.href) ? 'page' : undefined}>{sub.label}</a></li>
+                <li><a href={sub.href} class:list={[sub.kind === 'tool' && 'nav-panel-tool']} aria-current={isCurrent(sub.href) ? 'page' : undefined}>{sub.label}</a></li>
               ))}
             </ul>
           </details>
@@ -52,7 +69,7 @@ const icon = (href: string) => icons[href] ?? '<circle cx="12" cy="12" r="8"/>';
       )}
     </nav>
 
-    <!-- Mobile: a single icon-led menu, groups flattened -->
+    <!-- Mobile: a single icon-led menu. Destinations first, tools nested. -->
     <details class="nav-mobile">
       <summary class="menu-btn" aria-label="Menu">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
@@ -61,12 +78,24 @@ const icon = (href: string) => icons[href] ?? '<circle cx="12" cy="12" r="8"/>';
         </svg>
       </summary>
       <ul class="mobile-panel">
-        {flat.map((link) => (
+        {destinations.map((link) => (
           <li>
             <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
               <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon(link.href)} />
               <span>{link.label}</span>
             </a>
+            {link.tools.length > 0 && (
+              <ul class="mobile-tools">
+                {link.tools.map((tool) => (
+                  <li>
+                    <a href={tool.href} aria-current={isCurrent(tool.href) ? 'page' : undefined}>
+                      <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon(tool.href)} />
+                      <span>{tool.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ul>
@@ -78,14 +107,28 @@ const icon = (href: string) => icons[href] ?? '<circle cx="12" cy="12" r="8"/>';
 
 <script>
   // Close any open nav dropdown (desktop groups + mobile menu) on outside click
-  // or Escape.
+  // or Escape. Escape returns focus to the summary that opened the panel, so a
+  // keyboard reader is not dropped back at the top of the document.
   const groups = () => document.querySelectorAll<HTMLDetailsElement>('.nav-group, .nav-mobile');
+  const close = (g: HTMLDetailsElement) => { g.open = false; };
+
   document.addEventListener('click', (e) => {
-    groups().forEach((g) => { if (!g.contains(e.target as Node)) g.open = false; });
+    groups().forEach((g) => { if (!g.contains(e.target as Node)) close(g); });
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') groups().forEach((g) => (g.open = false));
+    if (e.key !== 'Escape') return;
+    const open = [...groups()].filter((g) => g.open);
+    if (open.length === 0) return;
+    const focused = open.find((g) => g.contains(document.activeElement));
+    open.forEach(close);
+    (focused ?? open[0]).querySelector('summary')?.focus();
   });
+  // One panel at a time: opening a group closes its siblings.
+  groups().forEach((g) =>
+    g.addEventListener('toggle', () => {
+      if (g.open) groups().forEach((other) => { if (other !== g) close(other); });
+    }),
+  );
   // Close the mobile menu once a destination is chosen.
   document.querySelectorAll('.mobile-panel a').forEach((a) =>
     a.addEventListener('click', () => {
@@ -94,4 +137,3 @@ const icon = (href: string) => icons[href] ?? '<circle cx="12" cy="12" r="8"/>';
     }),
   );
 </script>
-

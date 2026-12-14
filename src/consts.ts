@@ -13,35 +13,49 @@ export const SOCIAL = {
 } as const;
 
 type NavLink = { href: string; label: string };
-type NavItem = { label: string; href?: string; items?: NavLink[] };
+type NavItem = {
+  label: string;
+  href?: string;
+  // Secondary destinations under a hero item. `kind` separates the rooms a
+  // reader chooses between from the individual tools inside one of them, so
+  // the mobile panel can rank them instead of listing them flat.
+  items?: (NavLink & { kind?: 'section' | 'tool' })[];
+};
 
-// Three top-level items, one dropdown. Art is making, Studio is the register
-// that pays, Lab is building. Each hero item goes one place; only Lab opens.
+// Four top-level items, two of which open. Art is making, Studio is the
+// register that pays, Writing is the explaining register, Lab is building.
 //
-// Writing sits inside Lab rather than taking a slot of its own: it is the
-// explaining register, it serves all three rooms, and it was already in this
-// group when the group was called "Words & Tools".
+// Writing was inside Lab until 2026-12-14. It is a register of its own, not a
+// tool, and it was two clicks from every page while the tools were one. It now
+// takes a slot.
+//
+// Art opens because Film is a second route into the same room: the moving-image
+// work was reachable only from a line of text on /work. Exhibitions keeps that
+// in-page link rather than a third row, so the menu stays one screen.
 //
 // Studio stays a single link. A dropdown there means listing cases, and the
 // cases are anchors on one page rather than routes, so the menu would fill
 // with rows pointing at the same URL.
 //
-// Art is a single link too. Exhibitions keeps its own link at the top of
-// /work, so collapsing the group costs it one click, not its route.
-//
 // `/fast-as` stays out until it has paying customers (per plan).
 export const NAV: NavItem[] = [
-  { label: 'Art', href: '/work' },
+  {
+    label: 'Art',
+    items: [
+      { href: '/work', label: 'Art', kind: 'section' },
+      { href: '/film', label: 'Film', kind: 'section' },
+    ],
+  },
   { label: 'Studio', href: '/studio' },
+  { label: 'Writing', href: '/writing' },
   {
     // Lab is the label everywhere; /tools is still the slug. That slug move is
     // deferred, not cancelled, so treat /tools as a URL that moves once.
     label: 'Lab',
     items: [
-      { href: '/tools', label: 'Lab' },
-      { href: '/tools/almanac', label: 'FA Almanac' },
-      { href: '/tools/collage-cutouts', label: 'Collage cutouts' },
-      { href: '/writing', label: 'Writing' },
+      { href: '/tools', label: 'Lab', kind: 'section' },
+      { href: '/tools/almanac', label: 'FA Almanac', kind: 'tool' },
+      { href: '/tools/collage-cutouts', label: 'Collage cutouts', kind: 'tool' },
     ],
   },
 ];
