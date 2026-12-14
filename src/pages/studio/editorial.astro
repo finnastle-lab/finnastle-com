@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// A second cut of the folio for a hiring reader who wants long-form, not
+// campaign lines. /studio stays the campaign folio and keeps its anchors;
+// Tekspace and AGL appear in both because the same job has two halves.
+//
+// Copy source: the editorial folio deck (2026-12-14), rewritten to the writing
+// rules in ~/.claude/CLAUDE.md. Where a claim already exists in Finn's own
+// words it comes from src/content/studio/ verbatim rather than paraphrased.
+const capabilities = [
+  {
+    name: 'Comparison and scoring',
+    body: 'Multi-vendor product data turned into a scoring framework that grades real capability instead of marketing claims, with the takeaway at the top.',
+  },
+  {
+    name: 'Regulated copy',
+    body: 'Writing under Australian Consumer Law, financial services, energy retail and public sector rules, where legal sign-off matters as much as tone.',
+  },
+  {
+    name: 'Search and answer engines',
+    body: 'Question-led headings and standalone answer blocks. A page a person can scan and a machine can quote.',
+  },
+];
+
+const cases = [
+  {
+    n: '01',
+    brand: 'Tekspace',
+    line: 'Cyber Lab',
+    tag: 'Long-form research',
+    meta: 'In-house · Marketing Specialist · 2025–present',
+    href: 'https://tekspace.com.au/research/vulnerability-management',
+    hrefLabel: 'Read the vulnerability management report ↗',
+    body: [
+      'Tekspace sells trust in a market built on scepticism. Cyber security buyers are burned out on vendor marketing: every product claims to be the best, and IT leaders have no independent way to check. The team had operator-level expertise and had never made it public.',
+      'I designed and ran the Cyber Lab, an in-house research program that benchmarks every major vendor in a category against a proprietary scoring framework. Five assessments across email security, browser security, security awareness training and vulnerability management, 50+ vendors, 400+ raw features normalised into 40 comparable capabilities in one report alone. Co-authored with the technical directors and channel partners who had to stand behind the numbers.',
+      'The browser security work was cited in Google’s AI Overview as a primary source, and picked up by TechDay Australia, SecurityBrief Australia, ChannelLife AU and IT Brief. Research subscribers doubled sprint over sprint on no extra budget or headcount.',
+    ],
+  },
+  {
+    n: '02',
+    brand: 'iSelect',
+    line: 'How to check your credit score before a home loan',
+    tag: 'Editorial assessment',
+    meta: 'Written as an assessment piece, not published work',
+    body: [
+      'Explain credit scores, credit reports and free bureau access to someone early in a home loan, under the house style guide and Australian Consumer Law. 600 to 700 words.',
+      'Every H2 and H3 opens with a standalone answer block, no links inside it, at a Year 8 reading level. A Long story short summary at the top and a Helpful tip separating Experian’s numeric score from Equifax’s rating bands.',
+      'Hedged modals throughout, no external URLs, bureaus named and cited (Equifax, Experian, OAIC), and the comparison call to action held back to the end of the journey.',
+    ],
+  },
+  {
+    n: '03',
+    brand: 'Beyond Bank',
+    line: 'Bank on Purpose',
+    tag: 'Concept · acquisition funnel',
+    meta: 'Concept copy, developed internally. Not an official Beyond Bank campaign.',
+    href: '/review/beyond-bank-landing-page',
+    hrefLabel: 'Open the landing page →',
+    body: [
+      'Take a 100% member-owned bank and build the acquisition journey for 18 to 35 year old Australians.',
+      'Landing page: hero positioning, the feature breakdown in plain English ($0 monthly account-keeping fees, instant digital card), and the fee qualifiers that have to sit under it.',
+      'Then the search-led guide behind it. Outline, metadata and the long-form section answering “Does it matter who you bank with?”, which has to stay impartial while the proof points are all about mutuality. Acquisition social variants and the onboarding EDM finish the funnel.',
+    ],
+  },
+  {
+    n: '04',
+    brand: 'AGL',
+    line: 'Join the Change',
+    tag: 'Regulated retail · content hub',
+    meta: 'Big Red Communications · Lead Creative Copywriter · 2023',
+    href: 'https://www.agl.com.au/discover/business/small-business-energy-incentives',
+    hrefLabel: 'Small business energy incentives ↗',
+    body: [
+      'Differentiate AGL’s offer in a commoditised energy market. Given the financial climate, a change narrative couldn’t rest on the environmental benefit alone, so Join the Change became a way to frame improvement of any kind.',
+      'Lead writer across campaigns, creative strategy, templates and tone of voice, BAU, social, letter and the out-of-home rollout, plus the AGL × Netflix retail bundle. Every touchpoint changes with a rebrand, and so does the copy.',
+      'The long-form sat in the small business hub: government rebates, eligibility criteria and the levers that actually bring a bill down, written for an owner with no time, carrying the mandatory energy retail disclaimers and clearing legal each time.',
+    ],
+  },
+  {
+    n: '05',
+    brand: 'Buying for Victoria',
+    line: 'Procurement in plain English',
+    tag: 'Public sector · content design',
+    meta: 'Victorian Government · Content design',
+    href: 'https://www.buyingfor.vic.gov.au/',
+    hrefLabel: 'Buying for Victoria ↗',
+    body: [
+      'Victorian Government procurement policy, written for a business that has never tendered for anything.',
+      'Worked straight with the policy specialists to take the jargon out and break multi-step procurement rules into pages a first-time supplier can follow. Australian Government Style Manual, accessibility standards, no legal translation required at the other end.',
+    ],
+  },
+];
+
+const process = [
+  {
+    name: 'The question and the rules',
+    body: 'What the reader came to find out, and what the regulator, the style guide or the legal team will not allow, before a word gets drafted.',
+  },
+  {
+    name: 'Ask the specialists',
+    body: 'Interview the product owner, the technical lead or the policy officer. The caveats never make the marketing headline, and they are what the reader needs.',
+  },
+  {
+    name: 'Structure before style',
+    body: 'Question-led headings, answer blocks, callouts, everyday reading level. Settle the shape, then write the lines.',
+  },
+  {
+    name: 'Substantiated handover',
+    body: 'Copy arrives with sources checked and style compliance done, so the editor and the legal reviewer are reading it, not repairing it.',
+  },
+];
+---
+<BaseLayout
+  title="Editorial"
+  description="Long-form editorial guides, vendor comparison research, regulated consumer copy and government digital content by Melbourne writer Finn Astle."
+  register="studio"
+>
+  <p><a href="/studio">← Studio</a></p>
+
+  <header class="editorial-head">
+    <p class="eyebrow">Editorial &amp; content</p>
+    <h1>The headline and the fine print.</h1>
+    <p class="lede">Nine years turning product mechanics, technical benchmarks and
+      regulated policy into plain English that ranks in search and still clears
+      legal.</p>
+    <p class="head-links">
+      <a href="#work">Selected work ↓</a> ·
+      <a href="mailto:finnastle@gmail.com">Get in touch</a>
+    </p>
+  </header>
+
+  <section class="page-section">
+    <ul class="caps">
+      {capabilities.map(({ name, body }) => (
+        <li>
+          <h2>{name}</h2>
+          <p>{body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="page-section" id="work">
+    <h2 class="section-head">Selected work</h2>
+    <ol class="cases">
+      {cases.map(({ n, brand, line, tag, meta, body, href, hrefLabel }) => (
+        <li class="case">
+          <p class="case-index" aria-hidden="true">{n}</p>
+          <div class="case-body">
+            <h3><span class="case-brand">{brand}</span> <span class="case-line">{line}</span></h3>
+            <p class="case-tag">{tag}</p>
+            {body.map((p) => <p>{p}</p>)}
+            <p class="case-meta">{meta}</p>
+            {href && <p class="case-link"><a href={href}>{hrefLabel}</a></p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="page-section">
+    <h2 class="section-head">How the work runs</h2>
+    <ol class="process">
+      {process.map(({ name, body }) => (
+        <li>
+          <h3>{name}</h3>
+          <p>{body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="page-section page-section--close">
+    <h2 class="closer">A writer for the headline and the fine print.</h2>
+    <p>Available for full-time editorial, content strategy and senior copywriting
+      roles in Melbourne.</p>
+    <p><a href="mailto:finnastle@gmail.com">finnastle@gmail.com</a> ·
+      <a href="https://www.linkedin.com/in/finn-astle">LinkedIn</a></p>
+    <p><a href="/studio">Campaign work</a> · <a href="/tools">Lab</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .editorial-head { max-width: 46rem; }
+  .eyebrow {
+    font-family: var(--sans); font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--graphite); margin: 0 0 var(--space-xs);
+  }
+  .editorial-head h1 { margin: 0; }
+  .lede {
+    font-family: var(--serif); font-style: italic; font-size: 1.25rem;
+    max-width: 36rem;
+  }
+  .head-links {
+    font-family: var(--sans); font-size: 0.85rem; color: var(--graphite);
+  }
+
+  .section-head {
+    font-family: var(--sans); font-size: 0.82rem; font-weight: 600;
+    font-style: normal; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--graphite);
+    margin: 0 0 var(--space-s); padding-bottom: var(--space-2xs);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .caps {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: var(--space-m);
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    border-top: 1px solid var(--line); padding-top: var(--space-s);
+  }
+  .caps h2 {
+    font-family: var(--sans); font-size: 0.82rem; font-weight: 600;
+    font-style: normal; text-transform: uppercase; letter-spacing: 0.06em;
+    margin: 0 0 var(--space-2xs); color: var(--ink);
+  }
+  .caps p { margin: 0; font-size: 0.95rem; }
+
+  .cases { list-style: none; margin: 0; padding: 0; }
+  .case {
+    display: grid; grid-template-columns: 4rem 1fr; gap: var(--space-s);
+    padding: var(--space-m) 0; border-bottom: 1px solid var(--line);
+  }
+  .case:first-child { padding-top: 0; }
+  .case-index {
+    font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.06em;
+    color: var(--graphite); margin: 0;
+  }
+  .case-body > :first-child { margin-top: 0; }
+  .case-body h3 {
+    margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.1;
+    font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  }
+  .case-brand { font-style: normal; }
+  .case-line { font-style: italic; color: var(--graphite); }
+  .case-tag {
+    font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--graphite);
+    margin: 0.3rem 0 var(--space-xs);
+  }
+  .case-meta {
+    font-family: var(--sans); font-size: 0.78rem; color: var(--graphite);
+    margin-bottom: 0.3rem;
+  }
+  .case-link { font-family: var(--sans); font-size: 0.85rem; margin: 0; }
+
+  .process {
+    list-style: none; margin: 0; padding: 0;
+    counter-reset: step;
+    display: grid; gap: var(--space-m);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .process li { counter-increment: step; }
+  .process h3 {
+    font-family: var(--sans); font-size: 0.82rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    margin: 0 0 var(--space-2xs);
+  }
+  .process h3::before {
+    content: counter(step, decimal-leading-zero) "  ";
+    color: var(--graphite);
+  }
+  .process p { margin: 0; font-size: 0.95rem; }
+
+  .closer { font-family: var(--serif); font-style: italic; }
+
+  @media (max-width: 40rem) {
+    .case { grid-template-columns: 1fr; gap: var(--space-2xs); }
+    .case-index { font-size: 0.72rem; }
+  }
+</style>
