@@ -1,174 +1,183 @@
 # Dev handover: the Marmalade role page
 
-**Date:** 2026-12-13
-**For:** whoever takes over implementation of finnastle.com from here.
-**Branch:** `content/marmalade-role-page`, HEAD `c80aa32`, pushed to
-`finnastle-lab/finnastle-com`. Not merged to `main`. Not deployed.
-**Route:** `/review/marmalade`, unlisted.
+**Created:** 2026-12-13. **Updated: 2026-12-14, and this supersedes the first
+version entirely.** The first version described an unreleased page on an
+architecture that has since been reversed. Do not work from a cached copy.
+
+**Status: LIVE.** https://finnastle.com/review/marmalade
+**Production:** `main` at `1ff382a`. **Branch:** `content/marmalade-role-page`
+at `8c158e9`, level with main.
 
 Companions in this repo: `2026-12-12-marmalade-role-page-brief.md` (the
-situation), `2026-12-12-marmalade-design-brief.md` (design and interaction).
-The artwork brief and its handover live outside the repo in
-`~/Desktop/01_ART/art-edits/`.
+situation), `2026-12-12-marmalade-design-brief.md` (design and interaction),
+`marmalade-additional-assets-brief.md`. The artwork brief and its handover live
+outside the repo in `~/Desktop/01_ART/art-edits/`.
 
 ---
 
-## 1. Where it stands
+## 1. What changed since the first version of this document
 
-The page is built, it builds clean, and it has never been looked at by a human
-in a browser. That last point is the single most important thing in this
-document. Everything below it is detail.
-
-| | |
+| Then | Now |
 |---|---|
-| Route, indexing, headers | Done, verified by build and curl |
-| Reel and poster in repo | Done, range requests verified |
-| 24 artwork assets and manifest | In `src/assets/marmalade/` |
-| Stamp adapter | `src/components/MarmaladeStamp.astro` |
-| Viewfinder composition, 14 field marks | Built, unverified visually |
-| Copy | Written, no editorial pass |
-| Browser QA | **None** |
-| Deployment | Not done |
+| Unreleased, on a branch | Live on production, released twice |
+| 60 s reel with sound | V8: 25.83 s, **silent**, 5.9 MB, `?v=8` |
+| Password gated behind a Beyond Bank wall | Open to anyone with the link |
+| Two placement systems in contention | Settled: stamp component only |
+| 14 field marks, no galleries | Five sections, galleries, Tekspace, credentials |
 
-## 2. The repo
+Two releases: `b4dd63a` (the page) and `1ff382a` (the section 01 and 02
+reframe, plus the recipient colour). Both merged through PRs [#61](https://github.com/finnastle-lab/finnastle-com/pull/61) and [#62](https://github.com/finnastle-lab/finnastle-com/pull/62).
 
-Astro 4.16, no UI framework, deployed to Cloudflare Pages.
+## 2. The page, as it stands
+
+Five sections:
+
+```
+01 / Creative energy   video, words, image
+02 / In the lab        visual experimentation and digital craft
+03 / Process           How I work, with the horse visual studies
+04 / In practice       Making things at Tekspace
+05 / Index             More work
+```
+
+The opening is a camera viewfinder over the reel. The whole field is an
+`<a href>` to the MP4. The handler intercepts it, creates an unmuted inline
+`<video>` and calls `play()` **synchronously on the original gesture**, then
+clears the layers over the top. That order is load bearing: a browser grants
+playback only to a real user gesture, so playback must never wait on an
+animation. A 4.8 s autofocus sweep runs once when a quarter of the field is in
+view, then rests.
+
+The reel is verified on disk and on production: 1080x1920, 30 fps, 25.833 s,
+5,914,403 bytes, h264, and **no audio stream at all**. The copy says SILENT. If
+you change the reel, bump `?v=8` on both the reel and the poster or returning
+viewers keep the cached file.
+
+## 3. Files
+
+```
+src/pages/review/marmalade.astro       the composition, ~550 lines
+src/components/MarmaladeStamp.astro    the artwork adapter
+src/components/ApplicationCredentials.astro
+src/assets/marmalade/                  29 files, 948 KB: the art agent's 24
+                                       devices + manifest.json
+src/assets/review/marmalade/           23 files, 16 MB: gallery imagery,
+                                       optimised by Astro at build
+public/review/marmalade/               5 files, 6.3 MB: the reel, poster and
+                                       three process cutouts, served as-is
+functions/review/_middleware.js        the /review/ access gate
+```
+
+**The manifest is the source of truth for every artwork mark.** `minSize` is
+the width below which a mark stops reading, measured by rendering. `maxSize` is
+half the exported long edge. The page asserts every field width against that
+range at build and **throws**. Keep that assertion.
+
+**`MarmaladeStamp` reads `groundMethod` from the manifest** so no call site
+decides theme handling: `currentColor` inlines an SVG that takes the page ink,
+`reverse-file` renders a light/dark pair switched by `--show-light` /
+`--show-dark`, `as-is` ships one file. Never filter an `as-is` mark to ink: it
+would destroy the flame's vermilion and the magenta registration marks.
+
+## 4. How a release actually works
+
+Cloudflare Pages builds from `main`. There is no deploy script and no wrangler
+config. **Merging a PR into `main` is the deploy.** It takes 100 to 140 seconds.
 
 ```sh
-npm run dev      # :4321
-npm run build    # -> dist/
-npm run preview  # serves dist/
+gh pr create --base main --head <branch> --title "..." --body "..."
+gh pr checks --watch --interval 15     # build + Cloudflare, ~2.5 min
+gh pr merge <n> --merge --delete-branch=false
 ```
 
-`astro.config.mjs` sets `trailingSlash: 'never'` and `build.format: 'file'`, so
-a page emits `route.html` and is served at `/route`. `/review/marmalade/` with
-a trailing slash 404s, and that is correct and matches every other route.
+Two checks run. `build` (`.github/workflows/build.yml`) compiles the site and
+asserts on rendered pixels and computed styles in Chromium via Playwright, so a
+broken sunmark fails the PR. Cloudflare Pages builds a **preview deployment for
+every branch push**, which is the single most useful tool here:
 
-`BaseLayout` props: `title`, `description`, `register: 'art' | 'studio'`,
-`noindex`, `image`, `imageAlt`, `ogType`, `publishedTime`, `wide`.
+**https://content-marmalade-role-page.finnastle-com.pages.dev/review/marmalade**
 
-Tokens are in `src/styles/global.css`. Three type voices held apart: Instrument
-Serif italic for display, Cousine for body and technical, Inter for interface
-chrome. Light and dark both ship with a toggle and a no-flash inline script.
+That preview runs the real middleware, the real headers and Cloudflare's own
+media serving, and it is reachable from a phone off the local network. Use it
+for review rather than the dev server. Rollback is
+`git revert -m 1 <merge sha> && git push origin main`, or the previous
+deployment from the Pages dashboard with no commit at all.
 
-## 3. How the page is put together
+## 5. Decisions that are settled. Do not reopen without asking Finn
 
-```
-src/pages/review/marmalade.astro     the composition
-src/components/MarmaladeStamp.astro  the artwork adapter
-src/assets/marmalade/                24 devices + manifest.json
-public/review/marmalade/             fa-hype-reel.mp4, fa-hype-reel-poster.jpg
-```
-
-**`fieldArt` in the page frontmatter is the composition.** Fourteen marks: the
-bird and the unsplit registration block (both drift under the reticle), one
-flame, four falcon positions, and the FA stamp seven times at 18 and 40px.
-Three editorial echoes sit beside the Paid social, Made with Claude and More
-work headings.
-
-**The manifest is the source of truth for every mark.** `minSize` is the width
-below which a mark stops reading, measured by rendering, not guessed. `maxSize`
-is half the exported long edge. The page asserts every field width against that
-range at build and **throws**, so a bad placement fails the build rather than
-shipping small. Keep that assertion.
-
-**`MarmaladeStamp` handles the theme**, reading `groundMethod` from the
-manifest so no call site decides it:
-
-- `currentColor`. SVG, inlined with fills forced to currentColor, takes the
-  page ink and follows the toggle.
-- `reverse-file`. A light/dark pair, both rendered, `--show-light` /
-  `--show-dark` picks. No JS involved.
-- `as-is`. One file. Anything Finn painted a colour into lives here. Never
-  filter these to ink: it would destroy the flame's vermilion and the magenta
-  registration marks.
-
-**The opening interaction.** The whole field is an `<a href>` to the MP4. The
-handler intercepts it, creates an unmuted inline `<video>`, and calls `play()`
-synchronously on the original gesture, then clears the layers over the top. The
-order matters: the browser only grants sound to a real user gesture, so playback
-must never wait on an animation. A 4.8s autofocus sweep runs once when a
-quarter of the field is in view, then rests.
-
-## 4. Decisions that are settled. Do not reopen without asking Finn
-
-Several of these were argued once already. The arguments are in the briefs and
-in the git log.
-
-1. **Colour.** Magenta only ever appears as a registration mark. Vermilion
-   appears once, on the flame. The rest is ink on paper. Studio register, so
-   `--accent` resolves to `--ink` and nothing in the chrome is coloured. The
-   reel's own vermilion sits inside the video and outside the count. This
-   overrode Finn's earlier orange-field direction and he confirmed it on
-   2026-12-13. The film cell is kept out of the editorial echoes for this
-   reason: it carries a painted orange indicator dot.
-2. **The page names Marmalade and addresses Alex directly.**
-3. **The CV goes in the email, not on the page.**
-4. **The reel is committed in-repo**, sound cut only. Off-repo hosting needs R2
-   or Stream, which the Wrangler token cannot reach. A `muted` attribute
-   silences the sound cut, so the silent cut would be 7.2 MB of duplicate.
-5. **Unlisted three ways** and it stays that way: the `_headers` rule, the
-   `noindex` prop, and absence from both `NAV` and the sitemap's `STATIC`.
-6. **No found culture.** Snoopy, Batman, Tabasco, the Coke can, Repsol, the
+1. **Access: open, no password.** `functions/review/_middleware.js` gates
+   everything under `/review/` except its `OPEN` list, and `/review/marmalade`
+   is now in it. This matters: before the fix, production returned 401 and
+   served a gate page branded *Beyond Bank · Bank on Purpose*, so the recipient
+   would have hit another client's password wall. Leave the other review paths
+   gated. `/review/bb-copywriting-acquisition` must keep returning 401.
+2. **Unlisted stays unlisted**, by three independent mechanisms: the
+   `X-Robots-Tag` header in `public/_headers`, the `noindex` prop on
+   `BaseLayout`, and absence from both `NAV` and the sitemap's `STATIC`.
+3. **Colour.** Magenta only ever appears as a registration mark. Vermilion
+   appears once in the artwork, on the flame. Studio register, so `--accent`
+   resolves to `--ink` and nothing in the chrome is coloured. **One deliberate
+   exception:** `.recipient` sets `#e5451a` on "Marmalade's" in the h1, at
+   Finn's instruction on 2026-12-14. That is the only coloured type on the
+   page. This whole law overrode an earlier orange-field direction.
+4. **The page names Marmalade. The CV goes in the email, not on the page.**
+5. **No found culture.** Snoopy, Batman, Tabasco, the Coke can, Repsol, the
    Marlboro horses. Someone else's trademark in a document Marmalade will
-   circulate internally. The reel already dropped a whole film over an uncleared
-   Godspeed You! Black Emperor score, which is the standard.
-7. **No AI-generated marks and no synthetic placeholders.** The reader is
-   testing whether this was made.
-8. **The creative packages shipped deliberately low-resolution preview art.**
+   circulate internally. The reel already dropped a whole film over an
+   uncleared Godspeed You! Black Emperor score, which is the standard.
+6. **No AI-generated marks and no synthetic placeholders** in the artwork
+   layer. The reader is testing whether this was made.
+7. **The creative packages shipped deliberately low-resolution preview art.**
    It is not in the repo and must never be promoted to production.
-9. **One placement system, not two.** This flip-flopped: an adapter reading
-   `placements.json` from `public/` was committed in `28d6668` and reverted in
-   `c80aa32`. The stamp component won because it was there first, it keeps
-   Astro's image optimisation, and two systems against one manifest is the
-   duplication the integration review warned about. Do not add a third.
+8. **One placement system.** This flip-flopped once: an adapter reading
+   `placements.json` from `public/` was committed and then reverted. The stamp
+   component won because it was there first, it keeps Astro's image optimiser,
+   and two systems against one manifest is duplication. Do not add a third.
 
-## 5. What is not verified
+## 6. What is still not verified
 
-Treat all of this as untested until someone has actually looked.
-
-- **Nothing has been seen in a browser.** No visual check of the composition,
-  the sweep, the clearing animation or the dark theme on the real route.
-- iOS Safari and Android gesture behaviour, which is where unmuted inline
-  playback most often breaks.
-- Whether sound actually starts on the tap on a real phone.
+- **No browser has been driven against this page by an agent.** Finn has looked
+  at it on desktop and phone and approved it. There are no screenshots, and no
+  automated test of playback, pause, seek, replay or keyboard focus.
+- iOS Safari and Android gesture behaviour for unmuted inline playback.
+- The two lowercase display headlines at final size on a small screen.
 - Reduced motion, JS disabled, and the error-recovery path that restores the
   link when playback fails.
 - 44px touch targets.
-- Optical balance of 14 marks at phone width. Fourteen is a lot and the field
-  may be overloaded. This is a design judgement that needs eyes.
-- Deployed media behaviour and range requests on Cloudflare Pages.
 
-## 6. Traps on this machine and this zone
+## 7. Traps
 
 - **The desktop app's preview tools cannot run under `~/Desktop`.** macOS
-  denies the subprocess and you get `EPERM: process.cwd failed ... uv_cwd`. Run
-  `npm run dev` through a shell instead. Attaching the in-app browser to an
-  already-running server is also unavailable on this install.
-- **The dev server binds IPv6 localhost only.** Use `http://localhost:4321`, or
-  `http://[::1]:4321` from curl. `127.0.0.1` gets nothing. For phone testing,
-  restart with `--host`.
+  denies the subprocess: `EPERM: process.cwd failed ... uv_cwd`. Run
+  `npm run dev` through a shell instead. Attaching an in-app browser to a
+  running server is also unavailable on this install.
+- **The dev server binds IPv6 localhost only.** Use `http://localhost:4321`.
+  `127.0.0.1` gets nothing. Add `--host` for phone testing.
+- **Mobile scroll snapping back to the top on the dev server is HMR, not a
+  bug.** The Vite websocket drops when a phone screen dims or wifi blips, and
+  on reconnect Vite does a full page reload. It does not happen on the Pages
+  preview. This was diagnosed and confirmed on 2026-12-14; do not go hunting
+  for it in the page's scroll code, which contains nothing that scrolls the
+  document.
+- **Range requests return 200, not 206, with no `Accept-Ranges`.** True for
+  every asset on the site including one that has been in front of a client for
+  weeks, so it is Cloudflare's behaviour and not something this page
+  introduced. Practical cost on a 5.9 MB file is that scrubbing may wait on the
+  full download.
+- **The zone injects a managed robots.txt** with `Allow: /` above every
+  hostname's own. robots.txt is not and never will be what keeps this page out
+  of search. The header and the meta tag are the entire protection and neither
+  can be removed.
 - **The Wrangler token can deploy Pages and nothing else.** No DNS, no rules.
-  Anything at the zone level is dashboard-only.
-- **The zone injects a managed robots.txt** that puts `Allow: /` above every
-  hostname's own robots.txt. So robots.txt is not what keeps this page out of
-  search and never will be. The protection is entirely the `X-Robots-Tag`
-  header in `public/_headers` and the `noindex` meta tag. Do not "simplify" by
-  relying on robots.txt, and do not remove either of the other two.
-- `.git` is already 372 MB. The reel added 7.5 MB to that, deliberately.
+  Zone-level work is dashboard only.
+- `.git` is large and this page added about 23 MB of imagery to it.
 
-## 7. What is left
+## 8. What is left
 
-1. **Look at it.** `npm run dev`, then the route, then the same thing on a
-   phone. Everything else is downstream of this.
-2. **Editorial pass on the copy.** It is written but unreviewed. Finn's writing
-   rules are strict and in his global context: near-zero em dashes, state the
-   fact and stop, no appraisal clauses, no openers, his words before yours.
-3. **Decide whether 14 marks is too many**, and whether any of the eight
-   unplaced devices belong. The unplaced ones are the horse procession, the
-   crossed horse, the slide frame, the film cell, RESTLESSNESS, the seated
-   figure, the second shooting star and the remaining falcon.
-4. **Full QA** against the list in §5.
-5. **Deploy**, then send the link.
+1. **A real browser pass on the live URL**, desktop and iPhone: playback,
+   pause, seek, replay, the direct link, keyboard focus, reduced motion, JS
+   disabled, both themes.
+2. **Screenshots**, which nobody has produced.
+3. Send the link to Alex Haigh at Marmalade with the CV attached.
 
-Nothing goes to Alex until 1, 2 and 4 are done.
+Items 1 and 2 are the whole outstanding risk. Everything else is done.
