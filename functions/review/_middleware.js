@@ -20,7 +20,7 @@ const NOINDEX = 'noindex, nofollow, noarchive';
 // Paths under /review/ that are deliberately open: work samples sent to people
 // who should not have to be handed a password first. They keep the noindex
 // headers and the robots.txt disallow, so they stay out of search either way.
-const OPEN = ['/review/beyond-bank-landing-page'];
+const OPEN = ['/review/beyond-bank-landing-page', '/review/marmalade'];
 
 function isOpen(pathname) {
   return OPEN.some((p) => pathname === p || pathname.startsWith(p + '/'));
