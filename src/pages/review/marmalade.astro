@@ -5,8 +5,6 @@ import ApplicationCredentials from '../../components/ApplicationCredentials.astr
 import yin from '../../assets/review/marmalade/yin-yang.png';
 import tennis from '../../assets/review/marmalade/tennis.png';
 import wink from '../../assets/review/marmalade/wink.png';
-import dogDay from '../../assets/review/marmalade/dog-day-afternoon.webp';
-import lettering from '../../assets/review/marmalade/neoliberalism.webp';
 import canvas from '../../assets/work/mays-end/00-key.png';
 import studio from '../../assets/work/paper-universe/00-key.jpg';
 import catalogue from '../../../public/icons/index.json';
@@ -15,8 +13,20 @@ import volumes from '../../assets/review/marmalade/tekspace-research-volumes.png
 import landscape from '../../assets/review/marmalade/tekspace-02.webp';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-// Pull the drawings from the same records as the public cutout browser.
-const drawings = catalogue.families.find(f => f.id === 'falcon-sketch-1')!.variants;
+// Use the same source records as the public cutout archive.
+const cutout = (id:string) => {
+  const family = catalogue.families.find(f => f.id === id);
+  const variant = family?.variants.find(v => v.id === family.defaultVariant);
+  if (!variant) throw new Error(`Missing process cutout: ${id}`);
+  return variant;
+};
+const processHorse = cutout('digital-horse-running-pink');
+const equations = [
+  { label:'Car', result:'Horsepower', asset:cutout('blue-sedan-car') },
+  { label:'Chequered strip', result:'A day at the races', asset:cutout('checkered-flag') },
+  { label:'Horizon', result:'Freedom', asset:null },
+  { label:'Archival smoking imagery', result:'Americana', asset:cutout('cool-smoking') },
+];
 const recipient = 'Marmalade';
 import MarmaladeStamp from '../../components/MarmaladeStamp.astro';
 import manifest from '../../assets/marmalade/manifest.json';
@@ -44,14 +54,6 @@ const caseCards = cases.filter(c => /afterpay|7-eleven|coca-cola|telstra|agl/i.t
   return image ? [{ image, title:c.data.brand, detail:c.data.line ?? c.data.tag ?? 'Selected work', href:`/studio#${c.slug}` }] : [];
 }).slice(0,5);
 const reviewAsset = (file:string) => ['webp','png'].map(ext=>reviewImages[`../../assets/review/marmalade/${file}.${ext}`]?.default).find(Boolean);
-// Sideways: exact layer assets from Studio File 1598:579. Keep the current
-// references visible until the four original exports are present together.
-const sidewaysMain = reviewAsset('process-sideways');
-const sidewaysSketch = reviewAsset('process-sideways-sketch');
-const sidewaysSmile = reviewAsset('process-sideways-smile');
-const sidewaysVectors = import.meta.glob<string>('../../assets/review/marmalade/process-sideways-detail.svg', { eager:true, query:'?url', import:'default' });
-const sidewaysDetail = Object.values(sidewaysVectors)[0];
-const sidewaysReady = Boolean(sidewaysMain && sidewaysSketch && sidewaysSmile && sidewaysDetail);
 const experiments = [
   {file:'welly-mango-packaging', title:'Welly / Mango smoothie', detail:'Packaging imagery'},
   {file:'welly-website', title:'Welly / Website', detail:'Digital design'},
@@ -160,51 +162,30 @@ const work = [
       <div class="process">
         <div>
           <p class="process-lead">I collect creativity.</p>
-          <p>Advertising, film, packaging, symbols, language and the little peculiarities of everyday culture.</p>
-          <p>I don't think ideas exist in a vacuum. I'm interested in how context changes meaning and how familiar things can be given new significance.</p>
-          <p>I've built a <a href="/tools/collage-cutouts">digital archive</a> of the things I find and the things I make. I use AI and develop my own tools to organise, explore and create with that material.</p>
-          <p>This page, and the <a href="#screening">film above</a>, are an extension of that process.</p>
+          <p>Images, words, symbols and the little peculiarities of everyday culture.</p>
+          <p>On their own, they mean one thing. Put them together and they can mean something else entirely.</p>
+          <p>I've built a <a href="/tools/collage-cutouts">digital archive</a> of the things I find and the things I make. I use AI and develop my own tools to organise that material, experiment with it and make new connections.</p>
+          <p>It's how I make art. It's how I develop ideas.</p>
         </div>
-        {sidewaysReady && sidewaysMain && sidewaysSketch && sidewaysSmile && sidewaysDetail ? (
-          <figure class="sideways-example">
-            <div class="sideways-art" role="img" aria-label="Sideways: yellow collage with hand-drawn road signs, a no camping sign, a blue emblem, a smiley face and a black building illustration">
-              <Image class="sideways-main" src={sidewaysMain} width={960} format="webp" alt="" loading="lazy" decoding="async" />
-              <img class="sideways-detail" src={sidewaysDetail} alt="" loading="lazy" decoding="async" />
-              <div class="sideways-sketch"><Image src={sidewaysSketch} width={1920} format="webp" alt="" loading="lazy" decoding="async" /></div>
-              <Image class="sideways-smile" src={sidewaysSmile} width={320} format="webp" alt="" loading="lazy" decoding="async" />
-            </div>
-            <figcaption><span>Sideways</span> / Independent artwork and visual studies.</figcaption>
-          </figure>
-        ) : <figure class="birds">
-          <a href="/tools/collage-cutouts">
-            <span class="drawings">
-              {[...drawings].reverse().map(d => <img src={d.file} width={d.width} height={d.height} alt={d.alt} loading="lazy" />)}
-            </span>
-            <span>Collage cutouts</span>
-          </a>
-          <a href="#work-title">
-            <span class="flight">
-              <MarmaladeStamp mark="dispersal-falcon-flight" width={74} index={2} style="top:12%;left:22%" />
-            </span>
-            <span>In the index</span>
-          </a>
-          <a href="#screening">
-            <span class="flight">
-              <MarmaladeStamp mark="interruption-bird-stroke" width={160} style="top:26%;left:0" />
-            </span>
-            <span>In the viewfinder</span>
-          </a>
-        </figure>}
+        <figure class="symbol-equations">
+          <div class="equation-heading"><span>01–04 / Visual studies</span><span>Same horse. Different meaning.</span></div>
+          <div class="equation-grid">
+            {equations.map((equation,i) => (
+              <div class="equation">
+                <span class="equation-index">0{i+1}</span>
+                <div class="equation-pair">
+                  <img src={processHorse.file} width={processHorse.width} height={processHorse.height} alt="Painted pink horse" loading="lazy" decoding="async" />
+                  <span class="equation-plus" aria-hidden="true">+</span>
+                  {equation.asset ? <img src={equation.asset.file} width={equation.asset.width} height={equation.asset.height} alt={equation.label} loading="lazy" decoding="async" /> : <span class="equation-horizon" role="img" aria-label="A drawn horizon line"></span>}
+                </div>
+                <p><span aria-hidden="true">= </span>{equation.result}</p>
+              </div>
+            ))}
+          </div>
+          <figcaption>New visual studies using my cutout archive. Same starting point, four different associations. The smoking reference is a study of advertising mythology.</figcaption>
+        </figure>
       </div>
-      <p class="process-sign"><strong>From an electric fence to an artwork.</strong> I photographed a sign, turned it into a vector and began experimenting with it in different artworks. One of those experiments appears in the <a href="#screening">film above</a>.</p>
-      {!sidewaysReady && <figure class="references">
-        <div class="scraps">
-          <Image src={dogDay} alt="A still from Dog Day Afternoon" loading="lazy" />
-          <Image src={lettering} alt="Napoleon beside hand-lettered Neoliberalism" loading="lazy" />
-        </div>
-        <figcaption>From my collection / Dog Day Afternoon (1975), lettering and horse studies.</figcaption>
-        <span class="horses" aria-hidden="true"><MarmaladeStamp mark="interruption-horse-procession" width={260} style="top:0;left:0" /></span>
-      </figure>}
+      <p class="process-sign">The <a href="#screening">film above</a> explores the same idea in motion.</p>
       <p class="build-receipt">For the reel, I used Claude and Python to turn a table of shots into an edit. I framed each shot and reviewed the cut at one frame per second.</p>
     </section>
     <section class="evidence" aria-labelledby="paid-title">
@@ -352,35 +333,22 @@ const work = [
   .process { display:grid; grid-template-columns:1fr 1.14fr; align-items:center; gap:clamp(1.5rem,4vw,3rem); }
   .process-lead { font-weight:600; }
   .process-sign { max-width:68ch; margin:var(--space-m) 0 0; }
-  .process-sign strong { display:block; margin-bottom:.35rem; font-weight:600; }
-  /* Sideways artwork coordinates are relative to the original 3277 × 4096 frame.
-     Its white ground and painted colours belong to the artwork, not the site theme. */
-  .sideways-example { margin:0; min-width:0; width:100%; max-width:30rem; }
-  .sideways-art { position:relative; aspect-ratio:3277/4096; background:#fff; isolation:isolate; overflow:hidden; }
-  .sideways-art img { display:block; position:absolute; max-width:none; }
-  .sideways-main { left:15.3189%; top:8.7402%; width:83.1248%; height:37.4023%; object-fit:cover; }
-  .sideways-detail { left:74.1837%; top:84.2773%; width:12.8929%; height:4.8462%; }
-  .sideways-sketch { position:absolute; left:63.3439%; top:53.4902%; width:27.2389%; height:38.3926%; transform:rotate(-176.7deg); overflow:hidden; background:#ffef00; isolation:isolate; }
-  .sideways-sketch img { left:-378.89%; top:4.64%; width:472.2%; height:120.74%; mix-blend-mode:darken; }
-  .sideways-smile { left:17.7357%; top:55.2852%; width:22.1239%; height:17.7002%; transform:rotate(-15deg); object-fit:cover; }
-  .sideways-example figcaption { margin-top:.65rem; font:400 .8rem/1.5 var(--sans); }
-  .sideways-example figcaption span { display:inline-block; padding:.08rem .35rem; background:#ffef00; color:#111; font-weight:600; }
-  @media(max-width:900px) { .sideways-example { width:min(100%,25rem); margin-top:var(--space-s); } }
-  .birds { margin:0; display:grid; grid-template-columns:1.15fr .85fr 1fr; gap:1rem; align-items:end; }
-  .birds a { display:grid; justify-items:center; gap:.75rem; font:500 .8rem/1.4 var(--sans); text-align:center; }
-  .birds a > span:first-child { display:block; position:relative; width:100%; height:clamp(7rem,12vw,9rem); }
-  .drawings img { position:absolute; height:auto; width:77%; inset:0 auto auto 0; transform:rotate(-7deg); }
-  .drawings img + img { inset:auto 0 0 auto; transform:rotate(7deg); }
-  .birds a:hover > span:last-child { text-decoration:underline 2px; }
-  .flight :global(.stamp--mark) { max-width:100%; }
-  .birds a:nth-child(2) .flight :global(.stamp--mark) { max-width:70%; }
+  .symbol-equations { margin:0; min-width:0; }
+  .equation-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.35rem; padding:.65rem .75rem; background:#ffef00; color:#111; font:500 .68rem/1.4 Cousine,monospace; }
+  .equation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:#252525; border:1px solid #252525; }
+  .equation { background:#faf8f0; color:#171717; padding:clamp(.55rem,1.5vw,1rem); min-width:0; }
+  .equation-index { font:400 .68rem/1 Cousine,monospace; }
+  .equation-pair { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:.25rem; min-height:clamp(4.8rem,10vw,7rem); }
+  .equation-pair img { width:100%; height:clamp(4rem,9vw,6.5rem); object-fit:contain; display:block; mix-blend-mode:multiply; }
+  .equation-plus { font:400 1rem/1 Cousine,monospace; }
+  .equation-horizon { display:block; height:clamp(4rem,9vw,6.5rem); position:relative; }
+  .equation-horizon::before { content:""; position:absolute; top:62%; left:0; right:0; border-top:1px solid #171717; transform:rotate(-2deg); }
+  .equation p { font:italic 400 clamp(1.25rem,2.8vw,2rem)/1 'Instrument Serif',serif; margin:.55rem 0 .15rem; }
+  .symbol-equations figcaption { display:block; margin-top:.65rem; font:400 .76rem/1.5 var(--sans); }
   @media (max-width:900px) {
-    .process { grid-template-columns:1fr; gap:.5rem; }
+    .process { grid-template-columns:1fr; gap:1rem; }
     .process > div { max-width:58ch; }
-    .birds { width:min(100%,30rem); }
-    .birds a > span:first-child { height:clamp(5rem,27vw,9rem); }
-    .birds a { font-size:clamp(.665rem,3vw,.8rem); }
-    .birds { gap:.45rem; }
+    .symbol-equations { width:min(100%,32rem); }
   }
   @media (max-width:700px) {
     .opening-aside { padding-bottom:1rem; }
