@@ -80,7 +80,7 @@ const work = [
   <article class="screening">
     <header class="letter">
       <p class="meta eyebrow">Finn Astle / 2026</p>
-      <h1>For <span class="recipient">{recipient}</span>'s <span>eyes only.</span></h1>
+      <h1>For <span class="recipient">{recipient}'s</span> <span>eyes only.</span></h1>
     </header>
     <div class="opening">
       <figure class="screening-figure">
@@ -116,9 +116,9 @@ const work = [
       <p class="player-status" role="status" data-status></p>
     </figure>
     <div class="opening-aside">
-      <p class="meta">01 / Screening</p>
-      <h2>Film. Words. Paint.</h2>
-      <p>A short reel and <a href="#experiments-title">a few things I've been making</a>.</p>
+      <p class="meta">01 / Creative energy</p>
+      <h2>video, words, image</h2>
+      <p>How it feels when I make and <a href="#experiments-title">the things I made on the way</a>.</p>
       <div class="studio-pair">
         <a href="/work/mays-end"><Image src={canvas} width={820} format="webp" alt="May’s End, a painted harbour scene in the studio" /></a>
         <a href="/work/paper-universe"><Image src={studio} width={400} format="webp" alt="Paper Universe, small works on the studio shelves" /></a>
@@ -129,14 +129,14 @@ const work = [
     <section class="evidence" aria-labelledby="experiments-title">
       <div class="section-intro">
         <div class="studio-label">
-          <p class="meta">02 / Studio experiments</p>
+          <p class="meta">02 / In the lab</p>
           <span aria-hidden="true" class="pair">
             <Image src={tennis} width={96} alt="" loading="lazy" />
             <span class="balance" style={`--drawing:url("${yin.src}")`}></span>
           </span>
         </div>
-        <h2 id="experiments-title">Things I've been making.</h2>
-        <p>Independent concepts, art direction and copywriting.</p>
+        <h2 id="experiments-title">visual experimentation and digital craft</h2>
+        <p>From the mind to the studio to the day to day.</p>
       </div>
       {(experiments.length > 0 || sonoraVideo) && <div class="rail-shell">
         <div class="rail-head"><h3>Independent work</h3><span class="rail-controls"><span class="position" aria-live="polite" aria-atomic="true"></span><button type="button" data-rail-step="-1" aria-label="Previous experiment">←</button><button type="button" data-rail-step="1" aria-label="Next experiment">→</button></span></div>
