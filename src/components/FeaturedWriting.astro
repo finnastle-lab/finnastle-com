@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { formatYear } from '../lib/dates';
 
 // A curated list, never a second feed. The canonical home for every essay is
 // /writing/<slug>; Studio and Lab surface a selection and send readers there.
@@ -21,7 +22,7 @@ const picked = slugs.flatMap((s) => {
   const e = bySlug.get(s);
   return e ? [e] : [];
 });
-const year = (d: Date) => d.getFullYear();
+
 ---
 {picked.length > 0 && (
   <section class="featured">
@@ -30,7 +31,7 @@ const year = (d: Date) => d.getFullYear();
       {picked.map((e) => (
         <li>
           <a href={`/writing/${e.slug}`}>{e.data.title}</a>
-          <span class="featured-year">{year(e.data.pubDate)}</span>
+          <span class="featured-year">{formatYear(e.data.pubDate)}</span>
           {e.data.description && <p class="featured-dek">{e.data.description}</p>}
         </li>
       ))}

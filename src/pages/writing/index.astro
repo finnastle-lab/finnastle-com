@@ -2,14 +2,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
+import { formatDate, machineDate } from '../../lib/dates';
 import sunFlourish from '../../assets/brand/sun-flourish.png';
 const sunFlourishImg = await getImage({ src: sunFlourish, width: 152, format: 'webp' });
 
 const essays = (await getCollection('essays', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-AU', { year: 'numeric', month: 'long', day: 'numeric' });
 
 // Group into eras by year, newest first. The gap between eras is the point:
 // the writing was on this territory in 2020, before the tools caught up.
@@ -48,7 +47,7 @@ const signposts: Record<number, string> = {
               <div class="essay-copy">
                 <a href={`/writing/${e.slug}`} class="essay-title">{e.data.title}</a>
                 {e.data.description && <p class="essay-dek">{e.data.description}</p>}
-                <time class="essay-date" datetime={e.data.pubDate.toISOString()}>{fmt(e.data.pubDate)}</time>
+                <time class="essay-date" datetime={machineDate(e.data.pubDate)}>{formatDate(e.data.pubDate)}</time>
               </div>
             </li>
           ))}
