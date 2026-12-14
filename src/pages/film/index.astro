@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditorialNote from '../../components/EditorialNote.astro';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import { fmtRuntime } from '../../lib/runtime';
@@ -18,8 +19,15 @@ const animations = [
 ];
 ---
 <BaseLayout title="Film" description="Moving-image works made between 2013 and 2018, from animation to film and sculpture." register="art">
-  <h1>Film</h1>
-  <p>Moving-image works made between 2013 and 2018, from animation to film and sculpture.</p>
+  {/* A found INTERMISSION card beside an index of films. The object and the
+      page are about the same thing: the gap between one screening and the
+      next. */}
+  <header class="editorial-note-anchor">
+    <h1>Film</h1>
+    <p>Moving-image works made between 2013 and 2018, from animation to film and sculpture.</p>
+    <EditorialNote image="intermission-lettering" tag="BETWEEN FILMS"
+      alt="INTERMISSION in condensed serif capitals." ink />
+  </header>
 
   <section aria-label="Films">
     {films.map((f, i) => (

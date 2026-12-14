@@ -1,19 +1,46 @@
 ---
 import { getImage } from 'astro:assets';
 import { CUTOUT_IMAGES, type CutoutName } from './home/cutout-images';
+import { COLLECTED, archiveHref } from '../lib/collected';
 
 interface Props {
   image: CutoutName;
   tag: string;
   alt: string;
   ink?: boolean;
+  /** Drop the object name and show the tag alone. For a note whose point is
+      the group it came from rather than the piece. */
+  anonymous?: boolean;
 }
-const { image, tag, alt, ink = false } = Astro.props;
+const { image, tag, alt, ink = false, anonymous = false } = Astro.props;
 const rendered = await getImage({ src: CUTOUT_IMAGES[image], width: 320, format: 'webp' });
+const found = anonymous ? undefined : COLLECTED[image];
+// A mark that spells its own name is captioned by the tag alone.
+const record = found?.selfNaming ? undefined : found;
+const href = archiveHref(record);
+// The window is 7rem wide at most; a mark this small is sized by its own
+// proportions, so the caption sits under the artwork rather than under a fixed
+// box with air trapped beneath a wide, short mark.
+const ratio = rendered.attributes.width / rendered.attributes.height;
 ---
 <figure class:list={['editorial-note', { 'editorial-note--ink': ink }]}>
-  <img src={rendered.src} alt={alt} width={rendered.attributes.width} height={rendered.attributes.height} loading="lazy" decoding="async" />
-  <figcaption>{tag}</figcaption>
+  <img
+    src={rendered.src}
+    alt={alt}
+    width={rendered.attributes.width}
+    height={rendered.attributes.height}
+    style={`aspect-ratio:${ratio.toFixed(4)}`}
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    <span class="editorial-note-tag">{tag}</span>
+    {record && (
+      <span class="editorial-note-object">
+        {href ? <a href={href}>{record.object}</a> : record.object}
+      </span>
+    )}
+  </figcaption>
 </figure>
 
 <style>
@@ -32,6 +59,8 @@ const rendered = await getImage({ src: CUTOUT_IMAGES[image], width: 320, format:
     inset-inline-start: calc(100% + var(--space-m));
     width: 7.5rem;
     margin: 0;
+    /* The object name is a link, so the note takes pointer events now. The
+       image above it does not: it is not the target. */
     pointer-events: none;
   }
   @media (min-width: 56rem) {
@@ -40,8 +69,13 @@ const rendered = await getImage({ src: CUTOUT_IMAGES[image], width: 320, format:
   .editorial-note img {
     display: block;
     width: 100%;
-    height: 7rem;
+    /* Height follows the artwork, capped. A fixed 7rem box with object-fit
+       left a wide, short mark floating at the top of it and the caption
+       stranded 3rem below the thing it captions. */
+    height: auto;
+    max-height: 7rem;
     object-fit: contain;
+    object-position: left top;
     margin: 0;
     filter: grayscale(1);
     mix-blend-mode: var(--ink-blend);
@@ -49,13 +83,35 @@ const rendered = await getImage({ src: CUTOUT_IMAGES[image], width: 320, format:
   .editorial-note--ink img {
     filter: grayscale(1) invert(var(--mark-inv));
   }
+  /* A catalogue annotation: the drawer it came from, then what it is. Ranged
+     left with the artwork above it, not centred under a box. */
   .editorial-note figcaption {
+    display: block;
     margin: var(--space-xs) 0 0;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--line);
     font-family: var(--mono);
     font-size: 0.5625rem;
-    letter-spacing: 0.04em;
-    text-align: center;
+    line-height: 1.5;
     color: var(--graphite);
-    line-height: 1.4;
   }
+  .editorial-note-tag {
+    display: block;
+    letter-spacing: 0.04em;
+  }
+  .editorial-note-object {
+    display: block;
+    margin-top: 0.15rem;
+    /* The name of the thing, a step up from the drawer label above it. */
+    font-size: 0.625rem;
+    color: var(--ink);
+    pointer-events: auto;
+  }
+  .editorial-note-object a {
+    color: inherit;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 140ms ease;
+  }
+  .editorial-note-object a:hover { text-decoration-color: var(--accent); }
 </style>

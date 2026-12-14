@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditorialNote from '../../components/EditorialNote.astro';
 import { getCollection } from 'astro:content';
 
 // Drafts are visible when running `astro dev` so work in progress can be read
@@ -23,9 +24,15 @@ const trueFiction =
   description="Poems and the True Fiction cycle."
   register="art"
 >
-  <h1>Poems</h1>
-
-  <p>Written over years and mostly never shown.</p>
+  {/* Hand-lettered TIME / LESS / NESS against a line about writing done over
+      years. The lettering is the same gesture as the poems: language broken
+      across lines until it means something else. */}
+  <header class="editorial-note-anchor">
+    <h1>Poems</h1>
+    <p>Written over years and mostly never shown.</p>
+    <EditorialNote image="timelessness" tag="HAND-LETTERED"
+      alt="TIME / LESS / NESS, hand-lettered in three stacked lines." />
+  </header>
 
   {hasTrueFiction && (
     <>
