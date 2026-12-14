@@ -3,14 +3,30 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import catalogue from '../../../public/icons/index.json';
 const families = catalogue.families;
 const categories = [...new Set(families.map(f => f.category))].sort();
+
+// The collector's note, where one exists. Every field is optional and an
+// absent field means nothing is recorded: the card renders what is known and
+// nothing in its place. See docs/cutout-record-fields.md.
+type Record = {
+  object?: string; motif?: string; origin?: string;
+  yearCreated?: string; yearCollected?: string; discovery?: string;
+  associations?: string[];
+  relatedWorks?: { where: string; detail?: string; href?: string }[];
+};
+const recordOf = (f: { record?: Record }): Record => f.record ?? {};
+// "1962 · collected 2019", or whichever half is known.
+const dateLine = (r: Record) =>
+  [r.yearCreated, r.yearCollected && `collected ${r.yearCollected}`].filter(Boolean).join(' · ');
 ---
 <BaseLayout title="Collage cutouts" description="Drawn marks, found culture and painted fragments from Finn Astle’s practice." register="art">
   <header class="library-intro">
     <a href="/tools">← Tools</a>
     <p class="eyebrow">Finn Astle / Collected material</p>
     <h1>Collage cutouts</h1>
-    <p class="library-deck">Drawn marks. Found culture. Familiar things, seen differently.</p>
-    <p class="library-description">A selection of painted fragments, printed language and cultural references from my practice. Choose a piece, explore its versions, take a closer look.</p>
+    <h2 class="library-premise">One of Everything.</h2>
+    <p class="library-deck">I collect images, symbols and the little peculiarities of everyday culture.</p>
+    <p class="library-deck">I like to think I'm collecting one of everything. The trouble is, once you've collected a star, you start noticing all the other stars.</p>
+    <p class="library-description">Painted fragments, printed language and cultural references from my practice. Choose a piece, explore its versions, take a closer look.</p>
   </header>
   <div class="library-controls">
     <label class="search-control">Find a piece
@@ -28,13 +44,32 @@ const categories = [...new Set(families.map(f => f.category))].sort();
     {families.map(f => {
       const v = f.variants.find(v => v.id === f.defaultVariant) ?? f.variants[0];
       const sourceUrl = 'url' in v.source ? v.source.url : null;
-      return <figure class="cutout-card" data-family={f.id} data-category={f.category} data-search={[f.title, f.id, f.category, ...f.keywords, ...f.variants.map(v => v.label)].join(' ').toLowerCase()}>
+      return <figure class="cutout-card" id={f.id} data-family={f.id} data-category={f.category} data-search={[f.title, f.id, f.category, ...f.keywords, ...f.variants.map(v => v.label)].join(' ').toLowerCase()}>
         <div class="cutout-frame" data-ground={v.background}>
           <img src={v.file} alt={v.alt} width={v.width} height={v.height} loading="lazy" decoding="async" />
         </div>
         <figcaption>
           <p class="cutout-category">{f.category}</p>
-          <h2>{f.title}</h2>
+          <h3>{f.title}</h3>
+          {(() => {
+            const r = recordOf(f);
+            const dates = dateLine(r);
+            const seen = r.relatedWorks ?? [];
+            if (!r.object && !r.motif && !dates && !r.origin && seen.length === 0) return null;
+            return (
+              <dl class="cutout-record">
+                {r.object && <><dt>Object</dt><dd>{r.object}</dd></>}
+                {r.motif && <><dt>Motif</dt><dd>{r.motif}</dd></>}
+                {r.origin && <><dt>Origin</dt><dd>{r.origin}</dd></>}
+                {dates && <><dt>Date</dt><dd>{dates}</dd></>}
+                {seen.length > 0 && (
+                  <><dt>Seen in</dt><dd>{seen.map((w, i) => (
+                    <>{i > 0 && ', '}{w.href ? <a href={w.href}>{w.where}</a> : w.where}</>
+                  ))}</dd></>
+                )}
+              </dl>
+            );
+          })()}
           {f.variants.length > 1 ? <label class="variant-control" for={`version-${f.id}`}>Version <span>{f.variants.length}</span>
             <select id={`version-${f.id}`} class="variant-select" aria-label={`Version of ${f.title}`}>
               {f.variants.map(item => <option value={item.id} selected={item.id === v.id}>{item.label}</option>)}
@@ -104,8 +139,15 @@ const categories = [...new Set(families.map(f => f.category))].sort();
   .eyebrow, .cutout-category, .library-count { font-family: var(--sans); font-size: .75rem; letter-spacing: .04em; }
   .eyebrow { margin-top: 2rem; text-transform: uppercase; }
   .library-intro h1 { margin-bottom: 1rem; }
-  .library-deck { font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.4; }
-  .library-description { max-width: 40rem; color: var(--graphite); }
+  /* The premise, stated once and quietly. The display voice is for the line
+     itself; the paragraphs under it are prose, not a second headline. */
+  .library-premise {
+    font: italic 400 clamp(1.5rem, 3vw, 2.1rem)/1.1 var(--serif);
+    margin: 0 0 .9rem;
+  }
+  .library-deck { max-width: 34rem; line-height: 1.6; }
+  .library-deck + .library-deck { margin-top: -.4rem; }
+  .library-description { max-width: 40rem; margin-top: 1.4rem; color: var(--graphite); font-size: .9rem; }
   .library-controls { display: flex; gap: 1rem; flex-wrap: wrap; padding-block: 1rem; border-block: 1px solid var(--line); }
   .library-controls label { display: flex; flex-direction: column; gap: .45rem; font: .75rem var(--sans); flex: 1 1 10rem; }
   .library-controls .search-control { flex: 2 1 16rem; }
@@ -113,7 +155,14 @@ const categories = [...new Set(families.map(f => f.category))].sort();
   input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .library-count { margin-block: 1.25rem; }
   .cutout-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 2rem 1.25rem; }
-  .cutout-card { margin: 0; min-width: 0; }
+  /* Each piece is addressable: /tools/collage-cutouts#billboard-spokane is
+     what the margin notes link to. The offset clears the sticky masthead. */
+  .cutout-card { margin: 0; min-width: 0; display: flex; flex-direction: column; scroll-margin-top: 5.5rem; }
+  .cutout-card:target .cutout-frame { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .cutout-card figcaption { display: flex; flex-direction: column; flex: 1; }
+  /* The actions sit on the floor of the card, so every Download in a row lines
+     up whatever the title and record above it are doing. */
+  .cutout-card .asset-actions { margin-top: auto; }
   .cutout-card[hidden], .asset-source[hidden], .library-empty[hidden] { display: none; }
   .cutout-frame { aspect-ratio: 1; display: grid; place-items: center; padding: 1rem; border: 1px solid var(--line); box-sizing: border-box; overflow: hidden; }
   .cutout-frame[data-ground="light"] { background: #f2efe8; }
@@ -122,11 +171,36 @@ const categories = [...new Set(families.map(f => f.category))].sort();
   .cutout-frame img { display: block; width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: contain; }
   figcaption { padding-top: .8rem; }
   .cutout-category { margin: 0 0 .3rem; color: var(--graphite); font-size: .65rem; }
-  .cutout-card h2 { font: 500 1rem/1.35 var(--sans); margin: 0 0 .8rem; min-height: 2.7em; }
+  .cutout-card h3 {
+    font: 500 1rem/1.35 var(--sans); margin: 0 0 .5rem;
+    /* No min-height. Holding every title to 2.7em opened a gap under the short
+       ones; the card is a column now, so the rows line up from the bottom
+       without reserving space nothing is going to fill. */
+    text-transform: none; letter-spacing: 0; color: var(--ink);
+  }
+
+  /* The collector's note. Only the fields that exist are rendered, so a piece
+     with nothing recorded shows nothing rather than a row of blanks. */
+  .cutout-record {
+    margin: 0 0 .7rem;
+    font: .68rem/1.5 var(--mono);
+    color: var(--graphite);
+  }
+  /* Stacked, not a label column. A card is about 210px wide and a two-column
+     record spent 4.6rem of it on the word SEEN IN and wrapped the answer onto
+     three lines. */
+  .cutout-record dt {
+    text-transform: uppercase; letter-spacing: .05em; font-size: .9em;
+    opacity: .75;
+  }
+  .cutout-record dt + dd { margin: 0 0 .35rem; }
+  .cutout-record dd:last-child { margin-bottom: 0; }
+  .cutout-record a { color: inherit; text-decoration: none; }
+  .cutout-record a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .18em; }
   .variant-control { display: block; font: .7rem var(--sans); }
   .variant-control span { color: var(--graphite); float: right; }
   .variant-control select { display: block; margin-top: .35rem; }
-  .single-version { font: .75rem var(--sans); color: var(--graphite); min-height: 64px; margin: 0; display: flex; align-items: center; }
+  .single-version { font: .75rem var(--sans); color: var(--graphite); margin: 0; }
   .asset-actions { display: flex; justify-content: space-between; gap: .5rem; padding-top: .65rem; font: .75rem var(--sans); }
   .asset-actions a { display: inline-flex; align-items: center; min-height: 44px; }
   .library-note { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 3rem; color: var(--graphite); font: .75rem/1.5 var(--sans); }
