@@ -22,10 +22,10 @@ const cutout = (id:string) => {
 };
 const processHorse = cutout('digital-horse-running-pink');
 const equations = [
-  { label:'Car', result:'Horsepower', asset:cutout('blue-sedan-car') },
+  { label:'Painted red sports car', result:'Horsepower', asset:{file:'/review/marmalade/process-car.png',width:768,height:486} },
   { label:'Chequered strip', result:'A day at the races', asset:cutout('checkered-flag') },
-  { label:'Horizon', result:'Freedom', asset:null },
-  { label:'Archival smoking imagery', result:'Americana', asset:cutout('cool-smoking') },
+  { label:'Graphic setting sun', result:'Freedom', asset:{file:'/review/marmalade/process-sunset.png',width:768,height:327} },
+  { label:'Painted cigarette', result:'Americana', asset:{file:'/review/marmalade/process-cigarette.png',width:768,height:139} },
 ];
 const recipient = 'Marmalade';
 import MarmaladeStamp from '../../components/MarmaladeStamp.astro';
