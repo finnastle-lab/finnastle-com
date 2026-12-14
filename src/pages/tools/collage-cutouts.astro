@@ -26,7 +26,9 @@ const dateLine = (r: Record) =>
     <h2 class="library-premise">One of Everything.</h2>
     <p class="library-deck">I collect images, symbols and the little peculiarities of everyday culture.</p>
     <p class="library-deck">I like to think I'm collecting one of everything. The trouble is, once you've collected a star, you start noticing all the other stars.</p>
-    <p class="library-description">Painted fragments, printed language and cultural references from my practice. Choose a piece, explore its versions, take a closer look.</p>
+    {/* The premise above already says what the material is. This line is the
+        instruction and nothing else. */}
+    <p class="library-description">Choose a piece, explore its versions, take a closer look.</p>
   </header>
   <div class="library-controls">
     <label class="search-control">Find a piece
@@ -136,6 +138,7 @@ const dateLine = (r: Record) =>
 </script>
 <style>
   .library-intro { max-width: 48rem; margin-bottom: 2.5rem; }
+  @media (max-width: 500px) { .library-intro { margin-bottom: 1.75rem; } }
   .eyebrow, .cutout-category, .library-count { font-family: var(--sans); font-size: .75rem; letter-spacing: .04em; }
   .eyebrow { margin-top: 2rem; text-transform: uppercase; }
   .library-intro h1 { margin-bottom: 1rem; }
