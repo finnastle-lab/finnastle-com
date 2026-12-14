@@ -25,3 +25,52 @@ for(const family of c.families){
  }
 }
 console.log(`Validated ${c.familyCount} families, ${c.count} variants and all Figma master hashes.`);
+
+// --- Optional `record` (schemaVersion 3) -------------------------------------
+// The record is the collector's note on a piece: what it depicts, what family
+// of symbol it belongs to, where it came from and where it has been used. Every
+// field is optional, and an absent field means nothing is recorded — never
+// "unknown, fill it in later with a guess". These assertions exist to keep that
+// true: an unknown key, an empty string or a placeholder fails the build rather
+// than reaching the page as invented provenance.
+const RECORD_FIELDS = new Set([
+ 'object','motif','associations','origin','yearCreated','yearCollected','discovery','relatedWorks',
+]);
+const PLACEHOLDERS = new Set(['unknown','n/a','na','tbc','tbd','?','-','—','circa','various']);
+const text = (v, where) => {
+ assert.equal(typeof v, 'string', `${where} must be a string`);
+ assert.equal(v, v.trim(), `${where} has stray whitespace`);
+ assert(v.length > 0, `${where} is empty — omit the field instead`);
+ assert(!PLACEHOLDERS.has(v.toLowerCase()), `${where} is a placeholder ("${v}") — omit the field instead`);
+};
+let records = 0, works = 0;
+for (const family of c.families) {
+ const r = family.record;
+ if (r === undefined) continue;
+ records++;
+ assert(r && typeof r === 'object' && !Array.isArray(r), `${family.id}: record must be an object`);
+ assert(Object.keys(r).length > 0, `${family.id}: empty record — omit it instead`);
+ for (const key of Object.keys(r)) {
+  assert(RECORD_FIELDS.has(key), `${family.id}: unknown record field "${key}"`);
+ }
+ for (const key of ['object','motif','origin','yearCreated','yearCollected','discovery']) {
+  if (key in r) text(r[key], `${family.id}.record.${key}`);
+ }
+ if ('associations' in r) {
+  assert(Array.isArray(r.associations) && r.associations.length > 0, `${family.id}: associations must be a non-empty array`);
+  r.associations.forEach((a, i) => text(a, `${family.id}.record.associations[${i}]`));
+ }
+ if ('relatedWorks' in r) {
+  assert(Array.isArray(r.relatedWorks) && r.relatedWorks.length > 0, `${family.id}: relatedWorks must be a non-empty array`);
+  r.relatedWorks.forEach((w, i) => {
+   works++;
+   const at = `${family.id}.record.relatedWorks[${i}]`;
+   for (const key of Object.keys(w)) assert(['where','detail','href'].includes(key), `${at}: unknown key "${key}"`);
+   text(w.where, `${at}.where`);
+   if ('detail' in w) text(w.detail, `${at}.detail`);
+   // A related work points at a page of this site, so the link can be checked.
+   if ('href' in w) assert(/^\//.test(w.href), `${at}.href must be a site-relative path`);
+  });
+ }
+}
+console.log(`Validated ${records} records and ${works} related-work references.`);

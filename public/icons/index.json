@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "name": "Finn Astle cutout library",
   "count": 131,
   "familyCount": 110,
@@ -536,7 +536,16 @@
           "background": "light"
         }
       ],
-      "defaultVariant": "clipping-collage-botanical-mixed"
+      "defaultVariant": "clipping-collage-botanical-mixed",
+      "record": {
+        "relatedWorks": [
+          {
+            "where": "FA Design System",
+            "detail": "Motif plate",
+            "href": "/tools/design-system"
+          }
+        ]
+      }
     },
     {
       "id": "bottlebrush-flower",
@@ -958,7 +967,26 @@
           "background": "light"
         }
       ],
-      "defaultVariant": "billboard-spokane"
+      "defaultVariant": "billboard-spokane",
+      "record": {
+        "relatedWorks": [
+          {
+            "where": "Homepage margin",
+            "detail": "CAMPAIGNS rotation",
+            "href": "/"
+          },
+          {
+            "where": "Homepage footer",
+            "detail": "Wordmark field",
+            "href": "/"
+          },
+          {
+            "where": "Studio",
+            "detail": "Editorial note",
+            "href": "/studio"
+          }
+        ]
+      }
     },
     {
       "id": "drag-race-dragway",
@@ -1614,7 +1642,16 @@
           "background": "light"
         }
       ],
-      "defaultVariant": "hopelessness-paper"
+      "defaultVariant": "hopelessness-paper",
+      "record": {
+        "relatedWorks": [
+          {
+            "where": "Homepage margin",
+            "detail": "WORDS + FORM rotation",
+            "href": "/"
+          }
+        ]
+      }
     },
     {
       "id": "running-horse",
@@ -2002,7 +2039,16 @@
           "background": "light"
         }
       ],
-      "defaultVariant": "ned-kelly"
+      "defaultVariant": "ned-kelly",
+      "record": {
+        "relatedWorks": [
+          {
+            "where": "Homepage margin",
+            "detail": "BRAND + CULTURE rotation",
+            "href": "/"
+          }
+        ]
+      }
     },
     {
       "id": "ned-kelly-2",
@@ -2088,7 +2134,16 @@
           "background": "light"
         }
       ],
-      "defaultVariant": "sun-newspaper"
+      "defaultVariant": "sun-newspaper",
+      "record": {
+        "relatedWorks": [
+          {
+            "where": "FA Design System",
+            "detail": "Motif plate",
+            "href": "/tools/design-system"
+          }
+        ]
+      }
     },
     {
       "id": "mark-figures-tangled-dripping",
@@ -2522,7 +2577,16 @@
           "background": "light"
         }
       ],
-      "defaultVariant": "digital-horse-running-pink"
+      "defaultVariant": "digital-horse-running-pink",
+      "record": {
+        "relatedWorks": [
+          {
+            "where": "FA Design System",
+            "detail": "Motif plate",
+            "href": "/tools/design-system"
+          }
+        ]
+      }
     },
     {
       "id": "pool-balls-triangle",
@@ -3264,7 +3328,26 @@
           "background": "light"
         }
       ],
-      "defaultVariant": "super-starliner"
+      "defaultVariant": "super-starliner",
+      "record": {
+        "relatedWorks": [
+          {
+            "where": "Homepage margin",
+            "detail": "WORDS + FORM rotation",
+            "href": "/"
+          },
+          {
+            "where": "Homepage footer",
+            "detail": "Wordmark field",
+            "href": "/"
+          },
+          {
+            "where": "Fearless Answers",
+            "detail": "Editorial note",
+            "href": "/studio/fearless-answers"
+          }
+        ]
+      }
     },
     {
       "id": "photo-bottle-sauce-diamond",
@@ -3414,7 +3497,16 @@
           "background": "light"
         }
       ],
-      "defaultVariant": "timelessness-paper"
+      "defaultVariant": "timelessness-paper",
+      "record": {
+        "relatedWorks": [
+          {
+            "where": "Homepage margin",
+            "detail": "WORDS + FORM rotation",
+            "href": "/"
+          }
+        ]
+      }
     },
     {
       "id": "nude-figure-olympian",
@@ -3661,7 +3753,21 @@
           "background": "light"
         }
       ],
-      "defaultVariant": "union-lettering"
+      "defaultVariant": "union-lettering",
+      "record": {
+        "relatedWorks": [
+          {
+            "where": "Homepage margin",
+            "detail": "WORDS + FORM rotation",
+            "href": "/"
+          },
+          {
+            "where": "Homepage footer",
+            "detail": "Wordmark field",
+            "href": "/"
+          }
+        ]
+      }
     },
     {
       "id": "oil-companies-in-a-desert",
@@ -4642,5 +4748,6 @@
       "bytes": 26356,
       "familyId": "lady-swimming-comic"
     }
-  ]
+  ],
+  "recordNote": "Optional `record` on a family: object, motif, keywords, associations, origin, yearCreated, yearCollected, discovery, relatedWorks. Every field is optional and absence means not recorded, never unknown-but-guessable. Nothing here is inferred: a date, an origin or a circumstance is written only from something Finn knows. relatedWorks is read off the site itself. See public/icons/README.md."
 }
