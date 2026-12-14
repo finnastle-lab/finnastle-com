@@ -1,0 +1,478 @@
+{
+  "project": "Marmalade opening screen — artwork layer",
+  "date": "2026-12-13",
+  "brief": "01_ART/art-edits/2026-12-13-marmalade-opening-screen-art-brief.md",
+  "owns": "Original artwork, cutouts, hand marks. Not the viewfinder, not the print graphics, not the composition.",
+  "sourceFile": "Figma Studio File, key qyEFUAVCyOfiHMK2spNi2D, page FA_cutouts (1082:2)",
+  "deviceCount": 14,
+  "fileCount": 25,
+  "grounds": {
+    "light": "#faf9f6",
+    "dark": "#121211",
+    "accent": "#e5451a / #E5451A"
+  },
+  "fieldNotes": [
+    "A device is one fragment. Where a device ships several files (the falcon's four positions, the two shooting stars) they are instances of one mark, not separate fragments.",
+    "groundMethod says how each device survives the theme toggle: reverse-file means load fileDark on #121211, currentColor means the SVG takes the page ink, as-is means one file works on both.",
+    "Nothing here hardcodes a token colour. The only fixed colours are the ones Finn painted: the orange indicator dot, the orange tab, the magenta registration strokes and the flame.",
+    "minSize is the size below which the mark stops reading, measured by rendering it. maxSize is half the exported long edge, so every PNG is at 2x its largest intended use.",
+    "The three instrument fragments come off one 1080x1080 sheet and cannot go larger without a rescan of the original drawing."
+  ],
+  "fragments": [
+    {
+      "id": "fa-imprint",
+      "title": "FA sunmark, closing impression",
+      "file": "marmalade-fa-imprint.svg",
+      "source": {
+        "figmaNodeId": "2541:1822",
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2541-1822",
+        "derivation": "Original transparent Figma SVG, no background frame."
+      },
+      "groundMethod": "currentColor",
+      "role": "signature",
+      "minSize": 32,
+      "maxSize": 80,
+      "format": "svg",
+      "nativePx": [580,405]
+    },
+    {
+      "id": "instrument-film-cell",
+      "file": "marmalade-instrument-film-cell.png",
+      "fileDark": "marmalade-instrument-film-cell-reverse.png",
+      "title": "Film cell with painted gate",
+      "source": {
+        "figmaNodeId": "1082:10",
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=1082-10",
+        "originalName": "fa | black outlined rectangular frame | 2026-06 | RAW | #cutout",
+        "section": "FA_cutouts / 10 · To review — unnamed assets",
+        "derivation": "cut from the 1080×1080 source bitmap behind that node, which holds four separate drawn marks; white paper keyed to alpha by luminance with saturation rescuing the paint"
+      },
+      "role": "instrument",
+      "markType": "brush outline, hand-drawn perforations, painted gate, scan grain",
+      "exit": "retracts",
+      "minSize": 72,
+      "maxSize": 135,
+      "ground": "either",
+      "groundMethod": "reverse-file",
+      "interruptsGrid": true,
+      "notes": "35mm cell drawn freehand: irregular perforations top and bottom, light strips left and right, an orange indicator dot top-left, an abstract painted image in the gate. The one fragment that is already an instrument and already holds a picture. On the reverse the black body goes to paper and it reads as a negative.",
+      "format": "png",
+      "nativePx": [
+        270,
+        262
+      ],
+      "bytesKb": 51.2
+    },
+    {
+      "id": "instrument-slide-frame",
+      "file": "marmalade-instrument-slide-frame.png",
+      "fileDark": "marmalade-instrument-slide-frame-reverse.png",
+      "title": "Empty slide frame with sprocket strip",
+      "source": {
+        "figmaNodeId": "1082:10",
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=1082-10",
+        "originalName": "fa | black outlined rectangular frame | 2026-06 | RAW | #cutout",
+        "section": "FA_cutouts / 10 · To review — unnamed assets",
+        "derivation": "second mark cut from the same 1080×1080 sheet"
+      },
+      "role": "instrument",
+      "markType": "brush outline, drawn perforation strip, orange tab",
+      "exit": "retracts",
+      "minSize": 90,
+      "maxSize": 205,
+      "ground": "either",
+      "groundMethod": "reverse-file",
+      "interruptsGrid": true,
+      "notes": "An empty gate. Nothing in it. It is the fragment whose absence the reel fills. Hand-drawn, so it should sit at a few degrees off whatever the viewfinder layer is doing; if the design chat's framing brackets land in the same region, drop this one rather than stack two frames.",
+      "format": "png",
+      "nativePx": [
+        325,
+        410
+      ],
+      "bytesKb": 75.1
+    },
+    {
+      "id": "instrument-leader-three",
+      "file": "marmalade-instrument-leader-three.png",
+      "fileDark": "marmalade-instrument-leader-three-reverse.png",
+      "title": "Countdown numeral 3",
+      "source": {
+        "figmaNodeId": "1082:10",
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=1082-10",
+        "originalName": "fa | black outlined rectangular frame | 2026-06 | RAW | #cutout",
+        "section": "FA_cutouts / 10 · To review — unnamed assets",
+        "derivation": "third mark cut from the same 1080×1080 sheet"
+      },
+      "role": "letterform",
+      "markType": "fat brush outline, drawn numeral",
+      "exit": "lifts",
+      "minSize": 32,
+      "maxSize": 200,
+      "ground": "either",
+      "groundMethod": "reverse-file",
+      "interruptsGrid": false,
+      "notes": "A film leader counts 3, 2, 1. This is the 3, in his hand, drawn years before anybody asked the boards to behave like a camera. Exit wants to be a hard cut on one frame rather than an ease.",
+      "format": "png",
+      "nativePx": [
+        200,
+        400
+      ],
+      "bytesKb": 22.0
+    },
+    {
+      "id": "signature-fa-sun",
+      "file": "marmalade-signature-fa-sun.svg",
+      "title": "FA sun stamp",
+      "source": {
+        "repoPath": "04_WORK/website/src/assets/brand/fa-sunmark/fa-sunmark-dark.svg",
+        "originalName": "fa-sunmark-dark.svg (canonical, confirmed by Finn 2026-10-22)",
+        "derivation": "all 23 path d attributes byte-identical to the canonical file; fills swapped to currentColor and the no-op clipPath dropped. Geometry untouched."
+      },
+      "role": "signature",
+      "markType": "vector stamp",
+      "exit": "scatters",
+      "minSize": 18,
+      "maxSize": 48,
+      "ground": "either",
+      "groundMethod": "currentColor",
+      "interruptsGrid": false,
+      "placement": "6 to 9 instances, two sizes only (about 18px and about 40px), scattered with no alignment, never larger than the smallest artwork fragment on screen, never in a corner or margin where it would read as a credit line. The May boards use 13 on one board at two sizes.",
+      "notes": "Rhythm and texture, not an authorship mark. Below 18px it collapses to a blob.",
+      "format": "svg",
+      "nativePx": [
+        458,
+        319
+      ],
+      "bytesKb": 19.9
+    },
+    {
+      "id": "interruption-bird-stroke",
+      "file": "marmalade-interruption-bird-stroke.png",
+      "fileDark": "marmalade-interruption-bird-stroke-reverse.png",
+      "title": "Bird, with its two targets",
+      "source": {
+        "figmaNodeId": "2807:420",
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2807-420",
+        "originalName": "bird with targets",
+        "section": "FA_cutouts",
+        "derivation": "whole node, raw bitmap with its own alpha. Trimmed and downscaled only, nothing cropped out of a larger composite."
+      },
+      "role": "interruption",
+      "markType": "broad dry-brush gesture, two small painted birds",
+      "exit": "slides",
+      "minSize": 120,
+      "maxSize": 420,
+      "ground": "either",
+      "groundMethod": "reverse-file",
+      "interruptsGrid": true,
+      "notes": "Two strokes, one gesture, wider than the phone. The complete bird: it closes at the right tip rather than running off a crop edge. The two small magenta birds inside it rhyme with the registration strokes without sharing a pixel with them. Finn separated this from the old composite on 2026-12-13; the earlier version in this folder was a crop and has been replaced.",
+      "format": "png",
+      "nativePx": [
+        840,
+        328
+      ],
+      "bytesKb": 116.0
+    },
+    {
+      "id": "interruption-horse-procession",
+      "file": "marmalade-interruption-horse-procession.png",
+      "fileDark": "marmalade-interruption-horse-procession-reverse.png",
+      "title": "Horse procession",
+      "source": {
+        "figmaNodeId": "2253:3238",
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2253-3238",
+        "repoPath": "04_WORK/website/src/assets/cutouts/horses-procession.png",
+        "originalName": "horses-procession (catalogue family horse-procession, Animals & flora)",
+        "derivation": "trimmed to content, downscaled to 780px long edge"
+      },
+      "role": "interruption",
+      "markType": "fine dry ink line, one figure repeated in four positions",
+      "exit": "slides",
+      "minSize": 220,
+      "maxSize": 340,
+      "ground": "either",
+      "groundMethod": "reverse-file",
+      "interruptsGrid": true,
+      "notes": "A motion study drawn by hand: one horse, four moments, left to right. Hairline work, so it is the fragment with the highest floor. Below 220px the horses are specks.",
+      "format": "png",
+      "nativePx": [
+        780,
+        233
+      ],
+      "bytesKb": 87.0
+    },
+    {
+      "id": "letterform-restlessness",
+      "file": "marmalade-letterform-restlessness.png",
+      "fileDark": "marmalade-letterform-restlessness-reverse.png",
+      "title": "REST / LESS / NESS",
+      "source": {
+        "figmaNodeId": "2233:2927",
+        "figmaNodeIdDark": "2233:2928",
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2233-2927",
+        "repoPath": "04_WORK/website/src/assets/cutouts/restlessness-black.png",
+        "originalName": "REST / LESS / NESS — hand-lettered — 3 versions (FA_cutouts frame 2376:6)",
+        "section": "FA_cutouts / 01 · Typography",
+        "derivation": "both polarities already existed in the repo; trimmed and downscaled only"
+      },
+      "role": "letterform",
+      "markType": "marker lettering",
+      "exit": "tears",
+      "minSize": 90,
+      "maxSize": 240,
+      "ground": "either",
+      "groundMethod": "reverse-file",
+      "interruptsGrid": false,
+      "notes": "Three words stacked and used as one block of ink. Do not set it as a line of type or align it to anything.",
+      "format": "png",
+      "nativePx": [
+        560,
+        549
+      ],
+      "bytesKb": 104.8
+    },
+    {
+      "id": "figure-seated",
+      "file": "marmalade-figure-seated.png",
+      "fileDark": "marmalade-figure-seated-reverse.png",
+      "title": "Seated figure",
+      "source": {
+        "figmaNodeId": "2120:1997",
+        "figmaNodeIdDark": "2120:1998",
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2120-1997",
+        "repoPath": "04_WORK/website/src/assets/cutouts/seated-figure-black.png",
+        "originalName": "fa | sitting-nude | undated | RAW | #cutout (FA_cutouts 2750:15641)",
+        "section": "FA_cutouts / 09 · Figures",
+        "derivation": "both polarities already existed in the repo; trimmed and downscaled only"
+      },
+      "role": "figure",
+      "markType": "fine ink contour, broken line",
+      "exit": "lifts",
+      "minSize": 44,
+      "maxSize": 120,
+      "ground": "either",
+      "groundMethod": "reverse-file",
+      "interruptsGrid": false,
+      "notes": "The one body in the set. Small, placed like a focus point rather than a subject.",
+      "format": "png",
+      "nativePx": [
+        149,
+        240
+      ],
+      "bytesKb": 38.3
+    },
+    {
+      "id": "dispersal-falcon-flight",
+      "file": "marmalade-dispersal-falcon-flight-01.png",
+      "files": [
+        "marmalade-dispersal-falcon-flight-01.png",
+        "marmalade-dispersal-falcon-flight-02.png",
+        "marmalade-dispersal-falcon-flight-03.png",
+        "marmalade-dispersal-falcon-flight-04.png"
+      ],
+      "title": "Falcon, four flight positions",
+      "source": {
+        "figmaNodeId": "2709:12426",
+        "figmaNodeIds": [
+          "2709:12426",
+          "2709:12427",
+          "2709:12428",
+          "2709:12429"
+        ],
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2709-12426",
+        "originalName": "Bird / Bird 2 — white-filled silhouette / Bird 3 / Bird 4",
+        "section": "FA_cutouts / illustration, finn drawn, Landscapes and cloud",
+        "derivation": "raw source bitmaps pulled with their own alpha; trimmed and downscaled only"
+      },
+      "role": "dispersal",
+      "markType": "pen contour with stipple, white-filled silhouette",
+      "exit": "disperses",
+      "minSize": 28,
+      "maxSize": 90,
+      "ground": "either",
+      "groundMethod": "as-is",
+      "interruptsGrid": false,
+      "placement": "4 to 8 instances drawn from the four positions, loose cluster, mixed sizes within the range, rotations allowed.",
+      "notes": "Same falcon as the pen drawing fa | ink falcon bird sun (1082:68), cut into four attitudes. The only fragment whose subject is its own exit verb. Reads on both grounds unchanged because the bodies are white-filled and the outline is black.",
+      "format": "png",
+      "nativePx": [
+        148,
+        180
+      ],
+      "bytesKb": 39.4
+    },
+    {
+      "id": "dispersal-shooting-star",
+      "file": "marmalade-dispersal-shooting-star-01.svg",
+      "files": [
+        "marmalade-dispersal-shooting-star-01.svg",
+        "marmalade-dispersal-shooting-star-02.svg"
+      ],
+      "title": "Shooting star, two",
+      "source": {
+        "figmaNodeId": "2709:7874",
+        "figmaNodeIds": [
+          "2709:7874",
+          "2709:7876"
+        ],
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2709-7874",
+        "originalName": "Shooting star silhouette 1 / Shooting star silhouette 2",
+        "section": "FA_cutouts / illustration, finn drawn, Landscapes and cloud",
+        "derivation": "exported as vector from Figma; fills set to currentColor, fixed width/height stripped, viewBox kept"
+      },
+      "role": "dispersal",
+      "markType": "vector silhouette, drawn",
+      "exit": "slides",
+      "minSize": 28,
+      "maxSize": 120,
+      "ground": "either",
+      "groundMethod": "currentColor",
+      "interruptsGrid": false,
+      "notes": "Direction is built into the shape, so these leave along their own axis. True vectors, so they take the page ink and the theme toggle for free.",
+      "format": "svg",
+      "nativePx": [
+        652,
+        254
+      ],
+      "bytesKb": 9.3
+    },
+    {
+      "id": "target-registration-strokes",
+      "file": "marmalade-target-registration-strokes.png",
+      "title": "Painted registration strokes",
+      "source": {
+        "figmaNodeId": "2808:420",
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2808-420",
+        "originalName": "target",
+        "section": "FA_cutouts",
+        "derivation": "whole node, raw bitmap with its own alpha. Trimmed and downscaled only."
+      },
+      "role": "instrument",
+      "markType": "wet opaque paint, four strokes and a block",
+      "exit": "retracts",
+      "minSize": 70,
+      "maxSize": 240,
+      "ground": "either",
+      "groundMethod": "as-is",
+      "interruptsGrid": true,
+      "notes": "A crop target painted by hand: a cream block with four strokes radiating off its top, left, right and bottom edges. Clean on both grounds, and on #121211 it reads tighter. Finn is writing a Figma brief to split these into four individually reusable targets; until that lands this ships as one mark.",
+      "format": "png",
+      "nativePx": [
+        480,
+        468
+      ],
+      "bytesKb": 54.6
+    },
+    {
+      "id": "interruption-horse-crosses",
+      "file": "marmalade-interruption-horse-crosses.png",
+      "title": "Horse under registration crosses",
+      "source": {
+        "figmaNodeId": "2801:524",
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2801-524",
+        "originalName": "Object [Vectorized]",
+        "section": "FA_cutouts / 16 · Horse studies — black and white with red crosses",
+        "derivation": "vectorised in the file already; rendered from its 1278-path SVG and rotated 90 degrees clockwise, because the viewBox is laid out landscape and the drawing is portrait. No raster source exists for this one."
+      },
+      "role": "interruption",
+      "markType": "bold brush fill and line, magenta crosses painted over the subject",
+      "exit": "lifts",
+      "minSize": 150,
+      "maxSize": 300,
+      "ground": "either",
+      "groundMethod": "as-is",
+      "interruptsGrid": true,
+      "notes": "The scale jump the May boards run on: a large solid figure beside marks a tenth its size. The only fragment where the registration mark is painted on the subject rather than beside it. No reverse on purpose. Sending its neutral ink to paper wipes the line work inside the white body; on #121211 the ink drops into the ground and the figure carries as a white mass with the crosses still on it.",
+      "format": "png",
+      "nativePx": [
+        494,
+        600
+      ],
+      "bytesKb": 153.9
+    },
+    {
+      "id": "accent-flame",
+      "file": "marmalade-accent-flame.png",
+      "title": "Flame",
+      "source": {
+        "figmaNodeId": "2007:115",
+        "figmaUrl": "https://figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2007-115",
+        "repoPath": "04_WORK/website/src/assets/cutouts/falling-angel.png",
+        "originalName": "falling-angel (catalogue family falling-angel, Symbols & belief)",
+        "derivation": "matted out of falling-angel by saturation; the white wing it sat on is not included"
+      },
+      "role": "accent",
+      "markType": "loose wet colour over a red scribble",
+      "exit": "disperses",
+      "minSize": 44,
+      "maxSize": 120,
+      "ground": "either",
+      "groundMethod": "as-is",
+      "interruptsGrid": false,
+      "notes": "The one saturated hit. Orange and vermilion already, so it sits with the reel's #E5451A without being recoloured. One instance only; a second one and the field stops being monochrome plus a guest.",
+      "format": "png",
+      "nativePx": [
+        240,
+        162
+      ],
+      "bytesKb": 19.7
+    },
+    {
+      "id": "ink-d",
+      "file": "marmalade-ink-d.svg",
+      "title": "D ink drawing",
+      "source": {
+        "figmaNodeId": "2851:58",
+        "figmaUrl": "https://www.figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2851-58"
+      },
+      "role": "interruption",
+      "minSize": 32,
+      "maxSize": 120,
+      "ground": "either",
+      "groundMethod": "currentColor",
+      "format": "svg",
+      "nativePx": [
+        517,
+        377
+      ]
+    },
+    {
+      "id": "ink-swoosh",
+      "file": "marmalade-ink-swoosh.svg",
+      "title": "Swoosh ink drawing",
+      "source": {
+        "figmaNodeId": "2848:58",
+        "figmaUrl": "https://www.figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2848-58"
+      },
+      "role": "interruption",
+      "minSize": 55,
+      "maxSize": 180,
+      "ground": "either",
+      "groundMethod": "currentColor",
+      "format": "svg",
+      "nativePx": [
+        1187,
+        478
+      ]
+    },
+    {
+      "id": "nicotine-warning",
+      "file": "marmalade-nicotine-warning.svg",
+      "title": "Nicotine warning label",
+      "source": {
+        "figmaNodeId": "2853:58",
+        "figmaUrl": "https://www.figma.com/design/qyEFUAVCyOfiHMK2spNi2D/Studio-File?node-id=2853-58"
+      },
+      "role": "interruption",
+      "minSize": 160,
+      "maxSize": 380,
+      "ground": "either",
+      "groundMethod": "as-is",
+      "format": "svg",
+      "nativePx": [
+        1177,
+        232
+      ]
+    }
+  ]
+}
