@@ -213,7 +213,24 @@ const cases = await Promise.all(
     const target = items.find((d) => d.id === id);
     if (!target) return;
     target.open = true;
-    target.scrollIntoView({ block: 'start' });
+    // Align on the next frame, not this one: the case has only just been
+    // opened and its own box has not been laid out yet, so scrolling now put
+    // the title under the sticky masthead. scroll-margin-top on the details
+    // is what clears it.
+    const align = () => target.scrollIntoView({ block: 'start' });
+    align();
+    requestAnimationFrame(align);
+    // A hero that is still decoding changes the height of everything under it.
+    // Re-align when it lands, unless the reader has started scrolling for
+    // themselves, in which case the page is no longer ours to move.
+    const hero = target.querySelector('img');
+    if (hero && !hero.complete) {
+      let moved = false;
+      const cancel = () => { moved = true; };
+      addEventListener('wheel', cancel, { once: true, passive: true });
+      addEventListener('touchstart', cancel, { once: true, passive: true });
+      hero.addEventListener('load', () => { if (!moved) align(); }, { once: true });
+    }
   };
 
   items.forEach((d) => {
@@ -240,15 +257,17 @@ const cases = await Promise.all(
   .cases { list-style: none; margin: var(--space-l) 0 0; padding: 0; border-top: 1px solid var(--line); }
   .case { border-bottom: 1px solid var(--line); }
 
-  details { scroll-margin-top: 5rem; }      /* clear the sticky masthead */
-  .case-row--soon { scroll-margin-top: 5rem; }
+  /* The masthead is sticky and ~3.4rem tall. The extra space is so the title
+     lands clear of it rather than tucked against its rule. */
+  details { scroll-margin-top: 5.5rem; }
+  .case-row--soon { scroll-margin-top: 5.5rem; }
 
   .case-row {
     display: grid;
     grid-template-columns: 7.5rem 1fr auto;
     align-items: center;
     gap: var(--space-s);
-    padding: var(--space-s) 0;
+    padding: var(--space-s) var(--space-s) var(--space-s) 0;
     list-style: none;
     cursor: pointer;
   }
@@ -332,15 +351,38 @@ const cases = await Promise.all(
     color: var(--graphite);
   }
 
-  /* Plus that turns into a minus. Monochrome, ink only. */
-  .case-toggle { position: relative; width: 14px; height: 14px; flex: none; }
+  /* Plus that turns into a minus. Monochrome, ink only. Fourteen bare pixels
+     of crosshair read as a decoration rather than a control, so the bars sit
+     in a ruled circle: the same hairline the rows are divided by, which is
+     what the rest of the page uses to mean "edge of a thing you can act on". */
+  .case-toggle {
+    position: relative; flex: none;
+    width: 1.75rem; height: 1.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  }
   .case-toggle::before, .case-toggle::after {
-    content: ""; position: absolute; left: 0; top: 50%;
-    width: 100%; height: 1.5px; background: var(--ink);
-    transition: transform 0.2s ease;
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 0.75rem; height: 1.5px; margin: -0.75px 0 0 -0.375rem;
+    background: var(--ink);
+    transition: transform var(--t-fast) var(--ease);
   }
   .case-toggle::after { transform: rotate(90deg); }
+  details[open] .case-toggle { border-color: var(--ink); background: var(--ink); }
+  details[open] .case-toggle::before, details[open] .case-toggle::after { background: var(--paper); }
   details[open] .case-toggle::after { transform: rotate(0deg); }
+
+  /* Open and closed. A closed row is a line in a list; an open one is the page
+     you are reading, so it takes a tinted ground and a strong rule under its
+     own header. color-mix off --ink means one declaration covers both themes. */
+  .case:has(details[open]) {
+    background: color-mix(in srgb, var(--ink) 3%, transparent);
+  }
+  details[open] > .case-row { border-bottom: 1px solid var(--line-strong); }
+  details[open] .case-line { color: var(--ink); }
+  details[open] .case-logo-type { color: var(--ink); }
+  .case:not(:has(details[open])) .case-line { color: var(--graphite); }
 
   .case-soon {
     font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.06em;
@@ -349,20 +391,32 @@ const cases = await Promise.all(
   .case-row--soon .case-line { color: var(--graphite); }
 
   @media (hover: hover) {
-    summary.case-row:hover .case-line { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--accent); }
+    summary.case-row:hover .case-line {
+      color: var(--ink);
+      text-decoration: underline; text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em; text-decoration-color: var(--accent);
+    }
+    summary.case-row:hover .case-toggle { border-color: var(--ink); }
   }
+  /* No hover on a touch screen, so the control has to be legible at rest. The
+     ruled circle is that; nothing here is revealed by pointing at it. */
+  summary.case-row:active .case-toggle { border-color: var(--ink); }
   summary.case-row:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
   .case-body { padding: var(--space-xs) 0 var(--space-l) calc(7.5rem + var(--space-s)); }
+  .case-body { padding-right: var(--space-s); }
   .case-body .case-hero {
     width: 100%; height: auto; display: block;
     max-height: 34rem; object-fit: cover;
     border: 1px solid var(--line);
-    margin: 0 0 var(--space-s);
+    margin: 0 0 var(--space-m);
   }
+  /* Discipline and year. Set as metadata everywhere else on the site, so it is
+     set as metadata here: it belongs to the heading below it, not to the hero
+     above it, and the gaps say so. */
   .case-body .meta {
-    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;
-    color: var(--graphite); margin: 0 0 0.5rem;
+    font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--graphite); margin: 0 0 var(--space-xs);
   }
   .case-body :global(h2) {
     font-family: var(--sans); font-size: 0.82rem; font-weight: 600; font-style: normal;
@@ -383,13 +437,15 @@ const cases = await Promise.all(
     border: 1px solid var(--line);
   }
   .case-gallery figcaption {
-    font-family: var(--sans); font-size: 0.72rem; color: var(--graphite);
+    font-family: var(--sans); font-size: var(--fs-caption); color: var(--graphite);
     margin-top: var(--space-2xs);
   }
   .case-link {
-    display: inline-block; margin-top: 0.5rem;
-    font-family: var(--sans); font-size: 0.75rem; color: var(--graphite);
+    display: inline-block; margin-top: var(--space-s);
+    font-family: var(--sans); font-size: var(--fs-ui); color: var(--graphite);
+    transition: color var(--t-fast) var(--ease);
   }
+  .case-link:hover { color: var(--ink); }
 
   @media (max-width: 40rem) {
     .case-row { grid-template-columns: 4.5rem 1fr auto; gap: 0.9rem; }
@@ -400,7 +456,8 @@ const cases = await Promise.all(
     .case-stamp:has(.case-logo + .case-logo) .case-logo,
     .case-stamp:has(.case-logo + .case-logo) span.case-logo { max-height: 1.8rem; }
     .case-logo-type { font-size: 0.62rem; }
-    .case-body { padding-left: 0; }
+    .case-body { padding-left: 0; padding-right: 0; }
+    .case-row { padding-right: 0; }
     .case-soon { display: none; }
   }
 </style>
