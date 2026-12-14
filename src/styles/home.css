@@ -94,6 +94,13 @@ main.main--wide {
   line-height: 1.5;
   max-width: 40rem;
 }
+/* The centred column is the composition and it holds for the eyebrow, the
+   title, the lead and the pointers, which are all one or two lines. A
+   forty-word paragraph centred on a 375px screen is a ragged block on both
+   edges with no margin to read down, so the prose alone goes left. */
+@media (max-width: 34rem) {
+  .home-body { text-align: left; }
+}
 
 .home-pointer {
   font-family: var(--sans);

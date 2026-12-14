@@ -92,9 +92,11 @@ const cases = await Promise.all(
 <BaseLayout title="Studio" description="Astle Creative: copywriting and campaign work for marketing teams." register="studio">
   <header class="editorial-note-anchor">
   <h1>Studio</h1>
-  <p class="studio-lede">Nine years of campaigns, copy and content design for
+  <p class="page-lede">Nine years of campaigns, copy and content design for
     brands including AGL, Telstra, Coca-Cola and 7-Eleven.</p>
-  <p class="studio-lede">One bet underneath all of it: a creative thinker is
+  {/* Display italic is for the statement above. Four lines of it was a
+      second headline, so the bet is set as prose. */}
+  <p class="page-intro">One bet underneath all of it: a creative thinker is
     worth more than the tools they're handed. I'm usually the one who brings the
     new tools in, tests them on real work and reports back on what they actually
     saved.</p>
@@ -235,12 +237,6 @@ const cases = await Promise.all(
 
 <style>
   .cases + :global(.featured) { margin-block-start: var(--page-section-gap); }
-  .studio-lede {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.25rem;
-    max-width: 34rem;
-  }
   .cases { list-style: none; margin: var(--space-l) 0 0; padding: 0; border-top: 1px solid var(--line); }
   .case { border-bottom: 1px solid var(--line); }
 

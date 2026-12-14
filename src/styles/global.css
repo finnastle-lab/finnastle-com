@@ -131,6 +131,10 @@ main {
   margin-inline: auto;
   padding: 3rem 1.5rem 5rem;
 }
+/* A phone has no room to spare at the sides and too much of it at the top. */
+@media (max-width: 34rem) {
+  main { padding: 2rem 1.25rem 3.5rem; }
+}
 
 /* --- Type voices, kept apart ------------------------------------------------ */
 
@@ -159,6 +163,47 @@ h3 {
 }
 
 p { margin: 0 0 1.15rem; max-width: var(--measure); }
+
+/* --- Editorial roles --------------------------------------------------------
+   Four roles under the three voices: a lede, a page intro, a caption and a
+   metadata line. Pages were setting these from scratch, which is how /studio
+   ended up with two paragraphs of display italic where the second is prose.
+
+   .page-lede is the display voice and is for a short statement, one or two
+   lines. An introduction longer than that is prose and takes .page-intro, in
+   the body voice, at the reading measure. */
+.page-lede {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+  line-height: 1.25;
+  max-width: 34rem;
+  margin: 0 0 var(--space-s);
+}
+.page-intro {
+  max-width: var(--measure);
+  margin: 0 0 var(--space-s);
+}
+.caption, figcaption {
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  color: var(--graphite);
+}
+/* Dates, years, disciplines, credits. Uppercase at this size needs the
+   tracking; nothing else on the site does. */
+.meta {
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  color: var(--graphite);
+}
+/* Return links and quiet in-page pointers ("Exhibitions · Film"). */
+.return-link, .work-links {
+  font-family: var(--sans);
+  font-size: var(--fs-ui);
+  color: var(--graphite);
+}
+.return-link a, .work-links a { color: inherit; }
+.return-link a:hover, .work-links a:hover { color: var(--ink); }
 
 /* Wrapping. `pretty` is what stops a paragraph ending on a single word and a
    caption breaking one word onto its own line; `balance` evens the lines of a
@@ -427,7 +472,7 @@ footer .mark { width: 18px; height: auto; }
 /* The art register's own reading measure: narrower than the essays, because a
    poem's line should break where it was written to break, not where the column
    runs out. */
-.poem { max-width: 40rem; }
+.poem { max-width: var(--measure); }
 
 .poem-meta {
   font-family: var(--sans);
@@ -559,11 +604,11 @@ footer .mark { width: 18px; height: auto; }
   font-family: var(--serif); font-size: 1.4rem; line-height: 1.15;
 }
 .essay-dek {
-  font-family: var(--sans); font-size: 0.85rem; color: var(--graphite);
-  margin: 0; max-width: 40rem;
+  font-family: var(--sans); font-size: var(--fs-ui); color: var(--graphite);
+  margin: 0; max-width: var(--measure);
 }
 .essay-date {
-  font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.04em;
+  font-family: var(--sans); font-size: var(--fs-label); letter-spacing: 0.04em;
   text-transform: uppercase; color: var(--graphite);
 }
 @media (max-width: 34rem) {
@@ -578,7 +623,7 @@ footer .mark { width: 18px; height: auto; }
 }
 .gallery figure { margin: 0; }
 .gallery img { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: var(--card); }
-.gallery figcaption { font-size: 0.78rem; color: var(--graphite); margin-top: 0.4rem; }
+.gallery figcaption { margin-top: 0.4rem; }
 
 /* Exhibitions list — text-only rows, with an optional thumb + note */
 .exhibitions { list-style: none; margin: 2rem 0 0; padding: 0; }
@@ -686,7 +731,7 @@ footer .mark { width: 18px; height: auto; }
 .code-block .copy:hover { background: #33332a; }
 code { font-family: var(--mono); font-size: 0.9em; }
 
-.essay { max-width: 40rem; }
+.essay { max-width: var(--measure); }
 .essay :where(h1, h2, h3) { max-width: none; }
 .essay h2 { margin-top: var(--page-section-gap); }
 .essay h3 { margin-top: var(--space-m); }
@@ -800,8 +845,8 @@ code { font-family: var(--mono); font-size: 0.9em; }
 
 .film-title { margin-top: 2rem; }
 .film-meta { margin: 0 0 1.4rem; }
-.film-synopsis, .film-body p { max-width: 40rem; }
-.film-record { max-width: 40rem; }
+.film-synopsis, .film-body p { max-width: var(--measure); }
+.film-record { max-width: var(--measure); }
 .film-record h3 { margin: 2rem 0 0.5rem; }
 
 /* Same register as the certificate receipt below: technical detail set in
@@ -820,14 +865,14 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .receipt dt, .receipt dd { margin: 0; overflow-wrap: anywhere; }
 
 /* Country is not fine print. It gets the synopsis's size, not the receipt's. */
-.film-country { max-width: 40rem; margin: 2.5rem 0; }
+.film-country { max-width: var(--measure); margin: 2.5rem 0; }
 .film-country h3 { margin: 0 0 0.5rem; }
 
 .film-sheet { max-width: 50rem; margin: 3rem 0 0; }
 .film-sheet h3 { margin: 0 0 0.75rem; }
 .film-sheet img { display: block; width: 100%; height: auto; }
 
-.film-essay { max-width: 40rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.film-essay { max-width: var(--measure); margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 
 @media (max-width: 640px) {
   .film-entry { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
