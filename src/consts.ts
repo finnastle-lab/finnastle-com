@@ -5,6 +5,12 @@ export const SITE = {
   locale: 'en-AU',
 } as const;
 
+// The published contact address. Already in plain text on /studio and on the
+// screening pages, so the footer link exposes nothing new.
+export const CONTACT = {
+  email: 'finnastle@gmail.com',
+} as const;
+
 // The one social account that gets linked from the writing. Handle sourced from
 // the salvaged astlecreative.com contact block.
 export const SOCIAL = {

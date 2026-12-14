@@ -1,7 +1,7 @@
 ---
 import Nav from '../components/Nav.astro';
 import { getImage } from 'astro:assets';
-import { SITE } from '../consts';
+import { SITE, CONTACT } from '../consts';
 import sun from '../assets/brand/fa-sunmark/fa-sunmark-dark.png';
 import defaultShare from '../assets/brand/wordmark.png';
 import '../styles/global.css';
@@ -22,11 +22,16 @@ interface Props {
   // homepage needs the gutters between the 78rem frame and its reading column
   // for the labelled margin cutouts; nothing else does.
   wide?: boolean;
+  // The shared footer's contact link. Off for a standalone application or
+  // client review, which carries its own sign-off and should not point the
+  // reader back into the site's chrome.
+  contact?: boolean;
 }
 
 const {
   title, description = SITE.description, register = 'art', noindex = false,
   image, imageAlt, ogType = 'website', publishedTime, wide = false,
+  contact = true,
 } = Astro.props;
 const fullTitle = title === SITE.title ? title : `${title} · ${SITE.title}`;
 // build.format 'file' makes Astro.url.pathname '/exhibitions.html' at build
@@ -114,8 +119,11 @@ const shareAlt = image ? (imageAlt ?? '') : 'Finn Astle, hand-brushed collage wo
         <slot />
       </main>
       <footer>
-        <img class="mark" src={sunMark.src} alt="" width="18" aria-hidden="true" />
+        <img class="mark" src={sunMark.src} alt="" width="18" height="18" aria-hidden="true" />
         <span>F.A. · {year} · finnastle.com</span>
+        {contact && (
+          <a class="footer-contact" href={`mailto:${CONTACT.email}`}>Get in touch <span aria-hidden="true">↗</span></a>
+        )}
       </footer>
       {/* The functional footer comes first; anything a page wants below it
           (the homepage's wordmark hero) goes here. */}
