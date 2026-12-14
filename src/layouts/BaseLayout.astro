@@ -135,7 +135,13 @@ const shareAlt = image ? (imageAlt ?? '') : 'Finn Astle, hand-brushed collage wo
       const btn = document.querySelector('[data-theme-toggle]');
       const prefersDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
       const current = () => root.getAttribute('data-theme') || (prefersDark() ? 'dark' : 'light');
-      const sync = () => { if (btn) btn.textContent = current() === 'dark' ? 'Light' : 'Dark'; };
+      const sync = () => {
+        if (!btn) return;
+        const next = current() === 'dark' ? 'Light' : 'Dark';
+        btn.textContent = next;
+        // Keep the accessible name containing the visible word (WCAG 2.5.3).
+        btn.setAttribute('aria-label', `${next} theme`);
+      };
       sync();
       btn?.addEventListener('click', () => {
         const next = current() === 'dark' ? 'light' : 'dark';

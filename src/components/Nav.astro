@@ -101,7 +101,10 @@ const icon = (href: string) => icons[href] ?? '<circle cx="12" cy="12" r="8"/>';
       </ul>
     </details>
 
-    <button class="invert-btn" type="button" aria-label="Toggle colour theme" data-theme-toggle>Dark</button>
+    {/* The accessible name has to contain the visible word, or someone driving
+        the page by voice cannot say "click Dark" and have it work (WCAG 2.5.3).
+        BaseLayout's sync() keeps the two in step as the label flips. */}
+    <button class="invert-btn" type="button" aria-label="Dark theme" data-theme-toggle>Dark</button>
   </div>
 </header>
 
