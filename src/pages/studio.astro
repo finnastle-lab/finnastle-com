@@ -358,7 +358,10 @@ const cases = await Promise.all(
   .case-toggle {
     position: relative; flex: none;
     width: 1.75rem; height: 1.75rem;
-    border: 1px solid var(--line-strong);
+    /* Graphite, not a hairline: this is a control, and --line-strong is
+       1.5:1 against the paper in both themes. The icon it rings is graphite
+       too, so the circle reads as part of the same mark. */
+    border: 1px solid var(--graphite);
     border-radius: 999px;
     transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
   }

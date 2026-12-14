@@ -33,7 +33,7 @@ const signposts: Record<number, string> = {
     eras.map(([year, items], i) => (
       <section class="essay-era page-section">
         {i > 0 && (
-          <img class="flourish" src={sunFlourishImg.src} alt="" aria-hidden="true" />
+          <img class="flourish" src={sunFlourishImg.src} alt="" aria-hidden="true" width="76" height="76" />
         )}
         <h2 class="essay-era-label">{year}</h2>
         {signposts[year] && <p class="essay-signpost">{signposts[year]}</p>}
@@ -42,7 +42,7 @@ const signposts: Record<number, string> = {
             <li class="essay-item">
               {e.data.heroImage && (
                 <a href={`/writing/${e.slug}`} class="essay-thumb" aria-hidden="true" tabindex="-1">
-                  <Image src={e.data.heroImage} alt="" widths={[160, 320]} sizes="140px" />
+                  <Image src={e.data.heroImage} alt="" widths={[120, 240]} sizes="120px" loading="lazy" />
                 </a>
               )}
               <div class="essay-copy">

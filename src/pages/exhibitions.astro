@@ -38,7 +38,7 @@ const all = [...exhibitions, ...ongoing];
     {all.map((e) => (
       <li class="exhibition">
         {e.image ? (
-          <Image class="exhibition-img" src={e.image} alt={`${e.venue}: ${e.show}`} widths={[400, 700]} sizes="220px" />
+          <Image class="exhibition-img" src={e.image} alt={`${e.venue}: ${e.show}`} widths={[96, 192]} sizes="96px" loading="lazy" />
         ) : (
           <span class="exhibition-img exhibition-img--placeholder" aria-hidden="true"></span>
         )}
