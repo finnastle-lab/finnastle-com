@@ -46,6 +46,10 @@ const dateLine = (r: Record) =>
     {families.map(f => {
       const v = f.variants.find(v => v.id === f.defaultVariant) ?? f.variants[0];
       const sourceUrl = 'url' in v.source ? v.source.url : null;
+      // 96 of the 131 versions came out of the repository rather than Figma and
+      // have no source to link. Rendering the anchor anyway left ~90 hrefless
+      // <a> elements on the page, hidden but still announced as links.
+      const linkable = f.variants.some(item => 'url' in item.source);
       return <figure class="cutout-card" id={f.id} data-family={f.id} data-category={f.category} data-search={[f.title, f.id, f.category, ...f.keywords, ...f.variants.map(v => v.label)].join(' ').toLowerCase()}>
         <div class="cutout-frame" data-ground={v.background}>
           <img src={v.file} alt={v.alt} width={v.width} height={v.height} loading="lazy" decoding="async" />
@@ -79,7 +83,7 @@ const dateLine = (r: Record) =>
           </label> : <p class="single-version">{v.label}</p>}
           <div class="asset-actions">
             <a class="asset-download" href={v.file} download={`${v.id}.webp`} aria-label={`Download ${f.title}, ${v.label}`}>Download</a>
-            <a class="asset-source" href={sourceUrl || undefined} hidden={!sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${f.title} source in Figma`}>Source ↗</a>
+            {linkable && <a class="asset-source" href={sourceUrl || undefined} hidden={!sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${f.title} source in Figma`}>Source ↗</a>}
           </div>
         </figcaption>
       </figure>;
@@ -125,10 +129,13 @@ const dateLine = (r: Record) =>
       const link = card.querySelector<HTMLAnchorElement>('.asset-download')!;
       link.href = v.file; link.download = `${v.id}.webp`;
       link.setAttribute('aria-label', `Download ${data.get(card.dataset.family!)!.title}, ${v.label}`);
-      const source = card.querySelector<HTMLAnchorElement>('.asset-source')!;
+      const source = card.querySelector<HTMLAnchorElement>('.asset-source');
       const url = 'url' in v.source ? v.source.url : null;
-      source.hidden = !url;
-      if (url) source.href = url; else source.removeAttribute('href');
+      // A family whose versions all came from the repository has no anchor.
+      if (source) {
+        source.hidden = !url;
+        if (url) source.href = url; else source.removeAttribute('href');
+      }
       setGround(card);
     });
   }
@@ -192,9 +199,11 @@ const dateLine = (r: Record) =>
   /* Stacked, not a label column. A card is about 210px wide and a two-column
      record spent 4.6rem of it on the word SEEN IN and wrapped the answer onto
      three lines. */
+  /* No opacity on the label. Fading --graphite to 75% resolved to #7e7a73,
+     which is 4.39:1 against the dark paper at 9.8px. The size difference
+     between the label and its value does the ranking instead. */
   .cutout-record dt {
-    text-transform: uppercase; letter-spacing: .05em; font-size: .9em;
-    opacity: .75;
+    text-transform: uppercase; letter-spacing: .05em; font-size: .86em;
   }
   .cutout-record dt + dd { margin: 0 0 .35rem; }
   .cutout-record dd:last-child { margin-bottom: 0; }
