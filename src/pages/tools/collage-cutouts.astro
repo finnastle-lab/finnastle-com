@@ -2,6 +2,16 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import catalogue from '../../../public/icons/index.json';
 const families = catalogue.families;
+// The year dates this arrangement, not the original objects.
+const study = {
+  year: 2026,
+  motif: 'Stars',
+  pieces: [
+    { id: 'shooting-star', meaning: 'A wish' },
+    { id: 'running-horse', meaning: 'A gallop' },
+    { id: 'bull-skull-stars', meaning: 'The Wild West' },
+  ],
+};
 const categories = [...new Set(families.map(f => f.category))].sort();
 ---
 <BaseLayout title="Collage cutouts" description="Drawn marks, found culture and painted fragments from Finn Astle’s practice." register="art">
@@ -9,8 +19,21 @@ const categories = [...new Set(families.map(f => f.category))].sort();
     <a href="/tools">← Tools</a>
     <p class="eyebrow">Finn Astle / Collected material</p>
     <h1>Collage cutouts</h1>
-    <p class="library-deck">Drawn marks. Found culture. Familiar things, seen differently.</p>
-    <p class="library-description">A selection of painted fragments, printed language and cultural references from my practice. Choose a piece, explore its versions, take a closer look.</p>
+    <p class="library-deck">One of everything.</p>
+    <p class="library-description">That was the idea, anyway. The trouble is, once you’ve collected a star, you start noticing all the other stars.</p>
+    <figure class="study">
+      <figcaption>Study 01 / {study.motif} <time datetime={String(study.year)}>{study.year}</time></figcaption>
+      <div>
+        {study.pieces.map(({ id, meaning }) => {
+          const family = families.find(f => f.id === id);
+          const image = family?.variants.find(v => v.id === family.defaultVariant) ?? family?.variants[0];
+          return family && image && <a href={`#piece-${id}`} aria-label={`${meaning} — view ${family.title} in the collection`}>
+            <img src={image.file} alt="" width={image.width} height={image.height} />
+            {meaning}
+          </a>;
+        })}
+      </div>
+    </figure>
   </header>
   <div class="library-controls">
     <label class="search-control">Find a piece
@@ -28,7 +51,7 @@ const categories = [...new Set(families.map(f => f.category))].sort();
     {families.map(f => {
       const v = f.variants.find(v => v.id === f.defaultVariant) ?? f.variants[0];
       const sourceUrl = 'url' in v.source ? v.source.url : null;
-      return <figure class="cutout-card" data-family={f.id} data-category={f.category} data-search={[f.title, f.id, f.category, ...f.keywords, ...f.variants.map(v => v.label)].join(' ').toLowerCase()}>
+      return <figure id={`piece-${f.id}`} tabindex="-1" class="cutout-card" data-family={f.id} data-category={f.category} data-search={[f.title, f.id, f.category, ...study.pieces.filter(p => p.id === f.id).map(p => `${study.motif} ${p.meaning}`), ...f.keywords, ...f.variants.map(v => v.label)].join(' ').toLowerCase()}>
         <div class="cutout-frame" data-ground={v.background}>
           <img src={v.file} alt={v.alt} width={v.width} height={v.height} loading="lazy" decoding="async" />
         </div>
@@ -95,6 +118,16 @@ const categories = [...new Set(families.map(f => f.category))].sort();
       setGround(card);
     });
   }
+  // Restore the full collection only when a filter hides the destination.
+  document.querySelectorAll<HTMLAnchorElement>('.study a').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!document.getElementById(link.hash.slice(1))?.hidden) return;
+      input.value = '';
+      category.value = '';
+      filter();
+    });
+  });
   input.addEventListener('input', filter);
   category.addEventListener('change', filter);
   ground.addEventListener('change', () => cards.forEach(setGround));
@@ -106,6 +139,14 @@ const categories = [...new Set(families.map(f => f.category))].sort();
   .library-intro h1 { margin-bottom: 1rem; }
   .library-deck { font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.4; }
   .library-description { max-width: 40rem; color: var(--graphite); }
+  .study { max-width: 32rem; margin: 1.25rem 0 0; }
+  .study figcaption { display: flex; justify-content: space-between; padding: 0 0 .5rem; color: var(--graphite); font: .75rem/1.4 var(--mono); }
+  .study div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1px; background: #d6d3cb; }
+  .study a { display: grid; align-content: start; text-align: center; padding: .6rem .2rem; background: #faf9f4; color: #191816; font: .75rem/1.4 var(--mono); text-decoration: none; }
+  .study img { display: block; margin: 0 auto .5rem; width: 90%; height: clamp(3.5rem, 15vw, 5rem); object-fit: contain; mix-blend-mode: multiply; }
+  .study a:hover, .study a:focus-visible { text-decoration: underline; text-underline-offset: .18em; position: relative; }
+  .cutout-card { scroll-margin-top: 6rem; }
+  .cutout-card:target, .cutout-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .library-controls { display: flex; gap: 1rem; flex-wrap: wrap; padding-block: 1rem; border-block: 1px solid var(--line); }
   .library-controls label { display: flex; flex-direction: column; gap: .45rem; font: .75rem var(--sans); flex: 1 1 10rem; }
   .library-controls .search-control { flex: 2 1 16rem; }
