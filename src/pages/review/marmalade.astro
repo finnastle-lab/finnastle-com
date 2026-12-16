@@ -41,6 +41,12 @@ const sonoraVideos = import.meta.glob<string>('../../assets/review/marmalade/son
 const sonoraVideo = Object.values(sonoraVideos)[0];
 
 const assets = '/review/marmalade';
+const tek = assets + '/tekspace';
+const ads = [
+  ['question','Question','What does your email security miss?'],
+  ['demo','Demo','A free guided email security demo'],
+  ['evaluation','Evaluation','Test the best email control on your mail'],
+];
 const clips = [
   { name:'crates', label:'Two friends on crates, day and night', time:6 },
   { name:'day-night', label:'Bucket hat, day to night', time:3 },
@@ -141,6 +147,10 @@ const frames = [
     <section aria-labelledby="collect">
       <p class="slug">03 / Process</p>
       <h2 id="collect">I collect creativity.</h2>
+      <figure class="liberator">
+        <img src={assets+'/liberator-type.png'} width="1000" height="245" alt="LIBERATOR in red printed lettering" loading="lazy" />
+        <figcaption>In one of my collages, I put this word above a woman holding a torch. Suddenly she had a job to do.</figcaption>
+      </figure>
       <p class="lead">Keep the horse. Change what’s beside it.</p>
       <figure class="symbol-equations">
         <div class="equation-heading"><span>Same horse</span><span>01–04 / Visual studies</span></div>
@@ -192,8 +202,41 @@ const frames = [
 
     <section aria-labelledby="results">
       <p class="slug">04 / Tekspace</p>
-      <h2 id="results"><strong>1.75%</strong> average click-through rate across six LinkedIn ads.</h2>
+      <h2 id="results">Three interviews.<br/><strong>50+ clips.</strong></h2>
+      <div class="partners">
+        <figure>
+          <video src={tek+'/partners.mp4'} poster={tek+'/partners.webp'} width="960" height="540" controls muted playsinline preload="none" aria-label="Five interview speakers from Byte, ASI Solutions, CodeBlue, Securelogic Solutions and Tekspace"></video>
+          <figcaption>Interview excerpts · 8 seconds · Silent</figcaption>
+        </figure>
+        <div>
+          <p>At Tekspace, we interviewed security specialists from four partner companies to help mid-market CISOs compare products.</p>
+          <p>We cut the interviews into short clips for LinkedIn. Each opens with a question or category and closes with a link to the research. We can bring a clip back when the question comes up again.</p>
+      <div class="interviews">
+        <p class="credit">Watch the full interviews</p>
+        <a href="https://tekspace.com.au/research/browser-security?wvideo=u2s61zuj8j">Browser security <span aria-hidden="true">↗</span></a>
+        <a href="https://tekspace.com.au/research/security-awareness-training?wvideo=6fwa0erj8o">Security awareness training <span aria-hidden="true">↗</span></a>
+        <a href="https://tekspace.com.au/research/email-security?wvideo=fs5cvsuobi">Email security <span aria-hidden="true">↗</span></a>
+      </div>
+        </div>
+      </div>
+      <div class="ad-study">
+        <div>
+          <h3 class="paid"><strong>1.75%</strong> average click-through rate across six LinkedIn ads.</h3>
       <p>I managed $5,000 a week in media spend. I owned creative, targeting, testing and campaign infrastructure, and reported to the CEO.</p>
+          <p>I used AI to build and animate these three email security ads for LinkedIn.</p>
+          <div class="ad-options" role="group" aria-label="Choose an ad" hidden>
+            {ads.map(([,label],i)=><button type="button" aria-pressed={i===0}>{label}</button>)}
+          </div>
+        </div>
+        <div class="ad-player">
+          {ads.map(([file,label,title])=>
+            <figure>
+              <video src={tek+'/'+file+'.mp4'} poster={tek+'/'+file+'.webp'} controls muted playsinline preload="none" aria-label={label+' ad. '+title}></video>
+              <figcaption><a href={tek+'/'+file+'.mp4'}>Open {label.toLowerCase()} ad ↗</a><span>AI-assisted · Silent</span></figcaption>
+            </figure>
+          )}
+        </div>
+      </div>
       <div class="columns results">
         <div><h3>Twice the output.<br/>Same budget.</h3><p>The AI workflow I built for Tekspace’s Cyber Lab doubled output from one sprint to the next.</p></div>
         <div><h3>13 products,<br/>side by side.</h3><p>I designed and ran the Cyber Lab. People could go from a wall of vendors to a comparison of 13 browser security products.</p></div>
@@ -401,8 +444,33 @@ const frames = [
   .before {margin:0 0 .65rem}
   .strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.22rem,1vw,.75rem);margin-top:2.5rem}
   .strip figcaption {font-size:clamp(.65rem,2vw,.8rem)}
-  #results {max-width:20ch;font-size:clamp(2.2rem,5vw,4rem)}
-  #results strong {display:block;font:500 clamp(5rem,15vw,11rem)/1 var(--sans);letter-spacing:-.08em;margin:0 0 .6rem -.045em}
+  #results,.paid {font-size:clamp(2.2rem,5vw,4rem)}
+  .paid {max-width:20ch}
+  .liberator,.partners,.ad-study {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.4rem,4vw,3rem);align-items:center}
+  .liberator {margin:2rem 0 3rem;border-block:1px solid var(--line);padding:1.75rem 0}
+  .liberator img {width:100%;height:auto;max-width:23rem}
+  .liberator figcaption {margin:0;font:inherit;color:inherit}
+  .partners {align-items:start;margin-top:2rem}
+  .partners video {aspect-ratio:16/9}
+  .ad-study {margin-top:3rem;padding-top:3rem;border-top:1px solid var(--line-strong)}
+  .ad-study .paid strong {font-size:clamp(4.5rem,9vw,7rem)}
+  .ad-options:not([hidden]) {display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem}
+  .ad-options button {font:500 clamp(.78rem,2vw,.94rem)/1.25 var(--sans);padding:.5rem clamp(.4rem,1vw,.85rem);min-height:44px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+  .ad-options button[aria-pressed=true] {color:var(--paper);background:var(--ink)}
+  .ad-options button:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+  .ad-player video {aspect-ratio:1;object-fit:contain;background:#111}
+  .ad-player figcaption {align-items:center;margin:0}
+  .ad-player a {display:inline-flex;min-height:44px;align-items:center}
+  .ad-player [hidden] {display:none}
+  .interviews {margin:1.5rem 0 0;max-width:57ch}
+  @media(max-width:760px) {
+    .liberator,.partners,.ad-study {grid-template-columns:minmax(0,1fr)}
+    .liberator img {max-width:15rem}
+    .ad-study {padding-top:2rem}
+  }
+  .interviews a {display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;border-bottom:1px solid var(--line)}
+  #results strong,.paid strong {display:block;font:500 clamp(5rem,15vw,11rem)/1 var(--sans);letter-spacing:-.08em;margin:0 0 .6rem -.045em}
+  #results strong {font-size:clamp(3.25rem,13vw,8rem)}
   .results,.research {margin-top:3rem}
   .results>div {border-top:1px solid var(--line-strong);padding-top:1.5rem}
   .research img {margin-bottom:.8rem;border:1px solid var(--line)}
@@ -486,6 +554,25 @@ const frames = [
     observe?.observe(current);
   },true);
 
+  const adOptions = document.querySelector<HTMLElement>('.ad-options');
+  if (adOptions) {
+    const buttons = adOptions.querySelectorAll('button');
+    const ads = document.querySelectorAll<HTMLElement>('.ad-player figure');
+    const chooseAd = (index:number) => {
+      ads.forEach((figure,i) => {
+        if (i !== index) {
+          const video = figure.querySelector('video')!;
+          video.pause();
+          if (video.readyState) video.currentTime = 0;
+        }
+        figure.hidden = i !== index;
+        buttons[i].setAttribute('aria-pressed',String(i===index));
+      });
+    };
+    buttons.forEach((button,i) => button.addEventListener('click',() => chooseAd(i)));
+    adOptions.hidden = false;
+    chooseAd(0);
+  }
   const study = document.querySelector<HTMLElement>('.symbol-equations');
   if (study) {
     const choices = study.querySelector<HTMLElement>('.choices')!;
