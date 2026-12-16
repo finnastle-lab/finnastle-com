@@ -173,7 +173,16 @@ const frames = [
 
     <section aria-labelledby="results">
       <p class="slug">04 / Tekspace</p>
-      <h2 id="results"><strong>1.75%</strong> average click-through rate across six LinkedIn ads.</h2>
+      <h2 id="results">Three interviews.<br/><strong>50+ clips.</strong></h2>
+      <p>At Tekspace, we use long-form interviews to help mid-market CISOs compare security products.</p>
+      <p>We cut each interview into short clips for LinkedIn. We open with a question or a product category and close with a link to the research. We post and repost them throughout the series.</p>
+      <div class="interviews">
+        <p class="credit">Watch the full interviews</p>
+        <a href="https://tekspace.com.au/research/browser-security?wvideo=u2s61zuj8j">Browser security <span aria-hidden="true">↗</span></a>
+        <a href="https://tekspace.com.au/research/security-awareness-training?wvideo=6fwa0erj8o">Security awareness training <span aria-hidden="true">↗</span></a>
+        <a href="https://tekspace.com.au/research/email-security?wvideo=fs5cvsuobi">Email security <span aria-hidden="true">↗</span></a>
+      </div>
+      <h3 class="paid"><strong>1.75%</strong> average click-through rate across six LinkedIn ads.</h3>
       <p>I managed $5,000 a week in media spend. I owned creative, targeting, testing and campaign infrastructure, and reported to the CEO.</p>
       <div class="columns results">
         <div><h3>Twice the output.<br/>Same budget.</h3><p>The AI workflow I built for Tekspace’s Cyber Lab doubled output from one sprint to the next.</p></div>
@@ -365,8 +374,12 @@ const frames = [
   .before {margin:0 0 .65rem}
   .strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.22rem,1vw,.75rem);margin-top:2.5rem}
   .strip figcaption {font-size:clamp(.65rem,2vw,.8rem)}
-  #results {max-width:20ch;font-size:clamp(2.2rem,5vw,4rem)}
-  #results strong {display:block;font:500 clamp(5rem,15vw,11rem)/1 var(--sans);letter-spacing:-.08em;margin:0 0 .6rem -.045em}
+  #results,.paid {font-size:clamp(2.2rem,5vw,4rem)}
+  .paid {max-width:20ch}
+  .interviews {margin:1.5rem 0 3rem;max-width:57ch}
+  .interviews a {display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;border-bottom:1px solid var(--line)}
+  #results strong,.paid strong {display:block;font:500 clamp(5rem,15vw,11rem)/1 var(--sans);letter-spacing:-.08em;margin:0 0 .6rem -.045em}
+  #results strong {font-size:clamp(3.25rem,13vw,8rem)}
   .results,.research {margin-top:3rem}
   .results>div {border-top:1px solid var(--line-strong);padding-top:1.5rem}
   .research img {margin-bottom:.8rem;border:1px solid var(--line)}
