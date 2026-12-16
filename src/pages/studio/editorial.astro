@@ -1,256 +1,198 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import kids from '../../assets/studio/welly-kids.jpg';
+import adults from '../../assets/studio/welly-adults.jpg';
+import inke from '../../assets/studio/inke.webp';
+import afterpay from '../../assets/studio/afterpay.webp';
+import youi from '../../assets/studio/youi.webp';
 
-// A second cut of the folio for a hiring reader who wants long-form, not
-// campaign lines. /studio stays the campaign folio and keeps its anchors;
-// Tekspace and AGL appear in both because the same job has two halves.
-//
-// Copy source: the editorial folio deck (2026-12-14), rewritten to the writing
-// rules in ~/.claude/CLAUDE.md. Where a claim already exists in Finn's own
-// words it comes from src/content/studio/ verbatim rather than paraphrased.
-const capabilities = [
-  {
-    name: 'Comparison and scoring',
-    body: 'Multi-vendor data into a scoring framework that grades capability, not claims.',
-  },
-  {
-    name: 'Regulated copy',
-    body: 'Australian Consumer Law, financial services, energy retail, public sector. Written to clear legal.',
-  },
-  {
-    name: 'Search and answer engines',
-    body: 'Question-led headings and standalone answer blocks. Scannable by a person, quotable by a machine.',
-  },
+const sections = [
+  ['technology', 'Technology'], ['brand-language', 'Brand language'],
+  ['public-services', 'Public services'], ['commercial', 'Commercial'],
+  ['perspectives', 'Perspectives'],
 ];
-
-const cases = [
-  {
-    n: '01',
-    brand: 'Tekspace',
-    line: 'Cyber Lab',
-    tag: 'Long-form research',
-    meta: 'In-house · Marketing Specialist · 2025–present',
-    href: 'https://tekspace.com.au/research/vulnerability-management',
-    hrefLabel: 'Read a report ↗',
-    body: [
-      'Designed and ran an in-house research program grading cyber security vendors against a proprietary scoring framework. Five assessments, 50+ vendors, 400+ raw features normalised into 40 comparable capabilities in one report alone.',
-      'Cited in Google’s AI Overview as a primary source. Picked up by TechDay Australia, SecurityBrief Australia, ChannelLife AU and IT Brief.',
-    ],
-  },
-  {
-    n: '02',
-    brand: 'iSelect',
-    line: 'Checking your credit score before a home loan',
-    tag: 'Editorial assessment',
-    meta: 'Written as an assessment piece, not published work',
-    body: [
-      'Credit scores, credit reports and free bureau access, for someone at the start of a home loan. 700 words under Australian Consumer Law at a Year 8 reading level, every heading opening on a standalone answer block.',
-    ],
-  },
-  {
-    n: '03',
-    brand: 'Beyond Bank',
-    line: 'Bank on Purpose',
-    tag: 'Concept · acquisition funnel',
-    meta: 'Concept copy, developed internally. Not an official Beyond Bank campaign.',
-    href: '/review/beyond-bank-landing-page',
-    hrefLabel: 'Open the landing page →',
-    body: [
-      'A 100% member-owned bank turned into an acquisition journey for 18 to 35 year old Australians. Landing page, the search-led guide behind it, acquisition social and the onboarding EDM.',
-    ],
-  },
-  {
-    n: '04',
-    brand: 'AGL',
-    line: 'Join the Change',
-    tag: 'Regulated retail · content hub',
-    meta: 'Big Red Communications · Lead Creative Copywriter · 2023',
-    href: 'https://www.agl.com.au/discover/business/small-business-energy-incentives',
-    hrefLabel: 'Small business energy incentives ↗',
-    body: [
-      'Lead writer on the platform and the AGL × Netflix bundle, plus the small business hub: government rebates, eligibility criteria and the levers that bring a bill down.',
-      'Mandatory energy retail disclaimers on all of it, legal sign-off each time.',
-    ],
-  },
-  {
-    n: '05',
-    brand: 'Buying for Victoria',
-    line: 'Procurement in plain English',
-    tag: 'Public sector · content design',
-    meta: 'Deepend · Content Writing Lead, managing contractors',
-    href: 'https://www.buyingfor.vic.gov.au/',
-    hrefLabel: 'Buying for Victoria ↗',
-    body: [
-      'Victorian Government procurement policy, rewritten for a business that has never tendered for anything. Australian Government Style Manual, accessibility standards, no legal translation needed at the other end.',
-    ],
-  },
+const services = [
+  ['Buying for Victoria', 'Content writing lead · Deepend', 'I led the writing team that adapted Victorian Government procurement policy for suppliers, including businesses preparing their first tender.'],
+  ['Department of Education and Training', 'Content strategy · Deepend & VERSA', 'Content strategy for Victoria’s ARC learning portal, departmental websites and public school updates. Teachers and students needed different versions of the same information.'],
+  ['Victoria Police', 'Blue Space · Content strategy · VERSA', 'I organised crisis support and everyday wellbeing resources for current and former police employees and their families, including guidance for people seeking help for someone else.'],
+  ['Google Assistant × Smiling Mind', 'Conversation design · VERSA', 'I wrote the spoken prompts and mapped the possible replies in Dialogflow so people could use Smiling Mind without a screen.'],
 ];
-
-const process = [
-  { name: 'The question and the rules', body: 'What the reader came for, and what legal will not allow.' },
-  { name: 'Ask the specialists', body: 'The caveats never make the marketing headline.' },
-  { name: 'Structure before style', body: 'Settle the shape, then write the lines.' },
-  { name: 'Substantiated handover', body: 'Sources checked, so legal is reading it, not repairing it.' },
+const ranges = [
+  { image: kids, name: 'Welly Kids', line: 'Fruit + veg, without the arguments.', alt: 'Welly Kids website showing character illustrations, Happy Apple and four steps for making a smoothie.' },
+  { image: adults, name: 'Welly', line: 'Your five-a-day, the easy way.', alt: 'Welly website showing ingredients on the sachets and the Green for Recharging product page.' },
 ];
+const campaigns = [
+  { image: afterpay, name: 'Afterpay', role: 'Lead copywriter · Big Red / BRX', line: 'However you Christmas, Afterpay it.', alt: 'Afterpay Christmas campaign photograph of a shopper carrying a stack of presents.', copy: 'Three of us developed the Christmas campaign and its line. I proposed a re-gifting pool and a digital catalogue where shoppers could drop a hint about a gift.' },
+  { image: youi, name: 'Youi', role: 'Support copywriter · Big Red', line: 'For your 24-hour teenage taxi service.', alt: 'Youi billboard reading “Insurance that’s a bit more you-shaped”.', copy: 'I wrote copy for the You-shaped campaign and worked on ideas for Youi’s sponsorship of NRL and NRLW referees.' },
+];
+const sizes = '(max-width: 44rem) 93vw, (max-width: 62rem) 46vw, 458px';
 ---
-<BaseLayout
-  title="Editorial"
-  description="Long-form editorial guides, vendor comparison research, regulated consumer copy and government digital content by Melbourne writer Finn Astle."
-  register="studio"
->
-  <p><a href="/studio">← Studio</a></p>
+<BaseLayout title="Editorial" register="studio" description="Selected technical writing, content design, brand language and commercial copy by Finn Astle.">
+  <div class="folio" id="editorial">
+    <header>
+      <div class="rubric"><a href="/studio">← Studio</a> / Editorial</div>
+      <h1>Making the complex clear.</h1>
+      <p class="deck">Technical copywriting, content design, brand language and editorial strategy.</p>
+      <nav aria-label="Editorial sections">
+        {sections.map(([id, title]) => <a href={'#' + id}>{title}</a>)}
+      </nav>
+    </header>
 
-  <header class="editorial-head">
-    <p class="eyebrow">Editorial &amp; content</p>
-    <h1>The headline and the fine print.</h1>
-    <p class="lede">Nine years turning product mechanics, technical benchmarks
-      and regulated policy into plain English that ranks and still clears
-      legal.</p>
-    <p class="head-links">
-      <a href="#work">Selected work ↓</a> ·
-      <a href="mailto:finnastle@gmail.com">Get in touch</a>
-    </p>
-  </header>
+    <section id="technology">
+      <h2><span>01</span> Technology</h2>
+      <article class="spread">
+        <div><h3>Tekspace Cyber Lab</h3><p class="credit">Technical research · In-house</p></div>
+        <div>
+          <p class="lead">How do you compare thirteen browser security products when every vendor describes its features differently?</p>
+          <p>I designed and ran Tekspace’s research program. We grouped features by what they did, then scored each product against the same criteria. Readers could compare a browser extension with an enterprise browser, even when the vendors used different terms.</p>
+        </div>
+      </article>
+      <figure class="data">
+        <figcaption>Browser security <span>13 vendors · 2026</span></figcaption>
+        <dl>
+          {[[ '400+', 'Raw features' ], [ '40', 'Scored features' ], [ '12', 'Capability groups' ], [ '4', 'Security outcomes' ]].map(([n,label]) =>
+            <div><dt>{label}</dt><dd>{n}</dd></div>)}
+        </dl>
+      </figure>
+      <div class="spread">
+        <a href="https://tekspace.com.au/research/browser-security">Read the report</a>
+        <p>I also built an AI-assisted workflow that the team used to produce reports across security categories, from email protection to staff awareness training.</p>
+      </div>
+    </section>
 
-  <section class="page-section">
-    <ul class="caps">
-      {capabilities.map(({ name, body }) => (
-        <li>
-          <h2>{name}</h2>
-          <p>{body}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
+    <section id="brand-language">
+      <h2><span>02</span> Brand language</h2>
+      <article>
+        <div class="spread">
+          <div><h3>Welly</h3><p class="credit">Brand strategy & copywriting<br/>Astle Creative via The Natives · 2022</p></div>
+          <p>One smoothie range for children, another for adults. I named the products and wrote the packaging and website copy for both. The difference starts with the first line on each homepage.</p>
+        </div>
+        <div class="pair">
+          {ranges.map(({image, name, line, alt}) => <figure>
+            <Image src={image} alt={alt} widths={[480, 960, 1440]} sizes={sizes} />
+            <figcaption>{name} · Homepage</figcaption>
+            <p class="sample">{line}</p>
+          </figure>)}
+        </div>
+        <div class="spread instructions">
+          <div><p class="sample">Rip, tip, shake, sip.</p><p class="credit">Welly Kids · Instructions</p></div>
+          <p>Four verbs take a child from opening the sachet to drinking the smoothie. <a href="https://livewelly.co/products/smoothie-bottle">See the bottle instructions</a></p>
+        </div>
+      </article>
+      <article class="spread inset">
+        <div><h3>Inke</h3><p class="credit">Brand strategy & copywriting<br/>Astle Creative via The Natives · 2021–22</p>
+          <p>Inke sells packaging to businesses. I wrote the brand line for the moment their customer opens the box.</p>
+          <p>“Send Joy” became the starting point for the tone of voice guide, website, packaging and social copy.</p>
+          <a href="https://www.thefinderskeepers.com/blog/2021/08/insight-inspiration-with-inke-packaging/">Inke on the idea behind the line</a>
+        </div>
+        <figure><Image src={inke} alt="The Inke wordmark and Send joy. line applied to glass." widths={[640, 1200, 1600]} sizes="(max-width: 44rem) 93vw, 590px" />
+          <figcaption>Send Joy · Inke signage</figcaption></figure>
+      </article>
+      <article class="spread inset">
+        <div><h3>The Grove Distillery</h3><p class="credit">Hot Cross Rum · Launch copy · 2022</p></div>
+        <div><p>I wrote the product messaging and media release for a limited run of spiced rum inspired by hot cross buns.</p>
+          <a href="https://concreteplayground.com/melbourne/food-drink/this-aussie-distillerys-hot-cross-bun-inspired-rum-is-essential-easter-sipping">Read Libby Curran’s coverage in Concrete Playground</a>
+        </div>
+      </article>
+    </section>
 
-  <section class="page-section" id="work">
-    <h2 class="section-head">Selected work</h2>
-    <ol class="cases">
-      {cases.map(({ n, brand, line, tag, meta, body, href, hrefLabel }) => (
-        <li class="case">
-          <p class="case-index" aria-hidden="true">{n}</p>
-          <div class="case-body">
-            <h3><span class="case-brand">{brand}</span> <span class="case-line">{line}</span></h3>
-            <p class="case-tag">{tag}</p>
-            {body.map((p) => <p>{p}</p>)}
-            <p class="case-meta">{meta}</p>
-            {href && <p class="case-link"><a href={href}>{hrefLabel}</a></p>}
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
+    <section id="public-services">
+      <h2><span>03</span> Government and public services</h2>
+      {services.map(([name, role, copy]) => <article class="spread">
+        <div><h3>{name}</h3><p class="credit">{role}</p></div><p>{copy}</p>
+      </article>)}
+    </section>
 
-  <section class="page-section">
-    <h2 class="section-head">How the work runs</h2>
-    <ol class="process">
-      {process.map(({ name, body }) => (
-        <li>
-          <h3>{name}</h3>
-          <p>{body}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
+    <section id="commercial">
+      <h2><span>04</span> Commercial communications</h2>
+      <article class="spread">
+        <div><h3>AGL</h3><p class="credit">Small business · Lead copywriter · Big Red</p></div>
+        <div><p>I wrote for AGL’s small business hub, covering government rebates, eligibility and ways to reduce energy bills.</p>
+          <a href="https://www.agl.com.au/discover/business/small-business-energy-incentives">From the hub · Small business energy incentives</a></div>
+      </article>
+      <div class="pair">
+        {campaigns.map(({image, name, line, role, copy, alt}) => <article>
+          <Image src={image} alt={alt} widths={[480, 960, 1440]} sizes={sizes} />
+          <h3>{name}</h3><p class="credit">{role} · 2023</p>
+          <p class="sample">{line}</p><p>{copy}</p>
+        </article>)}
+      </div>
+      <article class="spread inset">
+        <div><h3>iSelect</h3><p class="credit">Editorial assessment · Unpublished</p></div>
+        <div><p class="lead">Credit checks for home loans</p><p>A guide for first-time applicants explaining the difference between a credit score and a credit report, and how to request a free copy of the report.</p></div>
+      </article>
+    </section>
 
-  <section class="page-section page-section--close">
-    <h2 class="closer">Both halves, same writer.</h2>
-    <p>Available for full-time editorial, content strategy and senior copywriting
-      roles in Melbourne.</p>
-    <p><a href="mailto:finnastle@gmail.com">finnastle@gmail.com</a> ·
-      <a href="tel:+61412048461">0412 048 461</a> ·
-      <a href="https://www.linkedin.com/in/finn-astle">LinkedIn</a></p>
-    <p><a href="/studio">Campaign work</a> · <a href="/tools">Lab</a></p>
-  </section>
+    <section id="perspectives">
+      <h2><span>05</span> Perspectives</h2>
+      <article class="spread">
+        <div><h3><a href="https://uxcontent.com/chatbots-save-lives/">Chatbots save lives</a></h3>
+          <p class="credit">UX Content Collective · 18 May 2020</p></div>
+        <p>What happens when everyone needs help at once? I wrote about the role of conversational design in public services during the first months of the pandemic.</p>
+      </article>
+    </section>
+    <nav class="end" aria-label="Related work and contact">
+      <a href="/studio">Campaigns</a><a href="/writing">Writing</a><a href="/tools">Lab</a><a href="mailto:finnastle@gmail.com">Get in touch</a>
+    </nav>
+  </div>
 </BaseLayout>
 
 <style>
-  .editorial-head { max-width: 46rem; }
-  .eyebrow {
-    font-family: var(--sans); font-size: 0.7rem; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--graphite); margin: 0 0 var(--space-xs);
+  .folio {
+    --quiet: color-mix(in srgb, var(--graphite) 82%, var(--ink));
+    --gap: clamp(2.5rem, 6vw, 4.5rem);
+    font: 1rem/1.62 var(--sans);
   }
-  .editorial-head h1 { margin: 0; }
-  .lede {
-    font-family: var(--serif); font-style: italic; font-size: 1.25rem;
-    max-width: 36rem;
+  .rubric, h2, figcaption, .credit {
+    font: .8rem/1.55 var(--mono);
+    color: var(--quiet);
   }
-  .head-links {
-    font-family: var(--sans); font-size: 0.85rem; color: var(--graphite);
-  }
-
-  .section-head {
-    font-family: var(--sans); font-size: 0.82rem; font-weight: 600;
-    font-style: normal; text-transform: uppercase; letter-spacing: 0.08em;
-    color: var(--graphite);
-    margin: 0 0 var(--space-s); padding-bottom: var(--space-2xs);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .caps {
-    list-style: none; margin: 0; padding: 0;
-    display: grid; gap: var(--space-m);
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    border-top: 1px solid var(--line); padding-top: var(--space-s);
-  }
-  .caps h2 {
-    font-family: var(--sans); font-size: 0.82rem; font-weight: 600;
-    font-style: normal; text-transform: uppercase; letter-spacing: 0.06em;
-    margin: 0 0 var(--space-2xs); color: var(--ink);
-  }
-  .caps p { margin: 0; font-size: 0.95rem; }
-
-  .cases { list-style: none; margin: 0; padding: 0; }
-  .case {
-    display: grid; grid-template-columns: 4rem 1fr; gap: var(--space-s);
-    padding: var(--space-m) 0; border-bottom: 1px solid var(--line);
-  }
-  .case:first-child { padding-top: 0; }
-  .case-index {
-    font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.06em;
-    color: var(--graphite); margin: 0;
-  }
-  .case-body > :first-child { margin-top: 0; }
-  .case-body h3 {
-    margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.1;
-    font-size: clamp(1.35rem, 3.2vw, 1.85rem);
-  }
-  .case-brand { font-style: normal; }
-  .case-line { font-style: italic; color: var(--graphite); }
-  .case-tag {
-    font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.05em;
-    text-transform: uppercase; color: var(--graphite);
-    margin: 0.3rem 0 var(--space-xs);
-  }
-  .case-meta {
-    font-family: var(--sans); font-size: 0.78rem; color: var(--graphite);
-    margin-bottom: 0.3rem;
-  }
-  .case-link { font-family: var(--sans); font-size: 0.85rem; margin: 0; }
-
-  .process {
-    list-style: none; margin: 0; padding: 0;
-    counter-reset: step;
-    display: grid; gap: var(--space-m);
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  }
-  .process li { counter-increment: step; }
-  .process h3 {
-    font-family: var(--sans); font-size: 0.82rem; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.06em;
-    margin: 0 0 var(--space-2xs);
-  }
-  .process h3::before {
-    content: counter(step, decimal-leading-zero) "  ";
-    color: var(--graphite);
-  }
-  .process p { margin: 0; font-size: 0.95rem; }
-
-  .closer { font-family: var(--serif); font-style: italic; }
-
-  @media (max-width: 40rem) {
-    .case { grid-template-columns: 1fr; gap: var(--space-2xs); }
-    .case-index { font-size: 0.72rem; }
+  .rubric, h2, figcaption { text-transform: uppercase; letter-spacing: .055em; }
+  .rubric a { color: var(--ink); margin-right: .45rem; }
+  h1 { margin: var(--gap) 0 1rem; font-size: clamp(3.45rem, 9vw, 5.9rem); text-wrap: balance; }
+  .deck { max-width: 34rem; font-size: clamp(1.1rem, 2.3vw, 1.4rem); line-height: 1.4; text-wrap: balance; }
+  nav { display: flex; gap: .5rem 1.6rem; flex-wrap: wrap; margin-top: 2.5rem; }
+  .folio a { text-underline-offset: .24em; text-decoration-color: var(--quiet); }
+  .folio a:hover { text-decoration-color: currentColor; }
+  nav a, article a, .spread > a, .instructions a { font-size: .92rem; font-weight: 500; }
+  .folio h3 a { font: inherit; }
+  section, .end { margin-top: clamp(4rem, 9vw, 7.5rem); border-top: 1px solid; scroll-margin-top: 5rem; }
+  h2 { display: flex; gap: 1.25rem; color: inherit; font-weight: 700; margin: 1rem 0 var(--gap); }
+  h2 span { color: var(--quiet); font-weight: 400; }
+  .spread, .pair { display: grid; align-items: start; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2.25rem; }
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+  .spread + .spread, .inset, .instructions { margin-top: 2.5rem; border-top: 1px solid var(--line-strong); padding-top: 2.5rem; }
+  .inset { margin-top: var(--gap); padding-top: var(--gap); }
+  h3 { font: 500 clamp(1.35rem, 2.7vw, 1.75rem)/1.18 var(--sans); text-transform: none; letter-spacing: -.035em; margin: 0; color: inherit; text-wrap: balance; }
+  .credit { margin-top: .65rem; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  p:last-child { margin-bottom: 0; }
+  figure { margin: 0; }
+  .lead, .sample { font: italic clamp(1.9rem, 3.8vw, 2.55rem)/1.12 var(--serif); text-wrap: pretty; }
+  .sample { margin-top: .6rem; }
+  .instructions .sample { margin: 0; }
+  .instructions a { display: block; margin-top: .6rem; }
+  img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: .8rem; }
+  .pair article img { aspect-ratio: 16/9; object-fit: cover; margin-bottom: 1.45rem; }
+  .pair article .sample { margin-top: 1.45rem; max-width: 20ch; }
+  .data { margin-block: 2.5rem; border-block: 1px solid var(--line-strong); padding-block: 1rem 1.6rem; }
+  .data figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; margin: 0; }
+  dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem 1rem; margin: 1.6rem 0 0; }
+  dl div { display: flex; flex-direction: column-reverse; justify-content: end; }
+  dt { font-size: .9rem; }
+  dd { margin: 0 0 .45rem; font: clamp(3.4rem, 7vw, 5rem)/1 var(--serif); }
+  .end { padding-top: 1.5rem; }
+  .end a:last-child { margin-left: auto; }
+  @media (max-width: 44rem) {
+    .spread, .pair { grid-template-columns: 1fr; gap: 1.2rem; }
+    .pair { gap: 2.7rem; }
+    dl { grid-template-columns: 1fr 1fr; }
+    dt { font-size: .85rem; }
+    h2 { margin-bottom: 2rem; gap: .75rem; }
+    nav { gap: .7rem 1.1rem; }
+    .end a:last-child { margin-left: 0; }
+    .data { margin-block: 2rem; }
   }
 </style>
