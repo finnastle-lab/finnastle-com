@@ -1,18 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ApplicationCredentials from '../../components/ApplicationCredentials.astro';
-// Career 60:113, then Studio File 2120:57, 2541:2917, 1033:137 and 2820:4792.
-import yin from '../../assets/review/marmalade/yin-yang.png';
-import tennis from '../../assets/review/marmalade/tennis.png';
-import wink from '../../assets/review/marmalade/wink.png';
-import canvas from '../../assets/work/mays-end/00-key.png';
-import studio from '../../assets/work/paper-universe/00-key.jpg';
+import sonoraPoster from "../../assets/review/marmalade/sonora-underwraps.png";
 import catalogue from '../../../public/icons/index.json';
 import research from '../../assets/review/marmalade/tekspace-research-hero.png';
-import volumes from '../../assets/review/marmalade/tekspace-research-volumes.png';
 import landscape from '../../assets/review/marmalade/tekspace-02.webp';
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 // Use the same source records as the public cutout archive.
 const cutout = (id:string) => {
   const family = catalogue.families.find(f => f.id === id);
@@ -45,52 +37,41 @@ for (const a of fieldArt) {
 const ticks = Array.from({length:25}, (_,i) => i);
 const reel = '/review/marmalade/fa-hype-reel.mp4?v=8.5';
 const poster = '/review/marmalade/fa-hype-reel-poster.jpg?v=8';
-// Only real, approved assets appear. New files can be dropped into this folder.
-const reviewImages = import.meta.glob<{ default: ImageMetadata }>('../../assets/review/marmalade/*.{webp,png}', { eager: true });
-const studioImages = import.meta.glob<{ default: ImageMetadata }>('../../assets/studio/*.{png,jpg,jpeg,webp}', { eager: true });
-const cases = await getCollection('studio', ({data}) => !data.draft);
-const caseCards = cases.filter(c => /afterpay|7-eleven|coca-cola|telstra|agl/i.test(c.data.brand)).sort((a,b)=>a.data.order-b.data.order).flatMap(c => {
-  const image = c.data.hero ? studioImages[`../../assets/studio/${c.data.hero}`]?.default : undefined;
-  return image ? [{ image, title:c.data.brand, detail:c.data.line ?? c.data.tag ?? 'Selected work', href:`/studio#${c.slug}` }] : [];
-}).slice(0,5);
-const reviewAsset = (file:string) => ['webp','png'].map(ext=>reviewImages[`../../assets/review/marmalade/${file}.${ext}`]?.default).find(Boolean);
-const experiments = [
-  {file:'welly-mango-packaging', title:'Welly / Mango smoothie', detail:'Packaging imagery'},
-  {file:'welly-website', title:'Welly / Website', detail:'Digital design'},
-  {file:'sonora-underwraps', title:'Sonora / Under Wraps', detail:'GPT-generated moving image / independent concept'},
-  {file:'pogo-product', title:'POGO / The POGO that goes on', detail:'Independent concept / product and packaging'},
-  {file:'greenfield-hero', title:'Greenfield / Better Bacon', detail:'Independent concept / AI-generated packaging visualisation'},
-  {file:'greenfield-before', title:'Greenfield / Before Bacon', detail:'Independent concept / typography and identity'},
-].flatMap(x => { const image = reviewAsset(x.file); return image ? [{...x,image}] : []; });
 const sonoraVideos = import.meta.glob<string>('../../assets/review/marmalade/sonora-underwraps.mp4', { eager: true, query:'?url', import:'default' });
 const sonoraVideo = Object.values(sonoraVideos)[0];
-const tekspaceShots = [
-  {image:research, title:'Research site and vendor wall', href:'https://tekspace.com.au/research'},
-  {image:volumes, title:'Research library and volumes', href:'https://tekspace.com.au/research'},
-  {image:landscape, title:'Browser security landscape', href:'https://tekspace.com.au/research/browser-security#section-product'},
+
+const assets = '/review/marmalade';
+const clips = [
+  { name:'crates', label:'Two friends on crates, day and night', time:6 },
+  { name:'day-night', label:'Bucket hat, day to night', time:3 },
+  { name:'night-day', label:'Storefront, night to day', time:3 },
+  { name:'summer-247', label:'Three Summer 24/7 edits side by side', time:6 },
 ];
-const work = [
-  { href: '/film', title: 'Film', detail: 'Phosphene, After the Tone, Downpour' },
-  { href: '/studio/fearless-answers', title: 'Social & strategy', detail: '7-Eleven, Fearless & Answers' },
-  { href: '/studio', title: 'Campaigns & copy', detail: 'Afterpay to Coca-Cola' },
-  { href: '/tools', title: 'Tools & AI', detail: 'un-write, FA Almanac, collage cutouts' },
+const frames = [
+  ['horse','Two running horses around a painted landscape','18.25'],
+  ['dial','Circular Faster dial','18.75'],
+  ['car','Painted red sports car','19.25'],
+  ['rim','Close-up of a spoked wheel','19.75'],
 ];
 ---
 <BaseLayout register="studio" title={`For ${recipient}`} description={`Selected creative work for ${recipient}.`} noindex={true} wide={true}>
   <article class="screening">
-    <header class="letter">
-      <p class="meta eyebrow">Finn Astle / 2026</p>
-      <h1>For <span class="recipient">{recipient}'s</span> <span>eyes only.</span></h1>
-    </header>
     <div class="opening">
+    <header class="letter">
+      <p class="meta eyebrow">Finn Astle / Private screening</p>
+      <h1>For <span class="recipient">{recipient}'s</span> <span>eyes only.</span></h1>
+
+      <p class="note">Alex, here’s some of what I’ve written, shot and put in front of people.</p>
+      <a class="skip-reel" href="#summer">Straight to the work ↓</a>
+    </header>
       <figure class="screening-figure">
       <div class="screen" id="screening" tabindex="-1" data-reel data-poster={poster}>
         <a class="invitation" href={reel} data-play aria-label="Play Finn Astle's showreel (28 seconds, with sound)">
           <div class="field-ground" aria-hidden="true"></div>
           <div class="grid-plane exit-layer" aria-hidden="true" style="--dx:0%;--dy:-115%"></div>
           <div class="hud exit-layer" aria-hidden="true" style="--dx:0%;--dy:-115%">
-            <span class="hud-left">STBY / 9:16<br /><small>720 × 1280<br />30 FPS / H.264</small></span>
-            <span class="hud-right">00:00:00:00<br /><small>0:28 / SOUND ON</small></span>
+            <span class="hud-left">STBY / 9:16</span>
+            <span class="hud-right">WITH SOUND</span>
           </div>
           <div class="corners" aria-hidden="true">
             {['tl','tr','bl','br'].map(c => <i class:list={['corner','exit-layer',c]}></i>)}
@@ -103,7 +84,6 @@ const work = [
               </span>
             </span>)}
           </div>
-          <span class="field-title exit-layer" style="--dx:-120%;--dy:0%">Selected<br />work.</span>
           <span class="play-strip exit-layer" style="--dx:0%;--dy:500%"><span><i aria-hidden="true"></i>Play showreel</span><span class="duration">0:28</span></span>
           <div class="scale exit-layer" aria-hidden="true" style="--dx:0%;--dy:700%">{ticks.map(i => <i class:list={[i%5===0?'major':'minor']}></i>)}</div>
           <span class="proof exit-layer" aria-hidden="true" style="--dx:0%;--dy:400%">FA / VIEWFINDER / 01</span>
@@ -115,59 +95,54 @@ const work = [
       <a class="direct" href={reel}>Open video directly <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
       <p class="player-status" role="status" data-status></p>
     </figure>
-    <div class="opening-aside">
-      <p class="meta">01 / Creative energy</p>
-      <h2>video, words, image</h2>
-      <p>How it feels when I make and <a href="#experiments-title">the things I made on the way</a>.</p>
-      <div class="studio-pair">
-        <a href="/work/mays-end"><Image src={canvas} width={820} format="webp" alt="May’s End, a painted harbour scene in the studio" /></a>
-        <a href="/work/paper-universe"><Image src={studio} width={400} format="webp" alt="Paper Universe, small works on the studio shelves" /></a>
-        <span class="opening-flame" aria-hidden="true"><MarmaladeStamp mark="accent-flame" width={64} style="top:0;left:0" /></span>
-      </div>
     </div>
-    </div>
-    <section class="evidence" aria-labelledby="experiments-title">
-      <div class="section-intro">
-        <div class="studio-label">
-          <p class="meta">02 / In the lab</p>
-          <span aria-hidden="true" class="pair">
-            <Image src={tennis} width={96} alt="" loading="lazy" />
-            <span class="balance" style={`--drawing:url("${yin.src}")`}></span>
-          </span>
-        </div>
-        <h2 id="experiments-title">visual experimentation and digital craft</h2>
-        <p>From the mind to the studio to the day to day.</p>
+    <section id="summer" aria-labelledby="summer-title">
+      <p class="slug">01 / Commissioned social</p>
+      <h2 id="summer-title">Summer 24/7.</h2>
+      <p class="lead">If you’re open 24 hours a day, summer can last all night.</p>
+      <div class="edits">
+        {clips.map(({name,label,time},i) => (
+          <figure class={i===3?'wide-cut':'phone-cut'}>
+            <video controls playsinline muted preload="none" aria-label={label}
+              data-src={assets+'/summer/'+name+'.mp4'} data-cover={assets+'/summer/'+name+'.webp'}>
+              <a href={assets+'/summer/'+name+'.mp4'}>{label}</a>
+            </video>
+            <figcaption><a href={assets+'/summer/'+name+'.mp4'}>{label} ↗︎</a><span>0:0{time}</span></figcaption>
+          </figure>
+        ))}
       </div>
-      {(experiments.length > 0 || sonoraVideo) && <div class="rail-shell">
-        <div class="rail-head"><h3>Independent work</h3><span class="rail-controls"><span class="position" aria-live="polite" aria-atomic="true"></span><button type="button" data-rail-step="-1" aria-label="Previous experiment">←</button><button type="button" data-rail-step="1" aria-label="Next experiment">→</button></span></div>
-        <div class="work-rail" role="group" tabindex="0" aria-label="Creative experiments">
-          {sonoraVideo && <figure class="rail-item motion-item" style="--media-ratio:1.78"><video src={sonoraVideo} controls playsinline muted loop preload="none" poster={reviewAsset('sonora-underwraps')?.src} aria-label="Sonora Under Wraps, alley camera sighting"></video><figcaption><a href="https://uw.finnastle.com">Sonora / Under Wraps <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a><span>GPT-generated motion / independent concept</span></figcaption></figure>}
-          {experiments.filter(x=>!sonoraVideo || x.file!=='sonora-underwraps').map(item=><figure class="rail-item" style={`--media-ratio:${item.image.width / item.image.height}`}><Image src={item.image} width={Math.min(1200,item.image.width)} format="webp" alt={item.title} loading="lazy" /><figcaption><a href={item.image.src} target="_blank" rel="noopener" aria-label={`Open ${item.title} artwork`}>{item.title} <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a><span>{item.detail}</span></figcaption></figure>)}
-        </div>
-      </div>}
-      {caseCards.length > 0 && <div class="rail-shell">
-        <div class="rail-head"><h3>Commissioned work</h3><span class="rail-controls"><span class="position" aria-live="polite" aria-atomic="true"></span><button type="button" data-rail-step="-1" aria-label="Previous work">←</button><button type="button" data-rail-step="1" aria-label="Next work">→</button></span></div>
-        <div class="work-rail" role="group" tabindex="0" aria-label="Commissioned work">
-          {caseCards.map(item=><figure class="rail-item" style={`--media-ratio:${item.image.width / item.image.height}`}><Image src={item.image} width={Math.min(960,item.image.width)} format="webp" alt={item.title} loading="lazy" /><figcaption><a href={item.href}>{item.title} <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a><span>{item.detail}</span></figcaption></figure>)}
-        </div>
-      </div>}
-      <div class="advertising-cutouts">
-        <MarmaladeStamp mark="ink-d" width={50} rotate={-9} />
-        <MarmaladeStamp mark="ink-swoosh" width={86} rotate={-6} />
-        <MarmaladeStamp mark="nicotine-warning" width={246} alt="This product contains nicotine, which is a highly addictive substance." />
+      <div class="columns">
+        <p>I shot and cut these short social edits. I also wrote the transitions and social copy. We matched the action across two shoots so a single gesture could take you from day to night.</p>
+        <p class="credit"><a href="/studio#seven-eleven">7-Eleven / CHEP Network ↗︎</a><br/>Creative &amp; Copywriter · 2021–22<br/>Day and night placements</p>
       </div>
     </section>
-    <section class="evidence" aria-labelledby="ai-title">
-      <div class="section-intro"><p class="meta">03 / Process</p><h2 id="ai-title">How I work.</h2></div>
-      <div class="process">
+
+    <section aria-labelledby="work-title">
+      <p class="slug">02 / Selected work</p>
+      <h2 id="work-title">By hand, on screen, in words.</h2>
+      <div class="selection">
+        <figure>
+          <video src={assets+'/studies/studio.mp4'} poster={assets+'/studies/studio.webp'} controls muted playsinline preload="none" aria-label="Opening collage, a painted landscape builds around a yellow sun"></video>
+          <figcaption>Original artwork / AI-assisted edit · Silent</figcaption>
+        </figure>
         <div>
-          <p class="process-lead">I collect creativity.</p>
-          <p>Images, words, symbols and the little peculiarities of everyday culture.</p>
-          <p>On their own, they mean one thing. Put them together and they can mean something else entirely.</p>
-          <p>I've built a <a href="/tools/collage-cutouts">digital archive</a> of the things I find and the things I make. I use AI and develop my own tools to organise that material, experiment with it and make new connections.</p>
-          <p>It's how I make art. It's how I develop ideas.</p>
+          <figure class="line">
+            <blockquote>However you Christmas,<br/>Afterpay it.</blockquote>
+            <figcaption><a href="/studio">Afterpay / Commissioned copywriting ↗︎</a></figcaption>
+          </figure>
+          {sonoraVideo && <figure>
+            <figcaption class="before"><a href="https://uw.finnastle.com">Sonora / Under Wraps ↗︎</a><span>Independent concept · GPT-generated motion</span></figcaption>
+            <video src={sonoraVideo} poster={sonoraPoster.src} controls muted playsinline preload="none" aria-label="Under Wraps, an alley camera spots a tortilla"></video>
+          </figure>}
         </div>
-        <figure class="symbol-equations">
+      </div>
+    </section>
+
+    <section aria-labelledby="collect">
+      <p class="slug">03 / Process</p>
+      <h2 id="collect">I collect creativity.</h2>
+      <p class="lead">Sometimes all an image needs is a second image.</p>
+              <figure class="symbol-equations">
           <div class="equation-heading"><span>01–04 / Visual studies</span><span>Same horse. Different meaning.</span></div>
           <div class="equation-grid">
             {equations.map((equation,i) => (
@@ -182,48 +157,70 @@ const work = [
               </div>
             ))}
           </div>
-          <figcaption>New visual studies using my cutout archive. Same starting point, four different associations. The smoking reference is a study of advertising mythology.</figcaption>
+          <figcaption>Four studies from my cutout archive. The cigarette draws on the mythology of American advertising.</figcaption>
         </figure>
+      <div class="columns">
+        <p>I keep a <a href="/tools/collage-cutouts">digital archive</a> of things I find and things I make. I use AI to help organise it. In the reel, the jump from a horse to a sports car takes a second.</p>
+        <p>For the <a href="#screening">opening film</a>, I chose the shots and framed them. I used Claude and Python to turn a table of shots into an edit, then reviewed one frame every second.</p>
       </div>
-      <p class="process-sign">The <a href="#screening">film above</a> explores the same idea in motion.</p>
-      <p class="build-receipt">For the reel, I used Claude and Python to turn a table of shots into an edit. I framed each shot and reviewed the cut at one frame per second.</p>
-    </section>
-    <section class="evidence" aria-labelledby="paid-title">
-      <div class="section-intro"><p class="meta">04 / In practice</p><h2 id="paid-title">Making things at Tekspace.</h2></div>
-      <p class="research-intro">I designed and ran the Cyber Lab at Tekspace. On the research site, you can go from a wall of vendors to a side-by-side comparison of 13 browser security products.</p>
-      <div class="tekspace-shots">
-        {tekspaceShots.map(({image,title,href}) => (
-          <a href={href}>
-            <Image src={image} width={Math.min(1600,image.width)} format="webp" alt={title} loading="lazy" />
-            <span>{title} <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></span>
-          </a>
-        ))}
-      </div>
-      <div class="editorial-grid">
-        <p>The agentic AI workflow I built for the <a href="/studio#tekspace">Cyber Lab</a> helped us double output from one sprint to the next on the same budget.</p>
-        <p>I ran LinkedIn campaigns from creative and targeting through testing and reporting to the CEO. With $5,000 a week in media spend, six ads averaged a 1.75% click-through rate.</p>
+      <div class="strip">
+        {frames.map(([name,alt,time])=><figure>
+          <img src={assets+'/studies/'+name+'.webp'} width="432" height="768" loading="lazy" alt={alt}/>
+          <figcaption>{time}s</figcaption>
+        </figure>)}
       </div>
     </section>
-    <ApplicationCredentials credentials={[
-      {issuer:'Google / Coursera',title:'Google AI Professional Certificate',href:'https://coursera.org/verify/professional-cert/G820ON21BRMV'},
-      {issuer:'Google / Skillshop',title:'Google Ads',status:'Renewal due'},
-      {issuer:'HubSpot Academy',title:'Marketing Hub Software',validUntil:'1 Sep 2027'},
-      {issuer:'HubSpot Academy',title:'Inbound',validUntil:'30 Aug 2028'},
-      {issuer:'HubSpot Academy',title:'Content Marketing',validUntil:'30 Aug 2028'},
-    ]} />
-    <section class="evidence" aria-labelledby="work-title">
-      <div class="evidence-heading">
-        <div><p class="meta">05 / Index</p><h2 id="work-title">More work.</h2></div>
-        <span class="evidence-mark" style="--echo-size:56px" aria-hidden="true"><MarmaladeStamp mark="dispersal-falcon-flight" width={56} index={2} rotate={-8} style="top:0;left:0" /></span>
+
+    <section aria-labelledby="results">
+      <p class="slug">04 / Tekspace</p>
+      <h2 id="results"><strong>1.75%</strong> average click-through rate across six LinkedIn ads.</h2>
+      <p>I managed $5,000 a week in media spend. I owned creative, targeting, testing and campaign infrastructure, and reported to the CEO.</p>
+      <div class="columns results">
+        <div><h3>Twice the output.<br/>Same budget.</h3><p>The AI workflow I built for Tekspace’s Cyber Lab doubled output from one sprint to the next.</p></div>
+        <div><h3>13 products,<br/>side by side.</h3><p>I designed and ran the Cyber Lab. People could go from a wall of vendors to a comparison of 13 browser security products.</p></div>
       </div>
-      <nav aria-label="Selected portfolio work" class="work-index">
-        {work.map(item => <a href={item.href}><span><strong>{item.title}</strong><small>{item.detail}</small></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14 14 2M3 2h11v11"/></svg></a>)}
-      </nav>
+      <div class="research">
+        <a href="https://tekspace.com.au/research"><Image src={research} width={840} format="webp" loading="lazy" alt="Cyber Lab research homepage and vendor wall"/>Research hub ↗︎</a>
+        <a href="https://tekspace.com.au/research/browser-security#section-product"><Image src={landscape} width={840} format="webp" loading="lazy" alt="Browser security product landscape"/>Compare products ↗︎</a>
+      </div>
     </section>
-    <div class="signoff">
-      <span class="imprint" aria-hidden="true"><MarmaladeStamp mark="fa-imprint" width={64} rotate={-6} style="top:0;left:0" /></span>
-      <p>Finn Astle<br /><a href="mailto:finnastle@gmail.com">finnastle@gmail.com</a></p>
-      <span class="wink" aria-hidden="true"><Image src={wink} width={128} alt="" loading="lazy" /></span>
+
+    <section aria-labelledby="pitch">
+      <p class="slug">05 / For Marmalade · Independent pitch</p>
+      <h2 id="pitch">Payroll’s Thursday.<br/>They pay Friday.</h2>
+      <p class="lead">One day can feel like a very long time when you run a small business.</p>
+      <div class="paper" data-gap>
+        <div class="dates">
+          <label>Payroll date<span data-day>Thu</span><input type="date" value="2026-12-17" required aria-label="Payroll date"/></label>
+          <label>Expected payment<span data-day>Fri</span><input type="date" value="2026-12-18" required aria-label="Expected payment date"/></label>
+        </div>
+        <output aria-live="polite">Payment falls 1 day after payroll.</output>
+      </div>
+      <p class="credit">Try changing either date. This example shows timing only. Dates stay on your device.</p>
+      <div class="pilot">
+        <p class="slug">Proposed six-second film / AI video and audio · Fictional guest</p>
+        <h3>The Late Payment Show</h3>
+        <p>A late-night set, circa 1995. Blue curtains. A small business owner turns to the host.</p>
+        <dl>
+          <dt>00.00</dt><dd>“Payroll’s Thursday.”</dd>
+          <dt>02.00</dt><dd>“They pay Friday.”</dd>
+          <dt>03.50</dt><dd>Cut to a jar of marmalade behind a microphone.</dd>
+          <dt>04.50</dt><dd>“Long Thursday.”</dd>
+          <dt>05.40</dt><dd>Hold on the jar.</dd>
+        </dl>
+      </div>
+      <h3>Where I’d take it.</h3>
+      <div class="channels">
+        <p><b>Reddit</b>I’d listen for how owners talk about late invoices in small business communities. Where the rules allow, I’d answer questions openly as Marmalade and test paid placements separately.</p>
+        <p><b>LinkedIn</b>I’d run the interview against a still of the folded calendar with the same line. Then I’d ask a founder to talk through a week when the dates didn’t line up.</p>
+        <p><b>The calendar</b>I’d give people the date check above and follow each creative through to completed checks and qualified enquiries. With agreed attribution and confirmed new customers, I’d measure cost per customer.</p>
+      </div>
+    </section>
+    <div class="end">
+      <div aria-hidden="true" class="bird"><MarmaladeStamp mark="interruption-bird-stroke" width={150} style="top:0;left:0" /></div>
+      <p>Alex, thanks for the conversation.<br/>I’d love to make some of this with you.</p>
+      <div class="signature"><span aria-hidden="true"><MarmaladeStamp mark="signature-fa-sun" width={36} style="left:0;top:0"/></span>Finn Astle</div>
+      <a href="mailto:finnastle@gmail.com">finnastle@gmail.com</a> · <a href="/studio">More from the studio ↗︎</a>
     </div>
   </article>
 </BaseLayout>
@@ -275,11 +272,11 @@ const work = [
   .screen.is-tracking .gate-tracker i,.screen.is-tracking .gate-tracker b { animation:gate-polarity 4.8s step-end both; }
   @keyframes bird-register {
     0% {transform:translate(0,0);opacity:1;}
-    17% {opacity:0;}
+    17% {opacity:.75;}
     25% {transform:translate(9cqi,-2cqi) rotate(-4deg);opacity:1;}
-    47% {opacity:0;}
+    47% {opacity:.75;}
     62% {transform:translate(-4cqi,5cqi) rotate(2deg);opacity:1;}
-    84% {opacity:0;}
+    84% {opacity:.75;}
     92%,100% {transform:translate(0,0);opacity:1;}
   }
   @keyframes target-register {
@@ -294,7 +291,6 @@ const work = [
   @keyframes gate-exposure { 0%,25% {opacity:0;} 32% {opacity:1;} 47%,100% {opacity:0;} }
   @keyframes gate-polarity { 0%,25% {filter:none;} 32% {filter:invert(1);} 47%,100% {filter:none;} }
   .screen.is-clearing .art-drift,.screen.is-clearing .gate-tracker::before,.screen.is-clearing .gate-tracker i,.screen.is-clearing .gate-tracker b { animation:none; }
-  .field-title { position:absolute;left:9.5%;top:62%;font:italic 400 clamp(32px,17.8cqi,68px)/.84 'Instrument Serif',serif;letter-spacing:-.035em;white-space:nowrap; }
   .play-strip { position:absolute;left:4%;right:4%;top:81%;display:flex;align-items:center;min-height:44px;padding:0 4%;background:var(--ink);color:var(--paper);font:500 clamp(12px,5.2cqi,20px)/1.15 Inter,sans-serif;text-transform:uppercase; }
   .duration { margin-left:auto;font:400 clamp(10px,3.8cqi,14px) Cousine,monospace; }
   .play-strip i { display:inline-block; border-left:.7em solid; border-block:.42em solid transparent; margin-right:.55em; }
@@ -317,23 +313,6 @@ const work = [
   .player-status:empty { display: none; }
   .player-status { font-size: .75rem; }
   .evidence { border-top: 1px solid var(--line); margin-top: clamp(3.5rem, 7vw, 6rem); padding-top: clamp(2rem, 4vw, 3.5rem); }
-  .opening { display:grid; grid-template-columns:min(42%,clamp(14rem,calc(56.25svh - 9rem),24rem)) minmax(0,1fr); gap:clamp(2rem,7vw,7rem); align-items:center; }
-  .opening-aside { max-width:29rem; }
-  .opening-aside h2 { text-wrap:balance; }
-  .opening-aside p:last-of-type { max-width:34ch; }
-  .rail-controls button:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
-  .opening-aside { position:relative; min-width:0; }
-  .studio-pair { position:relative; display:grid; grid-template-columns: 2.2fr 1fr; align-items:end; gap:clamp(.4rem,1vw,.85rem); margin-top:var(--space-m); }
-  .studio-pair a { display:block; overflow:hidden; }
-  .studio-pair img { display:block; width:100%; height:auto; }
-  /* Keep the studio floor, trim the white backing below the photograph. */
-  .studio-pair a:first-child img { margin:-9% -2.5% -53%; width:105%; max-width:none; }
-  .studio-pair a:nth-child(2) { transform:translateY(16%); }
-  .opening-flame { position:absolute; right:4%; bottom:74%; width:64px; height:46px; pointer-events:none; }
-  .process { display:grid; grid-template-columns:1fr 1.14fr; align-items:center; gap:clamp(1.5rem,4vw,3rem); }
-  .process-lead { font-weight:600; }
-  .process-sign { max-width:68ch; margin:var(--space-m) 0 0; }
-  .symbol-equations { margin:0; min-width:0; }
   .equation-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.35rem; padding:.65rem .75rem; background:#ffef00; color:#111; font:500 .68rem/1.4 Cousine,monospace; }
   .equation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:#252525; border:1px solid #252525; }
   .equation { background:#faf8f0; color:#171717; padding:clamp(.55rem,1.5vw,1rem); min-width:0; }
@@ -345,120 +324,86 @@ const work = [
   .equation-horizon::before { content:""; position:absolute; top:62%; left:0; right:0; border-top:1px solid #171717; transform:rotate(-2deg); }
   .equation p { font:italic 400 clamp(1.25rem,2.8vw,2rem)/1 'Instrument Serif',serif; margin:.55rem 0 .15rem; }
   .symbol-equations figcaption { display:block; margin-top:.65rem; font:400 .76rem/1.5 var(--sans); }
-  @media (max-width:900px) {
-    .process { grid-template-columns:1fr; gap:1rem; }
-    .process > div { max-width:58ch; }
-    .symbol-equations { width:min(100%,32rem); }
-  }
-  @media (max-width:700px) {
-    .opening-aside { padding-bottom:1rem; }
-  }
-  .section-intro { max-width:40rem; margin-bottom:var(--space-m); }
-  .section-intro .meta,.opening-aside .meta { margin-bottom:var(--space-xs); }
-  .editorial-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(1.5rem,5vw,5rem); align-items:start; }
-  .rail-shell { margin-top:var(--space-m); min-width:0; }
-  .rail-shell + .rail-shell { margin-top:clamp(4rem,7vw,6rem); padding-top:clamp(2rem,4vw,3rem); border-top:1px solid var(--line-strong); }
-  .advertising-cutouts {
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:.65rem clamp(.8rem,2vw,1.35rem);
-    margin-top:var(--space-m);
-  }
-  .advertising-cutouts :global(.stamp--mark) {
-    position:static;
-    flex:none;
-    max-width:100%;
-  }
-  .rail-head { display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:1rem; }
-  .rail-head h3 { margin:0; color:var(--ink); font:500 clamp(.95rem,1.6vw,1.15rem)/1.25 var(--sans); letter-spacing:-.02em; text-transform:none; }
-  .rail-controls { display:none; align-items:center; }
-  .rail-shell.is-enhanced .rail-controls { display:flex; }
-  .position { font:.75rem var(--mono); color:var(--graphite); margin-right:.5rem; white-space:nowrap; }
-  .rail-controls button { font:1.4rem var(--sans); width:44px; height:44px; background:transparent; color:var(--ink); border:0; cursor:pointer; }
-  .work-rail {
-    --frame:clamp(12rem,28vw,23rem);
-    --gap:clamp(1.5rem,3.5vw,3.5rem);
-    position:relative; display:flex; gap:var(--gap); overflow-x:auto;
-    scroll-snap-type:x mandatory; overscroll-behavior-inline:contain; scrollbar-width:none;
-  }
-  .work-rail::-webkit-scrollbar { display:none; }
-  .rail-item { margin:0; flex:0 0 min(89%,calc(var(--frame) * var(--media-ratio))); min-width:0; scroll-snap-align:start; }
-  /* Leave room for the last work to settle at the same left edge. */
-  .rail-item:last-child { margin-right:max(11%,calc(100% - var(--frame) * var(--media-ratio))); }
-  .rail-item img,.rail-item video { width:100%; height:var(--frame); display:block; object-fit:contain; object-position:left center; }
-  .rail-item figcaption { display:grid; gap:.35rem; text-align:left; padding-bottom:.4rem; }
-  .rail-item figcaption a { width:fit-content; color:var(--ink); font-weight:500; min-height:1.4rem; }
-  .is-enhanced .rail-item img { cursor:pointer; }
-  .is-enhanced .rail-item:not(.current) figcaption { visibility:hidden; }
-  .is-enhanced .rail-item:not(.current) img { opacity:.5; }
-  @media (prefers-reduced-motion:no-preference) { .rail-item img { transition:opacity .2s; } }
-  @media (max-width:500px) {
-    .work-rail { --frame:min(54vw,15rem); --gap:1.25rem; }
-    .rail-item { flex-basis:87%; }
-    .rail-item:last-child { margin-right:13%; }
-    .rail-item img { object-position:left center; }
-    .position { margin:0; font-size:.7rem; }
-  }
-  .research-intro { max-width:68ch; }
-  .tekspace-shots { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-s); margin:var(--space-m) 0; }
-  .tekspace-shots a { font:500 .9rem/1.5 var(--sans); }
-  .tekspace-shots span { display:block; padding-block:.7rem; }
-
-  .work-rail:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
-  .screen:has(:focus-visible) { outline:2px solid var(--ink); outline-offset:4px; }
-  .work-rail a:focus-visible { outline-offset:0; }
-  .tekspace-shots img { display:block; width:100%; height:auto; border:1px solid var(--line); }
-  .tekspace-shots a:first-child { grid-column:1 / -1; }
-
-
-  @media(max-width:700px) { .opening,.editorial-grid,.tekspace-shots { grid-template-columns:minmax(0,1fr); gap:var(--space-m); } .screening-figure { width:min(100%,clamp(14rem,calc(56.25svh - 8.75rem),23rem)); margin:auto; } }
-  @media(prefers-reduced-motion:reduce){ .work-rail { scroll-behavior:auto; } }
-  .evidence-heading { display:flex; align-items:flex-start; gap:var(--space-xs); }
-  .evidence-heading h2 { flex:1; }
-  .evidence-mark { display:block; position:relative; flex:0 0 var(--echo-size); width:var(--echo-size); min-height:var(--echo-size); margin-top:.35rem; }
-  .evidence-heading { min-height: 4.5rem; }
-  .build-receipt { margin:var(--space-m) 0 0; padding-top:var(--space-s); border-top:1px solid var(--line); color:var(--graphite); font:400 .875rem/1.55 var(--sans); max-width:74ch; }
-  .work-index a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: var(--space-s); min-height: 76px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-  .work-index strong, .work-index small { display: block; }
-  .work-index small { color: var(--graphite); font: 400 .75rem/1.5 Inter, sans-serif; }
   .screening a svg { flex:none; margin-left:.4em; vertical-align:middle; width:.9em; height:.9em; }
   .screening [id] { scroll-margin-top:5rem; }
-  .rail-controls button:hover { background:var(--ink); color:var(--paper); }
-  .opening-aside a { text-underline-offset:.18em; }
   .recipient { color:#e5451a; }
   .proof-mark { position:absolute; right:6%; bottom:2.6%; }
-  .studio-label { display:flex; align-items:center; justify-content:space-between; position:relative; }
-  .pair { position:absolute; right:0; bottom:0; display:flex; align-items:center; gap:.25rem; transform:rotate(-8deg); }
-  .pair img { width:clamp(1.55rem,3.5vw,2.8rem); height:auto; }
-  .balance { display:block; width:clamp(2.1rem,5.2vw,4rem); aspect-ratio:453/358; background:var(--ink); mask:var(--drawing) center / contain no-repeat; }
-  .references { margin:var(--space-m) 0 0; display:grid; grid-template-columns:1.35fr 1fr; align-items:center; gap:1rem; }
-  .scraps { display:flex; align-items:center; }
-  .scraps img { width:38%; height:auto; transform:rotate(-4deg); }
-  .scraps img + img { width:56%; margin-left:-4%; transform:rotate(4deg); }
-  .references figcaption { grid-row:2; grid-column:1/-1; margin:0; font-size:.76rem; }
-  .horses { width:min(100%,260px); position:relative; display:block; justify-self:center; aspect-ratio:2.5; }
-  .horses :global(.stamp--mark) { width:100% !important; }
-  .signoff { margin-top:var(--space-xl); display:flex; align-items:center; gap:var(--space-s); }
-  .signoff p { margin:0; }
-  .imprint { position:relative; width:64px; height:45px; }
-  .wink { width:3rem; height:2.65rem; overflow:hidden; margin-left:auto; transform:rotate(8deg); }
-  .wink img { display:block; width:100%; height:auto; }
-  @media(max-width:600px) {
-    .references { grid-template-columns:1fr; gap:.65rem; }
-    .references figcaption { grid-row:3; }
-    .horses { width:220px; justify-self:end; }
-    .signoff { gap:.85rem; font-size:.875rem; }
-    .wink { width:2.15rem; height:1.9rem; }
-    .imprint { width:46px; height:33px; }
-    .imprint :global(.stamp--mark) { width:100% !important; }
-  }
-  @media (max-width: 480px) {
-    .screening { padding-top:1rem; }
-    .evidence { margin-top: 4.5rem; padding-top: var(--space-m); }
-  }
   a:focus-visible, .screen :global(video:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { .exit-layer,.field-ground { transition:none !important; } .art-drift,.gate-tracker,.gate-tracker::before,.gate-tracker i,.gate-tracker b,.shutter-pulse { animation:none !important; } }
+  .screening {font:400 1.04rem/1.55 var(--sans)}
+  .screening p {max-width:57ch}
+  .screening a {text-underline-offset:.2em}
+  .opening,.columns,.selection,.research,.channels {display:grid;gap:clamp(1rem,4vw,3rem);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opening {align-items:center;grid-template-columns:1.3fr 1fr}
+  .letter {margin:0}
+  .note,.lead {font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.4}
+  .note {margin-top:1.4rem}
+  .skip-reel,.credit,.research a,.end a {font:400 .9rem/1.55 var(--sans)}
+  .screening-figure {max-width:min(24rem,43svh);margin:auto}
+  section,.end {margin-top:clamp(4rem,9vw,8rem);border-top:1px solid var(--ink);padding-top:1.1rem}
+  .slug,.strip figcaption,dt,.signature {font:400 .78rem/1.5 Cousine,monospace;text-transform:uppercase;letter-spacing:.035em}
+  .slug {display:flex;justify-content:space-between;gap:1em;margin-bottom:clamp(1.8rem,5vw,4rem)}
+  .slug::after {content:'+';font:1.3rem/1 Cousine,monospace}
+  h2 {font-size:clamp(2.6rem,7vw,5.4rem);text-wrap:balance;margin-bottom:1.2rem}
+  .lead {margin-bottom:2rem}
+  figure,blockquote {margin:0;min-width:0}
+  video,.strip img,.research img {display:block;width:100%;height:auto;background:#111}
+  figcaption,.credit {color:var(--graphite);flex-wrap:wrap;margin-top:.7rem}
+  figcaption a {color:inherit}
+  .edits {display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .edits figure:first-child,.wide-cut {grid-column:1/-1}
+  .edits video {aspect-ratio:4/5}
+  .wide-cut video {aspect-ratio:12/5}
+  .phone-cut {display:none}
+  .columns {margin-top:2rem}
+  .columns p {margin:0}
+  .selection {grid-template-columns: .78fr 1.22fr;align-items:center;margin-top:3rem}
+  .selection>figure video {aspect-ratio:9/16}
+  .selection>div video {aspect-ratio:16/9}
+  .line {padding:2rem 0 3rem;border-block:1px solid var(--line-strong);margin-bottom:2.5rem}
+  blockquote,.end>p,.screening h3 {font:italic 400 clamp(2.2rem,4.6vw,3.6rem)/1.03 'Instrument Serif',serif;text-transform:none;letter-spacing:-.02em;color:inherit;margin:0 0 1.2rem;padding:0;border:none}
+  .before {margin:0 0 .65rem}
+  .strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.22rem,1vw,.75rem);margin-top:2.5rem}
+  .strip figcaption {font-size:clamp(.65rem,2vw,.8rem)}
+  #results {max-width:20ch;font-size:clamp(2.2rem,5vw,4rem)}
+  #results strong {display:block;font:500 clamp(5rem,15vw,11rem)/1 var(--sans);letter-spacing:-.08em;margin:0 0 .6rem -.045em}
+  .results,.research {margin-top:3rem}
+  .results>div {border-top:1px solid var(--line-strong);padding-top:1.5rem}
+  .research img {margin-bottom:.8rem;border:1px solid var(--line)}
+  .paper {background:#f6f3e9;color:#191814;border:1px solid #48463e}
+  .dates {position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:linear-gradient(100deg,#fffdf6 30%,#e5e0d3 48%,#989285 49.9%,#fffdf6 50%,#ece8dc)}
+  .dates label {display:flex;flex-direction:column;align-items:center;font:500 clamp(.76rem,2vw,1rem)/1.5 var(--sans);padding:clamp(1rem,4vw,3rem) .25rem}
+  .dates span {font:italic 400 clamp(3.6rem,12vw,9rem)/1 'Instrument Serif',serif;margin:.7rem 0 1.3rem}
+  input {box-sizing:border-box;max-width:100%;min-width:0;min-height:44px;padding:2px;border:1px solid #888479;background:#fffdf6;color:#191814;color-scheme:light;font:400 clamp(.75rem,2vw,1rem) var(--sans)}
+  output {display:block;text-align:center;padding:1rem .4rem;border-top:1px solid;font-weight:500}
+  .pilot {margin:clamp(3rem,7vw,6rem) auto;padding:clamp(1rem,5vw,4rem);color:var(--paper);background:var(--ink)}
+  dl {display:grid;grid-template-columns:auto 1fr;gap:1.2rem;margin:2rem 0 0;border-top:1px solid;padding-top:1.5rem}
+  dt {padding-top:.2rem}
+  dd {margin:0}
+  .channels {grid-template-columns:repeat(3,minmax(0,1fr));font-size:.98rem}
+  .channels b {display:block;margin-bottom:.5rem}
+  .bird {position:relative;width:150px;height:6rem;margin:2.5rem auto 2rem;transform:rotate(-9deg)}
+  .signature {display:flex;align-items:center;gap:.6rem;margin:2rem 0 .6rem}
+  .signature span {position:relative;width:36px;height:34px}
+  @media(max-width:700px){
+    .opening,.selection,.columns,.channels,.research {grid-template-columns:minmax(0,1fr)}
+    .opening {gap:1rem}
+    .skip-reel,.wide-cut {display:none}
+    .phone-cut {display:block}
+    .note {font-size:1rem;margin:1rem 0 0}
+    .screening-figure {max-width:min(100%,clamp(13rem,36svh,22rem))}
+    .selection>figure {width:83%;margin:auto}
+    .selection {gap:2.8rem}
+    .results,.research {gap:2rem}
+    .end a {display:inline-block;padding-block:.75rem}
+    .equation-heading {font-size:.76rem}
+  }
+  @media(max-width:370px){ .equation-grid {grid-template-columns:1fr} .letter h1 {font-size:2.8rem} }
+  .screening .end {display:block}
+  .end a {display:inline-flex;min-height:44px;align-items:center}
+  .screening input:focus-visible {outline:2px solid #191814;outline-offset:2px}
+  .edits figcaption {font-size:.8rem}
+  @media(max-width:700px){.edits figcaption a{min-height:44px}.edits figcaption{gap:.1rem}}
 </style>
 <script>
   // One registration sequence when the field becomes visible, then a static invitation.
@@ -471,46 +416,48 @@ const work = [
       fields.forEach(field => observer.observe(field));
     } else fields.forEach(field => field.classList.add('is-tracking'));
   }
-  document.querySelectorAll<HTMLElement>('.rail-shell').forEach(shell => {
-    const rail = shell.querySelector<HTMLElement>('.work-rail');
-    if (!rail) return;
-    const items = Array.from(rail.querySelectorAll<HTMLElement>('.rail-item'));
-    if (items.length < 2) return;
-    const position = shell.querySelector<HTMLElement>('.position')!;
-    let current = -1;
-    const sync = () => {
-      const distance = (item: HTMLElement) => Math.abs(item.offsetLeft - rail.scrollLeft);
-      const active = items.reduce((a,b) => distance(a) <= distance(b) ? a : b);
-      const index = items.indexOf(active);
-      if (index === current) return;
-      items[current]?.classList.remove('current');
-      items[current]?.querySelector('video')?.pause();
-      active.classList.add('current');
-      current = index;
-      position.textContent = `${index + 1} / ${items.length}`;
+  const desktop = matchMedia("not all and (max-width:700px)");
+  const setClips = () => {
+    document.querySelectorAll<HTMLVideoElement>('.edits video').forEach(video => {
+      if (desktop.matches === !!video.closest('.wide-cut')) {
+        video.poster = video.dataset.cover!;
+        video.src = video.dataset.src!;
+      } else {
+        video.pause();
+        video.removeAttribute('src');
+        video.removeAttribute('poster');
+        video.load();
+      }
+    });
+  };
+  desktop.addEventListener('change',setClips);
+  setClips();
+  const observe = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) if (!entry.isIntersecting) (entry.target as HTMLVideoElement).pause();
+  }) : null;
+  document.querySelector('.screening')?.addEventListener('play', event => {
+    const current = event.target;
+    if (!(current instanceof HTMLVideoElement)) return;
+    document.querySelectorAll<HTMLVideoElement>('.screening video').forEach(v => { if (v !== current) v.pause(); });
+    observe?.observe(current);
+  },true);
+
+  const calendar = document.querySelector<HTMLElement>('[data-gap]');
+  if (calendar) {
+    const inputs = Array.from(calendar.querySelectorAll('input'));
+    const names = calendar.querySelectorAll<HTMLElement>('[data-day]');
+    const weekday = new Intl.DateTimeFormat('en-AU',{weekday:'short',timeZone:'UTC'});
+    const refresh = () => {
+      const dates = inputs.map(input => input.valueAsNumber);
+      dates.forEach((date,i) => names[i].textContent = Number.isFinite(date) ? weekday.format(date) : '–');
+      const days = (dates[1]-dates[0])/86400000;
+      calendar.querySelector('output')!.textContent = !Number.isFinite(days) ? 'Choose both dates.'
+        : days === 0 ? 'Payment and payroll fall on the same day.'
+        : `Payment falls ${Math.abs(days)} day${Math.abs(days)===1?'':'s'} ${days>0?'after':'before'} payroll.`;
     };
-    const move = (step: number) => {
-      const index = (current + step + items.length) % items.length;
-      const smooth = Math.abs(current - index) === 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      rail.scrollTo({left:items[index].offsetLeft, behavior:smooth ? 'smooth' : 'auto'});
-    };
-    sync();
-    shell.classList.add('is-enhanced');
-    rail.addEventListener('scroll', sync, {passive:true});
-    new ResizeObserver(sync).observe(rail);
-    shell.querySelectorAll<HTMLButtonElement>('[data-rail-step]').forEach(button => {
-      button.addEventListener('click', () => move(Number(button.dataset.railStep)));
-    });
-    rail.addEventListener('keydown', event => {
-      if (event.target !== rail || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
-      event.preventDefault();
-      move(event.key === 'ArrowRight' ? 1 : -1);
-    });
-    // Native video controls and caption links keep their own click behaviour.
-    items.forEach((item,index) => {
-      item.querySelector('img')?.addEventListener('click', () => move(index === current ? 1 : index - current));
-    });
-  });
+    calendar.addEventListener('input',refresh);
+    refresh();
+  }
   document.querySelectorAll<HTMLAnchorElement>('[data-play]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -547,3 +494,4 @@ const work = [
     });
   });
 </script>
+
