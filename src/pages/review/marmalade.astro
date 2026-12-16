@@ -14,10 +14,10 @@ const cutout = (id:string) => {
 };
 const processHorse = cutout('digital-horse-running-pink');
 const equations = [
-  { label:'Painted red sports car', result:'Horsepower', asset:{file:'/review/marmalade/process-car.png',width:768,height:486} },
-  { label:'Chequered strip', result:'A day at the races', asset:cutout('checkered-flag') },
-  { label:'Graphic setting sun', result:'Freedom', asset:{file:'/review/marmalade/process-sunset.png',width:768,height:327} },
-  { label:'Painted cigarette', result:'Americana', asset:{file:'/review/marmalade/process-cigarette.png',width:768,height:139} },
+  { label:'Sports car', result:'Horsepower', asset:{file:'/review/marmalade/process-car.png',width:768,height:486} },
+  { label:'Chequered flag', result:'A day at the races', asset:cutout('checkered-flag') },
+  { label:'Cigarette', result:'Americana', asset:{file:'/review/marmalade/process-cigarette.png',width:768,height:139} },
+  { label:'Setting sun', result:'Freedom', asset:{file:'/review/marmalade/process-sunset.png',width:768,height:327} },
 ];
 const recipient = 'Marmalade';
 import MarmaladeStamp from '../../components/MarmaladeStamp.astro';
@@ -45,12 +45,12 @@ const clips = [
   { name:'crates', label:'Two friends on crates, day and night', time:6 },
   { name:'day-night', label:'Bucket hat, day to night', time:3 },
   { name:'night-day', label:'Storefront, night to day', time:3 },
-  { name:'summer-247', label:'Three Summer 24/7 edits side by side', time:6 },
+  { name:'summer-247', label:'Three social edits shown together', time:6 },
 ];
 const frames = [
   ['horse','Two running horses around a painted landscape','18.25'],
   ['dial','Circular Faster dial','18.75'],
-  ['car','Painted red sports car','19.25'],
+  ['car','Sports car','19.25'],
   ['rim','Close-up of a spoked wheel','19.75'],
 ];
 ---
@@ -112,8 +112,8 @@ const frames = [
         ))}
       </div>
       <div class="columns">
-        <p>I shot and cut these short social edits. I also wrote the transitions and social copy. We matched the action across two shoots so a single gesture could take you from day to night.</p>
-        <p class="credit"><a href="/studio#seven-eleven">7-Eleven / CHEP Network ↗︎</a><br/>Creative &amp; Copywriter · 2021–22<br/>Day and night placements</p>
+        <p>We matched the action across two shoots so the same gesture could take you from day to night. I wrote the transitions and social copy. I also shot and cut these clips.</p>
+        <p class="credit"><a href="/studio#seven-eleven">7-Eleven / CHEP Network ↗︎</a><br/>Creative &amp; Copywriter · 2021–22<br/>Social edits · Silent</p>
       </div>
     </section>
 
@@ -141,34 +141,53 @@ const frames = [
     <section aria-labelledby="collect">
       <p class="slug">03 / Process</p>
       <h2 id="collect">I collect creativity.</h2>
-      <p class="lead">Sometimes all an image needs is a second image.</p>
-              <figure class="symbol-equations">
-          <div class="equation-heading"><span>01–04 / Visual studies</span><span>Same horse. Different meaning.</span></div>
-          <div class="equation-grid">
-            {equations.map((equation,i) => (
-              <div class="equation">
-                <span class="equation-index">0{i+1}</span>
-                <div class="equation-pair">
-                  <img src={processHorse.file} width={processHorse.width} height={processHorse.height} alt="Painted pink horse" loading="lazy" decoding="async" />
-                  <span class="equation-plus" aria-hidden="true">+</span>
-                  {equation.asset ? <img src={equation.asset.file} width={equation.asset.width} height={equation.asset.height} alt={equation.label} loading="lazy" decoding="async" /> : <span class="equation-horizon" role="img" aria-label="A drawn horizon line"></span>}
-                </div>
-                <p><span aria-hidden="true">= </span>{equation.result}</p>
+      <p class="lead">Keep the horse. Change what’s beside it.</p>
+      <figure class="symbol-equations">
+        <div class="equation-heading"><span>Same horse</span><span>01–04 / Visual studies</span></div>
+        <div class="equation-grid">
+          {equations.map(({label,result,asset}) => (
+            <div class="equation">
+              <div class="equation-pair">
+                <img src={processHorse.file} width={processHorse.width} height={processHorse.height} alt="Pink horse" loading="lazy" />
+                <span class="equation-plus" aria-hidden="true">+</span>
+                <img src={asset.file} width={asset.width} height={asset.height} alt={label} loading="lazy" />
               </div>
-            ))}
-          </div>
-          <figcaption>Four studies from my cutout archive. The cigarette draws on the mythology of American advertising.</figcaption>
-        </figure>
+              <p>{result}</p>
+            </div>
+          ))}
+        </div>
+        <div class="choices" role="group" aria-label="Choose a second image" hidden>
+          {equations.map(({asset,label,result},i) => (
+            <button type="button" aria-label={label + ' — ' + result} aria-pressed={i===0}>
+              <img src={asset.file} alt="" loading="lazy" />
+              {result}
+            </button>
+          ))}
+        </div>
+      </figure>
       <div class="columns">
-        <p>I keep a <a href="/tools/collage-cutouts">digital archive</a> of things I find and things I make. I use AI to help organise it. In the reel, the jump from a horse to a sports car takes a second.</p>
-        <p>For the <a href="#screening">opening film</a>, I chose the shots and framed them. I used Claude and Python to turn a table of shots into an edit, then reviewed one frame every second.</p>
+        <p>I keep a <a href="/tools/collage-cutouts">collection of things I find and make</a>. AI helps me organise it. A cigarette brings back the Marlboro Man. A setting sun lets the same horse run free.</p>
+        <p>In the <a href="#screening">opening film</a>, I cut from horses to a dial, a sports car and a wheel. I chose the shots and framed them. Claude and Python helped turn my shot list into the edit.</p>
       </div>
-      <div class="strip">
-        {frames.map(([name,alt,time])=><figure>
-          <img src={assets+'/studies/'+name+'.webp'} width="432" height="768" loading="lazy" alt={alt}/>
-          <figcaption>{time}s</figcaption>
-        </figure>)}
-      </div>
+      <figure class="sequence">
+        <div class="strip">
+          {frames.map(([name,alt,time])=><figure>
+            <img src={assets+'/studies/'+name+'.webp'} width="432" height="768" loading="lazy" alt={alt}/>
+            <figcaption>{time}s</figcaption>
+          </figure>)}
+        </div>
+        <figcaption>
+          <details>
+            <summary>Inside the edit · 43 frames</summary>
+            <p>After the horses, these three shots take 1.43 seconds at 30 frames per second.</p>
+            <ol>
+              <li><code>06_faster1927.mp4</code> <span>19 frames</span></li>
+              <li><code>07_car_green.mp4</code> <span>13 frames</span></li>
+              <li><code>08_wheel.mp4</code> <span>11 frames</span></li>
+            </ol>
+          </details>
+        </figcaption>
+      </figure>
     </section>
 
     <section aria-labelledby="results">
@@ -188,32 +207,33 @@ const frames = [
     <section aria-labelledby="pitch">
       <p class="slug">05 / For Marmalade · Independent pitch</p>
       <h2 id="pitch">Payroll’s Thursday.<br/>They pay Friday.</h2>
-      <p class="lead">One day can feel like a very long time when you run a small business.</p>
+      <p class="lead">The money’s coming in. The wages have to go out first.</p>
       <div class="paper" data-gap>
         <div class="dates">
           <label>Payroll date<span data-day>Thu</span><input type="date" value="2026-12-17" required aria-label="Payroll date"/></label>
-          <label>Expected payment<span data-day>Fri</span><input type="date" value="2026-12-18" required aria-label="Expected payment date"/></label>
+          <label>Expected payment date<span data-day>Fri</span><input type="date" value="2026-12-18" required aria-label="Expected payment date"/></label>
         </div>
         <output aria-live="polite">Payment falls 1 day after payroll.</output>
       </div>
-      <p class="credit">Try changing either date. This example shows timing only. Dates stay on your device.</p>
+      <p class="credit">Change either date to see the gap. Both dates stay on your device.</p>
       <div class="pilot">
-        <p class="slug">Proposed six-second film / AI video and audio · Fictional guest</p>
+        <p class="slug">Proposed six-second film · Fictional guest</p>
         <h3>The Late Payment Show</h3>
-        <p>A late-night set, circa 1995. Blue curtains. A small business owner turns to the host.</p>
+        <p>Blue curtains. A wood veneer desk. It’s 1995. A small business owner turns to the host.</p>
         <dl>
           <dt>00.00</dt><dd>“Payroll’s Thursday.”</dd>
           <dt>02.00</dt><dd>“They pay Friday.”</dd>
-          <dt>03.50</dt><dd>Cut to a jar of marmalade behind a microphone.</dd>
-          <dt>04.50</dt><dd>“Long Thursday.”</dd>
-          <dt>05.40</dt><dd>Hold on the jar.</dd>
+          <dt>03.50</dt><dd>Reverse angle. A jar of marmalade sits alone behind a microphone.</dd>
+          <dt>04.50</dt><dd>The host, deadpan. “Long Thursday.”</dd>
+          <dt>05.40</dt><dd>Hold on the jar. Cut back to the guest.</dd>
         </dl>
+        <p class="production">I’d use AI for the picture and sound, then set the label and captions by hand.</p>
       </div>
       <h3>Where I’d take it.</h3>
       <div class="channels">
-        <p><b>Reddit</b>I’d listen for how owners talk about late invoices in small business communities. Where the rules allow, I’d answer questions openly as Marmalade and test paid placements separately.</p>
-        <p><b>LinkedIn</b>I’d run the interview against a still of the folded calendar with the same line. Then I’d ask a founder to talk through a week when the dates didn’t line up.</p>
-        <p><b>The calendar</b>I’d give people the date check above and follow each creative through to completed checks and qualified enquiries. With agreed attribution and confirmed new customers, I’d measure cost per customer.</p>
+        <p><b>Reddit</b>I’d listen for the words owners use when invoices run late. Where community rules allow, I’d answer as Marmalade and test ads separately.</p>
+        <p><b>LinkedIn</b>I’d test the six-second film against a folded calendar using the same line. Then I’d invite a founder to talk through a week when the dates didn’t line up.</p>
+        <p><b>Cost per customer</b>I’d compare completed date checks and qualified enquiries for each ad. Once we agreed how to attribute new customers, I’d divide each ad’s spend by the customers it brought in.</p>
       </div>
     </section>
     <div class="end">
@@ -316,14 +336,30 @@ const frames = [
   .equation-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.35rem; padding:.65rem .75rem; background:#ffef00; color:#111; font:500 .68rem/1.4 Cousine,monospace; }
   .equation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:#252525; border:1px solid #252525; }
   .equation { background:#faf8f0; color:#171717; padding:clamp(.55rem,1.5vw,1rem); min-width:0; }
-  .equation-index { font:400 .68rem/1 Cousine,monospace; }
   .equation-pair { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:.25rem; min-height:clamp(4.8rem,10vw,7rem); }
   .equation-pair img { width:100%; height:clamp(4rem,9vw,6.5rem); object-fit:contain; display:block; mix-blend-mode:multiply; }
   .equation-plus { font:400 1rem/1 Cousine,monospace; }
-  .equation-horizon { display:block; height:clamp(4rem,9vw,6.5rem); position:relative; }
-  .equation-horizon::before { content:""; position:absolute; top:62%; left:0; right:0; border-top:1px solid #171717; transform:rotate(-2deg); }
   .equation p { font:italic 400 clamp(1.25rem,2.8vw,2rem)/1 'Instrument Serif',serif; margin:.55rem 0 .15rem; }
-  .symbol-equations figcaption { display:block; margin-top:.65rem; font:400 .76rem/1.5 var(--sans); }
+  .equation[hidden] {display:none}
+  .interactive .equation-grid {grid-template-columns:1fr;text-align:center}
+  .interactive .equation-pair {max-width:36rem;margin:0 auto;gap:3%}
+  .interactive .equation-pair img {height:clamp(7rem,20vw,13rem)}
+  .interactive .equation-plus {font-size:1.6rem}
+  .interactive .equation p {font-size:clamp(2rem,5vw,3.6rem);margin:.25rem 0 1rem}
+  .choices:not([hidden]) {display:grid;grid-template-columns:repeat(4,1fr);background:#252525;gap:1px;border:1px solid #252525;border-top:0}
+  .choices button {display:grid;justify-items:center;gap:.6rem;align-content:start;background:#faf8f0;color:#171717;min-width:0;padding:1rem .35rem;cursor:pointer;border:0;font:500 .87rem/1.3 var(--sans)}
+  .choices img {width:100%;max-width:6rem;height:2.6rem;object-fit:contain;mix-blend-mode:multiply}
+  /* The archive flag has a wide strip centred on a square transparent canvas. */
+  .choices img[src$="checkered-flag.webp"],.equation-pair img[src$="checkered-flag.webp"] {object-fit:cover}
+  .choices button[aria-pressed=true] {background:#ffef00}
+  .choices button:focus-visible {outline:3px solid #171717;outline-offset:-5px}
+  .choices button:hover {text-decoration:underline;text-underline-offset:.2em}
+  @media(max-width:640px){.choices:not([hidden]) {grid-template-columns:repeat(2,1fr)}}
+  .sequence details {width:100%;border-block:1px solid var(--line);font:400 .94rem/1.5 var(--sans)}
+  .sequence summary {padding:.85rem 0;color:var(--ink);cursor:pointer}
+  .sequence ol {padding:0;margin:0 0 1rem}
+  .sequence li {display:flex;justify-content:space-between;gap:.5rem;padding:.4rem 0}
+  .sequence code {font:400 .85rem/1.5 Cousine,monospace}
   .screening a svg { flex:none; margin-left:.4em; vertical-align:middle; width:.9em; height:.9em; }
   .screening [id] { scroll-margin-top:5rem; }
   .recipient { color:#e5451a; }
@@ -371,11 +407,13 @@ const frames = [
   .results>div {border-top:1px solid var(--line-strong);padding-top:1.5rem}
   .research img {margin-bottom:.8rem;border:1px solid var(--line)}
   .paper {background:#f6f3e9;color:#191814;border:1px solid #48463e}
-  .dates {position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:linear-gradient(100deg,#fffdf6 30%,#e5e0d3 48%,#989285 49.9%,#fffdf6 50%,#ece8dc)}
+  .dates {position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:linear-gradient(90deg,#fffdf6 24%,#eee9dc 41%,#c6bfb1 49%,#887f70 49.9%,#f4efdf 50%,#fffdf6 54%,#ece8dc)}
+  .dates::after {content:"";position:absolute;inset:0 50% 0 auto;width:1px;background:#716958;pointer-events:none}
   .dates label {display:flex;flex-direction:column;align-items:center;font:500 clamp(.76rem,2vw,1rem)/1.5 var(--sans);padding:clamp(1rem,4vw,3rem) .25rem}
-  .dates span {font:italic 400 clamp(3.6rem,12vw,9rem)/1 'Instrument Serif',serif;margin:.7rem 0 1.3rem}
+  .dates span {font:italic 400 clamp(3.6rem,12vw,9rem)/1 'Instrument Serif',serif;margin:auto 0 1.3rem;padding-top:.7rem}
   input {box-sizing:border-box;max-width:100%;min-width:0;min-height:44px;padding:2px;border:1px solid #888479;background:#fffdf6;color:#191814;color-scheme:light;font:400 clamp(.75rem,2vw,1rem) var(--sans)}
   output {display:block;text-align:center;padding:1rem .4rem;border-top:1px solid;font-weight:500}
+  .production {font:400 .9rem/1.5 var(--sans);margin:2rem 0 0}
   .pilot {margin:clamp(3rem,7vw,6rem) auto;padding:clamp(1rem,5vw,4rem);color:var(--paper);background:var(--ink)}
   dl {display:grid;grid-template-columns:auto 1fr;gap:1.2rem;margin:2rem 0 0;border-top:1px solid;padding-top:1.5rem}
   dt {padding-top:.2rem}
@@ -388,7 +426,8 @@ const frames = [
   @media(max-width:700px){
     .opening,.selection,.columns,.channels,.research {grid-template-columns:minmax(0,1fr)}
     .opening {gap:1rem}
-    .skip-reel,.wide-cut {display:none}
+    .wide-cut {display:none}
+    .skip-reel {display:inline-flex;align-items:center;min-height:44px}
     .phone-cut {display:block}
     .note {font-size:1rem;margin:1rem 0 0}
     .screening-figure {max-width:min(100%,clamp(13rem,36svh,22rem))}
@@ -402,7 +441,12 @@ const frames = [
   .screening .end {display:block}
   .end a {display:inline-flex;min-height:44px;align-items:center}
   .screening input:focus-visible {outline:2px solid #191814;outline-offset:2px}
-  .edits figcaption {font-size:.8rem}
+  .edits figcaption {font-size:.85rem}
+  .edits figcaption a {display:inline-flex;align-items:center}
+  .screening .edits video:focus-visible,.sequence summary:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+  .dates label {text-align:center}
+  .dates input {font-size:1rem}
+  @media(max-width:400px) {.dates input {font-size:.83rem}}
   @media(max-width:700px){.edits figcaption a{min-height:44px}.edits figcaption{gap:.1rem}}
 </style>
 <script>
@@ -441,6 +485,21 @@ const frames = [
     document.querySelectorAll<HTMLVideoElement>('.screening video').forEach(v => { if (v !== current) v.pause(); });
     observe?.observe(current);
   },true);
+
+  const study = document.querySelector<HTMLElement>('.symbol-equations');
+  if (study) {
+    const choices = study.querySelector<HTMLElement>('.choices')!;
+    const buttons = choices.querySelectorAll('button');
+    const pairs = study.querySelectorAll<HTMLElement>('.equation');
+    const select = (index:number) => {
+      pairs.forEach((pair,i) => pair.hidden = i !== index);
+      buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(index===i)));
+    };
+    buttons.forEach((button,i) => button.addEventListener('click',() => select(i)));
+    study.classList.add('interactive');
+    choices.hidden = false;
+    select(0);
+  }
 
   const calendar = document.querySelector<HTMLElement>('[data-gap]');
   if (calendar) {
@@ -494,4 +553,3 @@ const frames = [
     });
   });
 </script>
-
