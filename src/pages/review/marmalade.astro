@@ -1,4 +1,5 @@
 ---
+import FilmProof from '../../components/FilmProof.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import catalogue from '../../../public/icons/index.json';
 // Use the same source records as the public cutout archive.
@@ -31,8 +32,8 @@ for (const a of fieldArt) {
   if (!f || a.width < f.minSize || a.width > f.maxSize) throw new Error(`Invalid field mark ${a.mark}: ${a.width}px`);
 }
 const ticks = Array.from({length:25}, (_,i) => i);
-const reel = '/review/marmalade/fa-hype-reel.mp4?v=8.6';
-const poster = '/review/marmalade/fa-hype-reel-poster.jpg?v=8';
+const reel = '/review/marmalade/fa-v90.mp4';
+const poster = '/review/marmalade/fa-v90.jpg';
 const assets = '/review/marmalade';
 const tek = assets + '/tekspace';
 const ads = [
@@ -59,12 +60,12 @@ const clips = [
     </header>
       <figure class="screening-figure">
       <div class="screen" id="screening" tabindex="-1" data-reel data-poster={poster}>
-        <a class="invitation" href={reel} data-play aria-label="Play Finn Astle's showreel (28 seconds, with sound)">
+        <a class="invitation" href={reel} data-play aria-label="Play Finn Astle's showreel (30 seconds, silent)">
           <div class="field-ground" aria-hidden="true"></div>
           <div class="grid-plane exit-layer" aria-hidden="true" style="--dx:0%;--dy:-115%"></div>
           <div class="hud exit-layer" aria-hidden="true" style="--dx:0%;--dy:-115%">
             <span class="hud-left">STBY / 9:16</span>
-            <span class="hud-right">WITH SOUND</span>
+            <span class="hud-right">SILENT</span>
           </div>
           <div class="corners" aria-hidden="true">
             {['tl','tr','bl','br'].map(c => <i class:list={['corner','exit-layer',c]}></i>)}
@@ -77,7 +78,7 @@ const clips = [
               </span>
             </span>)}
           </div>
-          <span class="play-strip exit-layer" style="--dx:0%;--dy:500%"><span><i aria-hidden="true"></i>Play showreel</span><span class="duration">0:28</span></span>
+          <span class="play-strip exit-layer" style="--dx:0%;--dy:500%"><span><i aria-hidden="true"></i>Play showreel</span><span class="duration">0:30</span></span>
           <div class="scale exit-layer" aria-hidden="true" style="--dx:0%;--dy:700%">{ticks.map(i => <i class:list={[i%5===0?'major':'minor']}></i>)}</div>
           <span class="proof exit-layer" aria-hidden="true" style="--dx:0%;--dy:400%">FA / VIEWFINDER / 01</span>
           <span class="proof-mark exit-layer" aria-hidden="true" style="--dx:0%;--dy:400%"><MarmaladeStamp mark="signature-fa-sun" width={27} rotate={-5} style="right:0;bottom:0" /></span>
@@ -153,6 +154,7 @@ const clips = [
           ))}
         </div>
       </div>
+      <FilmProof />
     </section>
 
     <section aria-labelledby="results">
@@ -496,7 +498,7 @@ const clips = [
       const video = document.createElement('video');
       video.controls = true; video.playsInline = true; video.preload = 'none';
       video.poster = screen.dataset.poster || '';
-      video.setAttribute('aria-label', 'Finn Astle showreel, 28 seconds, with sound');
+      video.setAttribute('aria-label', 'Finn Astle showreel, 30 seconds, silent');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let timer: ReturnType<typeof setTimeout> | undefined;
       const finish = () => { if (!video.isConnected) return; link.remove(); screen.classList.remove('is-clearing','is-tracking'); video.focus({preventScroll:true}); };
