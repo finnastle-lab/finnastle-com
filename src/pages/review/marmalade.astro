@@ -46,12 +46,6 @@ const clips = [
   { name:'night-day', label:'Storefront, night to day', time:3 },
   { name:'summer-247', label:'Three social edits shown together', time:6 },
 ];
-const frames = [
-  ['horse','Two running horses around a painted landscape','18.25'],
-  ['dial','Circular Faster dial','18.75'],
-  ['car','Sports car','19.25'],
-  ['rim','Close-up of a spoked wheel','19.75'],
-];
 ---
 <BaseLayout register="studio" title={`For ${recipient}`} description={`Selected creative work for ${recipient}.`} noindex={true} wide={true}>
   <article class="screening">
@@ -111,7 +105,7 @@ const frames = [
         ))}
       </div>
       <div class="columns">
-        <p>We matched the action across two shoots to move from day to night. I wrote the transitions and social copy, and shot and cut these clips. I’m equally happy shooting something on an iPhone with a tripod.</p>
+        <p>I wrote the transitions and social copy, then shot and cut these clips to match the action across two shoots.</p>
         <p class="credit"><a href="/studio#seven-eleven">7-Eleven / CHEP Network ↗︎</a><br/>Creative &amp; Copywriter · 2021–22<br/>Social edits · Silent</p>
       </div>
     </section>
@@ -143,37 +137,31 @@ const frames = [
           ))}
         </div>
       </figure>
-      <div class="columns">
-        <p>I keep a <a href="/tools/collage-cutouts">collection of things I find and make</a>. I use AI to organise it and explore new combinations.</p>
-        <p>I built the <a href="#screening">opening film</a> using Claude and Python.</p>
-      </div>
-      <figure class="sequence">
-        <div class="strip">
-          {frames.map(([name,alt,time])=><figure>
-            <img src={assets+'/studies/'+name+'.webp'} width="432" height="768" loading="lazy" alt={alt}/>
-            <figcaption>{time}s</figcaption>
-          </figure>)}
+      <p class="process-note">I use AI to organise my <a href="/tools/collage-cutouts">collection of things I find and make</a>. I built the <a href="#screening">opening film</a> with Claude and Python.</p>
+      <div class="personal">
+        <div>
+          <h3>From my phone.</h3>
+          <p>These are two Reels I shot, edited and posted to my own Instagram. I use the music to decide when to cut and when to let you look a little longer.</p>
+          <p class="credit">Best with sound.</p>
         </div>
-        <figcaption>
-          <details>
-            <summary>Inside the edit · 43 frames</summary>
-            <p>After the horses, these three shots take 1.43 seconds at 30 frames per second.</p>
-            <ol>
-              <li><code>06_faster1927.mp4</code> <span>19 frames</span></li>
-              <li><code>07_car_green.mp4</code> <span>13 frames</span></li>
-              <li><code>08_wheel.mp4</code> <span>11 frames</span></li>
-            </ol>
-          </details>
-        </figcaption>
-      </figure>
+        <div class="reel-pair">
+          {[['street','On the street','0:18'],['sea','By the water','0:21']].map(([file,label,time])=>(
+            <figure>
+              <video controls playsinline preload="none" aria-label={label} poster={assets+'/'+file+'.webp'} src={assets+'/'+file+'.mp4'}></video>
+              <figcaption><a href={assets+'/'+file+'.mp4'}>{label} ↗</a><span>{time}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
     </section>
 
     <section aria-labelledby="results">
       <p class="slug">03 / Tekspace</p>
-      <h2 id="results">Three interviews. 50+ clips.</h2>
+      <h2 id="results">From research to LinkedIn.</h2>
+      <p class="lead">I built Tekspace’s <a href="https://tekspace.com.au/research">Cyber Lab</a> to help security teams compare products. We used that research to interview specialists from four partner companies about how the products work.</p>
       <div class="tek-grid">
         <div>
-          <p>We interviewed specialists from four partner companies to help mid-market CISOs compare security products. Each LinkedIn clip opens with a question or category and points back to the research.</p>
+          <p>We cut three interviews into more than 50 LinkedIn clips. Each tackled one question and pointed viewers to the full research, like our <a href="https://tekspace.com.au/research/browser-security#section-product">comparison of 13 browser security products</a>.</p>
           <img class="speakers" width="960" height="540" loading="lazy" src={tek+'/partners.webp'} data-motion={tek+'/partners.gif'} alt="Interview speakers from Byte, ASI Solutions, CodeBlue, Securelogic Solutions and Tekspace" />
           <details class="interviews">
             <summary>Watch the interviews</summary>
@@ -183,7 +171,7 @@ const frames = [
           </details>
         </div>
         <div>
-          <p>I used AI to build and animate these email security ads. Across six LinkedIn ads, we averaged a <strong>1.75% click-through rate.</strong></p>
+          <p>I used AI to design and animate ads for the email security research. Across six LinkedIn ads, we averaged a <strong>1.75% click-through rate.</strong></p>
           <div class="ads">
             {ads.map(([file,label,title])=>
               <figure>
@@ -196,13 +184,6 @@ const frames = [
           </div>
         </div>
       </div>
-      <details class="lab">
-        <summary>My role at Tekspace</summary>
-        <div class="columns">
-          <p>I managed $5,000 a week in media spend and reported to the CEO. I looked after creative, targeting, testing and campaign infrastructure.</p>
-          <p>I designed and ran the <a href="https://tekspace.com.au/research">Cyber Lab</a>, where readers could <a href="https://tekspace.com.au/research/browser-security#section-product">compare 13 browser security products</a>. The AI workflow I built doubled output from one sprint to the next on the same budget.</p>
-        </div>
-      </details>
     </section>
 
     <div class="end">
@@ -210,7 +191,7 @@ const frames = [
       <section id="marmalade-minutes" aria-labelledby="minutes-title" style="margin:0 0 3rem;border:0;padding:0">
         <p class="eyebrow">Video concept · 0:22</p>
         <h3 id="minutes-title">Marmalade Minutes</h3>
-        <p>Since we spoke, I’ve been thinking about who you’d invite on a Marmalade talk show. Here’s my pick for the first guest.</p>
+        <p>Since we spoke, I’ve been thinking about who you’d invite on a Marmalade talk show. Here’s my first guest.</p>
         <video controls playsinline preload="metadata" aria-label="Marmalade Minutes, captioned pilot" src="/review/marmalade/minutes-v03.mp4#t=0.1" style="display:block;width:min(100%,22rem,40svh);height:auto;aspect-ratio:9/16;background:#151311;margin:1.25rem 0 .6rem"></video>
         <p class="credit">Unofficial concept · AI-generated set and temporary synthetic voices · <a href="/review/marmalade/minutes-v03.mp4">Open video ↗</a></p>
       </section>
@@ -331,11 +312,6 @@ const frames = [
   .choices button:focus-visible {outline:3px solid #171717;outline-offset:-5px}
   .choices button:hover {text-decoration:underline;text-underline-offset:.2em}
   @media(max-width:640px){.choices:not([hidden]) {grid-template-columns:repeat(2,1fr)}}
-  .sequence details {width:100%;border-block:1px solid var(--line);font:400 .94rem/1.5 var(--sans)}
-  .sequence summary {padding:.85rem 0;color:var(--ink);cursor:pointer}
-  .sequence ol {padding:0;margin:0 0 1rem}
-  .sequence li {display:flex;justify-content:space-between;gap:.5rem;padding:.4rem 0}
-  .sequence code {font:400 .85rem/1.5 Cousine,monospace}
   .screening a svg { flex:none; margin-left:.4em; vertical-align:middle; width:.9em; height:.9em; }
   .screening [id] { scroll-margin-top:5rem; }
   .recipient { color:#e5451a; }
@@ -353,13 +329,13 @@ const frames = [
   .skip-reel,.credit,.end a {font:400 .9rem/1.55 var(--sans)}
   .screening-figure {max-width:min(24rem,43svh);margin:auto}
   section,.end {margin-top:clamp(4rem,9vw,8rem);border-top:1px solid var(--ink);padding-top:1.1rem}
-  .slug,.strip figcaption,.signature {font:400 .78rem/1.5 Cousine,monospace;text-transform:uppercase;letter-spacing:.035em}
+  .slug,.signature {font:400 .78rem/1.5 Cousine,monospace;text-transform:uppercase;letter-spacing:.035em}
   .slug {display:flex;justify-content:space-between;gap:1em;margin-bottom:clamp(1.8rem,5vw,4rem)}
   .slug::after {content:'+';font:1.3rem/1 Cousine,monospace}
   h2 {font-size:clamp(2.6rem,7vw,5.4rem);text-wrap:balance;margin-bottom:1.2rem}
   .lead {margin-bottom:2rem}
   figure,blockquote {margin:0;min-width:0}
-  video,.strip img {display:block;width:100%;height:auto;background:#111}
+  video {display:block;width:100%;height:auto;background:#111}
   figcaption,.credit {color:var(--graphite);flex-wrap:wrap;margin-top:.7rem}
   figcaption a {color:inherit}
   .edits {display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -370,26 +346,28 @@ const frames = [
   .columns {margin-top:2rem}
   .columns p {margin:0}
   .end>p,.screening h3 {font:italic 400 clamp(2.2rem,4.6vw,3.6rem)/1.03 'Instrument Serif',serif;text-transform:none;letter-spacing:-.02em;color:inherit;margin:0 0 1.2rem;padding:0;border:none}
-  .strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.22rem,1vw,.75rem);margin-top:2.5rem}
-  .strip figcaption {font-size:clamp(.65rem,2vw,.8rem)}
   #results {font-size:clamp(2.55rem,5.6vw,4rem);margin-bottom:2rem}
+  .process-note {margin:1.5rem 0 0}
+  .personal {display:grid;grid-template-columns:2fr 3fr;gap:2rem;margin-top:3rem;align-items:center}
+  .reel-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  .reel-pair video {aspect-ratio:9/16}
+  .reel-pair a {display:inline-flex;align-items:center;min-height:44px}
+  @media(max-width:700px){.personal{grid-template-columns:minmax(0,1fr);gap:.5rem}.reel-pair figcaption{gap:.15rem}}
   .tek-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,4.5rem);align-items:start}
-  .tek-grid p,.lab p {font-size:1rem;line-height:1.55}
+  .tek-grid p {font-size:1rem;line-height:1.55}
   .tek-grid p {margin:0 0 1.3rem}
   .tek-grid img {display:block;width:100%;height:auto}
   .ads {max-width:22rem;margin-inline:auto}
   .ads img {aspect-ratio:1;object-fit:contain;background:#111}
   .ads [hidden] {display:none}
   .ad-options:not([hidden]) {display:flex;justify-content:space-between;gap:.3rem}
-  .ad-options button,.interviews,.lab {font:400 .9rem/1.5 var(--sans)}
+  .ad-options button,.interviews {font:400 .9rem/1.5 var(--sans)}
   .ad-options button {border:0;border-bottom:2px solid transparent;padding:.4rem .12rem;min-height:44px;background:transparent;color:var(--graphite);cursor:pointer}
   .ad-options button[aria-pressed=true] {border-color:currentColor;color:var(--ink)}
   .ad-options button:hover {color:var(--ink)}
-  .ad-options button:focus-visible,.tek-grid summary:focus-visible,.lab summary:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
-  .interviews summary,.lab summary {padding:.85rem 0;cursor:pointer}
+  .ad-options button:focus-visible,.tek-grid summary:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
+  .interviews summary {padding:.85rem 0;cursor:pointer}
   .interviews a {display:flex;justify-content:space-between;align-items:center;min-height:44px;border-top:1px solid var(--line)}
-  .lab {border-block:1px solid var(--line);margin-top:2rem}
-  .lab .columns {margin:0 0 1.5rem}
   @media(max-width:700px){.tek-grid {grid-template-columns:minmax(0,1fr);gap:1.5rem}}
   .bird {position:relative;width:150px;height:6rem;margin:2.5rem auto 2rem;transform:rotate(-9deg)}
   .signature {display:flex;align-items:center;gap:.6rem;margin:2rem 0 .6rem}
@@ -410,7 +388,7 @@ const frames = [
   .end a {display:inline-flex;min-height:44px;align-items:center}
   .edits figcaption {font-size:.85rem}
   .edits figcaption a {display:inline-flex;align-items:center}
-  .screening .edits video:focus-visible,.sequence summary:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+  .screening .edits video:focus-visible,.personal video:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
   @media(max-width:700px){.edits figcaption a{min-height:44px}.edits figcaption{gap:.1rem}}
 </style>
 <script>
