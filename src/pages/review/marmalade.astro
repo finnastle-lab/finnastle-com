@@ -55,7 +55,7 @@ const clips = [
       <p class="meta eyebrow">Finn Astle / Private screening</p>
       <h1>For <span class="recipient">{recipient}'s</span> <span>eyes only.</span></h1>
 
-      <p class="note">Alex, here’s some of what I’ve written, shot and put in front of people.</p>
+      <p class="note">Alex, since we spoke I’ve been thinking about a talk show for Marmalade. There’s a <a href="#marmalade-minutes">six-second clip</a> at the end.</p>
       <a class="skip-reel" href="#summer">Straight to the work ↓</a>
     </header>
       <figure class="screening-figure">
@@ -113,10 +113,10 @@ const clips = [
 
     <section aria-labelledby="collect">
       <p class="slug">02 / Process</p>
-      <h2 id="collect">I collect creativity.</h2>
-      <p class="lead">Keep the horse. Change what’s beside it.</p>
+      <h2 id="collect">One horse, four ideas.</h2>
+      <p class="lead">A lot of my ideas for ads start with something I’ve seen or heard elsewhere. A song, a film, a picture of a horse.</p>
       <figure class="symbol-equations">
-        <div class="equation-heading"><span>Same horse</span><span>01–04 / Visual studies</span></div>
+        <div class="equation-heading"><span>01–04 / Visual studies</span></div>
         <div class="equation-grid">
           {equations.map(({label,result,asset}) => (
             <div class="equation">
@@ -142,14 +142,15 @@ const clips = [
       <div class="personal">
         <div>
           <h3>From my phone.</h3>
-          <p>These are two Reels I shot, edited and posted to my own Instagram. I use the music to decide when to cut and when to let you look a little longer.</p>
+          <p>I shot and edited both Reels for my Instagram.</p>
           <p class="credit">Best with sound.</p>
         </div>
         <div class="reel-pair">
-          {[['street','On the street','0:18'],['sea','By the water','0:21']].map(([file,label,time])=>(
+          {[['street','Link Wray · Rumble','0:18','Some radio stations banned it for fear it would start a fight. I put it over a florist.'],['sea','Dusty Springfield · Spooky','0:21','Dusty swapped the girl in the song for a boy. In the last shot, a basketballer stands in for the Marlboro Man.']].map(([file,label,time,note])=>(
             <figure>
               <video controls playsinline preload="none" aria-label={label} poster={assets+'/'+file+'.webp'} src={assets+'/'+file+'.mp4'}></video>
               <figcaption><a href={assets+'/'+file+'.mp4'}>{label} ↗</a><span>{time}</span></figcaption>
+              <p class="track-note">{note}</p>
             </figure>
           ))}
         </div>
@@ -160,10 +161,10 @@ const clips = [
     <section aria-labelledby="results">
       <p class="slug">03 / Tekspace</p>
       <h2 id="results">From research to LinkedIn.</h2>
-      <p class="lead">I built Tekspace’s <a href="https://tekspace.com.au/research">Cyber Lab</a> to help security teams compare products. We used that research to interview specialists from four partner companies about how the products work.</p>
+      <p class="lead">I built Tekspace’s <a href="https://tekspace.com.au/research">Cyber Lab</a> to help security teams compare products. For <a href="https://tekspace.com.au/research/browser-security#section-product">browser security</a> alone, we compared 13.</p>
       <div class="tek-grid">
         <div>
-          <p>We cut three interviews into more than 50 LinkedIn clips. Each tackled one question and pointed viewers to the full research, like our <a href="https://tekspace.com.au/research/browser-security#section-product">comparison of 13 browser security products</a>.</p>
+          <p>We interviewed specialists from four partner companies. Three interviews gave us more than 50 LinkedIn clips, each answering one question and linking back to the research.</p>
           <img class="speakers" width="960" height="540" loading="lazy" src={tek+'/partners.webp'} data-motion={tek+'/partners.gif'} alt="Interview speakers from Byte, ASI Solutions, CodeBlue, Securelogic Solutions and Tekspace" />
           <details class="interviews">
             <summary>Watch the interviews</summary>
@@ -173,7 +174,7 @@ const clips = [
           </details>
         </div>
         <div>
-          <p>I used AI to design and animate ads for the email security research. Across six LinkedIn ads, we averaged a <strong>1.75% click-through rate.</strong></p>
+          <p>I used AI to design and animate six LinkedIn ads for the email security research. They averaged a <strong>1.75% click-through rate</strong>.</p>
           <div class="ads">
             {ads.map(([file,label,title])=>
               <figure>
@@ -188,12 +189,34 @@ const clips = [
       </div>
     </section>
 
+    <section id="marmalade-minutes" aria-labelledby="minutes-title">
+      <p class="slug">04 / Marmalade · Unofficial concept</p>
+      <h2 id="minutes-title">Marmalade Minutes.</h2>
+      <div class="minutes-grid">
+        <div>
+          <p class="lead">What if a jar of marmalade hosted a talk show? Each week, a small business owner brings in one trick of the trade.</p>
+          <h3>Character studies.</h3>
+          <div class="jar-pair">
+            <figure>
+              <img src={assets+'/spec/glass-embossed.webp'} width="720" height="856" loading="lazy" alt="A light behind the jar picks out the raised mark in the amber glass." />
+              <figcaption>Backlit glass</figcaption>
+            </figure>
+            <figure>
+              <img src={assets+'/spec/white-label.webp'} width="720" height="856" loading="lazy" alt="A small orange and the words Join the spread! on a white paper label." />
+              <figcaption>White label</figcaption>
+            </figure>
+          </div>
+        </div>
+        <figure class="short">
+          <video controls playsinline preload="none" aria-label="Play Marmalade, six seconds, captioned" poster="/review/marmalade/marmalade-v04.jpg" src="/review/marmalade/marmalade-v04.mp4"></video>
+          <figcaption><a href="/review/marmalade/marmalade-v04.mp4">Open video ↗</a><span>0:06</span></figcaption>
+        </figure>
+      </div>
+      <p class="credit">AI-generated character studies and set · Temporary synthetic voices</p>
+    </section>
+
     <div class="end">
       <div aria-hidden="true" class="bird"><MarmaladeStamp mark="interruption-bird-stroke" width={150} style="top:0;left:0" /></div>
-      <section id="marmalade-minutes" aria-label="Marmalade short" style="margin:0 0 3rem;border:0;padding:0">
-        <video controls playsinline preload="none" aria-label="Play Marmalade, six seconds, captioned" poster="/review/marmalade/marmalade-v04.jpg" src="/review/marmalade/marmalade-v04.mp4" style="display:block;width:min(100%,22rem,40svh);height:auto;aspect-ratio:9/16;background:#151311;margin:0 0 .6rem"></video>
-        <p class="credit">Unofficial concept · AI-generated artwork and set · Temporary synthetic voices · <a href="/review/marmalade/marmalade-v04.mp4">Open video ↗</a></p>
-      </section>
       <p>Thanks again for the chat, Alex.</p>
       <div class="signature"><span aria-hidden="true"><MarmaladeStamp mark="signature-fa-sun" width={36} style="left:0;top:0"/></span>Finn Astle</div>
       <a href="mailto:finnastle@gmail.com">finnastle@gmail.com</a> · <a href="/studio">More from the studio ↗︎</a>
@@ -347,6 +370,15 @@ const clips = [
   .end>p,.screening h3 {font:italic 400 clamp(2.2rem,4.6vw,3.6rem)/1.03 'Instrument Serif',serif;text-transform:none;letter-spacing:-.02em;color:inherit;margin:0 0 1.2rem;padding:0;border:none}
   #results {font-size:clamp(2.55rem,5.6vw,4rem);margin-bottom:2rem}
   .process-note {margin:1.5rem 0 0}
+  .track-note {font:400 .96rem/1.45 var(--sans);margin:.3rem 0 0}
+  .minutes-grid {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(1.6rem,5vw,4rem);align-items:center}
+  .jar-pair {display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  .jar-pair img {display:block;width:100%;height:auto}
+  .short {width:min(100%,22rem,49svh);margin:auto}
+  .short video {aspect-ratio:9/16}
+  .short a {display:inline-flex;align-items:center;min-height:44px}
+  .short figcaption {align-items:center;margin:0}
+  @media(max-width:700px){.minutes-grid{grid-template-columns:minmax(0,1fr)}}
   .personal {display:grid;grid-template-columns:2fr 3fr;gap:2rem;margin-top:3rem;align-items:center}
   .reel-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
   .reel-pair video {aspect-ratio:9/16}
